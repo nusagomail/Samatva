@@ -1,0 +1,84 @@
+---
+/**
+ * "Konsultasi langsung via WhatsApp": a card with one WhatsApp button and a short list of what to tell us.
+ * No form: the client writes in their own words in WhatsApp.
+ */
+import type { Locale } from '../i18n/ui';
+import type { JenisKlien } from '../lib/content-pure';
+import WaButton from './WaButton.astro';
+
+interface Props {
+  locale: Locale;
+  /** Service name, written into the WhatsApp greeting. */
+  layanan?: string;
+  /** Tailors the checklist to individuals or companies; without it the list covers both. */
+  klien?: JenisKlien;
+  id?: string;
+  /** Heading level of the card title. */
+  headingLevel?: 'h2' | 'h3';
+}
+const { locale, layanan, klien, id = 'konsultasi', headingLevel: Heading = 'h2' } = Astro.props;
+const c = {
+  id: {
+    title: 'Konsultasi langsung via WhatsApp',
+    note: 'Klik tombol di bawah untuk membuka chat dengan tim kami. Kami membalas pada jam operasional.',
+    listTitle: 'Agar kami cepat memahami, ceritakan:',
+    who: {
+      individu: 'Nama dan kota domisili Anda',
+      korporasi: 'Nama perusahaan dan kota domisili',
+      both: 'Anda mengajukan sebagai individu atau perusahaan, dan kota domisili',
+    },
+    types: {
+      individu: 'Jenis hutang: kartu kredit, KTA, KPR, kredit kendaraan, pinjol, atau lainnya',
+      korporasi: 'Jenis hutang: kredit modal kerja, kredit investasi, leasing, hutang dagang, atau lainnya',
+      both: 'Jenis hutang, misalnya kartu kredit, KTA, KPR, pinjol, atau kredit usaha',
+    },
+    size: 'Perkiraan total hutang dan jumlah kreditur',
+    status: 'Kondisi pembayaran saat ini: masih lancar, sudah menunggak, atau sudah ditagih debt collector',
+    privacy: 'Jangan kirim nomor rekening, nomor kartu, PIN, atau kode OTP.',
+    button: 'Konsultasi via WhatsApp',
+  },
+  en: {
+    title: 'Consult us directly on WhatsApp',
+    note: 'Tap the button below to open a chat with our team. We reply during business hours.',
+    listTitle: 'To help us understand quickly, tell us:',
+    who: {
+      individu: 'Your name and the city you live in',
+      korporasi: 'Your company name and city',
+      both: 'Whether you are an individual or a company, and your city',
+    },
+    types: {
+      individu: 'Types of debt: credit cards, personal loans, mortgage, vehicle loan, online loans, or other',
+      korporasi: 'Types of debt: working capital, investment loans, leasing, trade debt, or other',
+      both: 'Types of debt, such as credit cards, personal loans, mortgage, online loans or business loans',
+    },
+    size: 'Your estimated total debt and number of creditors',
+    status: 'Your current payment situation: still paying, behind, or already contacted by debt collectors',
+    privacy: 'Do not send account numbers, card numbers, PINs or OTP codes.',
+    button: 'Consult on WhatsApp',
+  },
+}[locale];
+const k = klien ?? 'both';
+const items = [c.who[k], c.types[k], c.size, c.status];
+---
+<section id={id} aria-labelledby={`${id}-title`} class="card p-6 shadow-(--shadow-card) sm:p-8" data-konsultasi-wa>
+  <Heading id={`${id}-title`} class="text-2xl">{c.title}</Heading>
+  <p class="mt-2 leading-relaxed text-muted">{c.note}</p>
+
+  <p class="mt-8 font-display font-semibold">{c.listTitle}</p>
+  <ol class="mt-4 grid gap-3">
+    {items.map((item, i) => (
+      <li class="flex gap-3 leading-relaxed">
+        <span class="num grid size-7 shrink-0 place-items-center rounded-full bg-primary text-sm text-on-primary" aria-hidden="true">{i + 1}</span>
+        <span class="pt-0.5">{item}</span>
+      </li>
+    ))}
+  </ol>
+
+  <p class="mt-6 flex gap-3 rounded-(--radius-control) bg-surface-2 px-4 py-3 text-[0.8125rem] leading-relaxed">
+    <span class="mt-1.5 size-2 shrink-0 rounded-full bg-(--color-dot)" aria-hidden="true"></span>
+    <span>{c.privacy}</span>
+  </p>
+
+  <WaButton locale={locale} serviceName={layanan} label={c.button} class="mt-6 h-auto w-full whitespace-normal py-4 text-base" />
+</section>

@@ -16,60 +16,28 @@ test('service page asks about the service on WhatsApp', async ({ page }) => {
   expect(await waText(ask)).toContain('*Negosiasi Hutang Individu*');
 });
 
-test('the consultation is only sent once the required fields are filled in', async ({ page }) => {
+test('the consultation card opens WhatsApp directly, without a form', async ({ page }) => {
   await page.goto('/layanan/negosiasi-hutang-korporasi/');
-  const box = page.locator('[data-konsul]');
-  const link = box.locator('[data-konsul-link]');
-  const error = box.locator('[data-konsul-error]');
+  const card = page.locator('[data-konsultasi-wa]');
+  await expect(card.getByRole('heading', { name: 'Konsultasi langsung via WhatsApp' })).toBeVisible();
+  await expect(card).toContainText('Nama perusahaan dan kota domisili');
+  await expect(page.locator('form, input, select, textarea')).toHaveCount(0);
 
-  // The client type is preset on a service page, so no choice is shown and the company is asked for.
-  await expect(box.getByRole('radiogroup', { name: 'Anda mengajukan sebagai' })).toHaveCount(0);
-  await expect(box.getByLabel('Nama perusahaan')).toBeVisible();
-
-  await link.click();
-  await expect(error).toBeVisible();
-  await expect(box.getByLabel('Nama', { exact: true })).toBeFocused();
-  await expect(box.getByLabel('Nama', { exact: true })).toHaveAttribute('aria-invalid', 'true');
-
-  await box.getByLabel('Nama', { exact: true }).fill('Andi Pratama');
-  await box.getByLabel('Nama perusahaan').fill('CV Maju Jaya');
-  await box.getByLabel('Kota domisili').fill('Kabupaten Bogor');
-  await box.locator('label', { hasText: 'Kredit modal kerja' }).click();
-  await box.locator('label', { hasText: 'Leasing / multifinance' }).click();
-  await box.getByLabel('Jumlah kreditur').selectOption('2–3');
-  await box.locator('label', { hasText: 'Menunggak kurang dari 3 bulan' }).click();
-  await box.getByLabel(/Cerita singkat/).fill('Omzet turun sejak awal tahun.');
-
-  const msg = await waText(link);
-  expect(msg).toContain('*Layanan: Negosiasi Hutang Korporasi*');
-  expect(msg).toContain('Jenis klien: Korporasi / badan usaha\nNama: Andi Pratama\nPerusahaan: CV Maju Jaya\nDomisili: Kabupaten Bogor');
-  expect(msg).toContain('Jenis hutang: Kredit modal kerja, Leasing / multifinance');
-  expect(msg).toContain('Jumlah kreditur: 2–3');
-  expect(msg).toContain('Kondisi pembayaran: Menunggak kurang dari 3 bulan');
-  expect(msg).toContain('Cerita singkat: Omzet turun sejak awal tahun.');
-  expect(msg).not.toContain('Perkiraan total hutang');
-
+  const link = card.locator(WA);
+  await expect(link).toHaveText('Konsultasi via WhatsApp');
+  await expect(link).toHaveAttribute('target', '_blank');
+  expect(await waText(link)).toBe('Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Korporasi*.');
   const popup = page.waitForEvent('popup');
   await link.click();
-  await expect(error).toBeHidden();
   await (await popup).close();
 });
 
-test('the client type switch changes the debt options on the home form', async ({ page }) => {
-  await page.goto('/');
-  const box = page.locator('#konsultasi');
-  await expect(box.getByLabel('Nama perusahaan')).toBeHidden();
-  await expect(box.locator('label', { hasText: 'Kartu kredit' })).toBeVisible();
-  await expect(box.locator('label', { hasText: 'Kredit modal kerja' })).toBeHidden();
-
-  await box.locator('label', { hasText: 'Korporasi / badan usaha' }).click();
-  await expect(box.getByLabel('Nama perusahaan')).toBeVisible();
-  await expect(box.locator('label', { hasText: 'Kartu kredit' })).toBeHidden();
-  await box.locator('label', { hasText: 'Kredit modal kerja' }).click();
-  const msg = await waText(box.locator('[data-konsul-link]'));
-  expect(msg).toContain('Jenis klien: Korporasi / badan usaha');
-  expect(msg).toContain('Jenis hutang: Kredit modal kerja');
-  expect(msg).not.toContain('*Layanan:');
+test('home and contact use the general WhatsApp greeting', async ({ page }) => {
+  for (const path of ['/', '/kontak/']) {
+    await page.goto(path);
+    const link = page.locator(`[data-konsultasi-wa] ${WA}`);
+    expect(await waText(link)).toBe('Halo Samatva, saya ingin konsultasi tentang hutang saya.');
+  }
 });
 
 test('english service page uses the english name in WhatsApp text', async ({ page }) => {
@@ -77,8 +45,8 @@ test('english service page uses the english name in WhatsApp text', async ({ pag
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Personal Debt Negotiation: Repayments That Make Sense Again');
   const ask = page.locator(`main ${WA}`, { hasText: 'Ask about Personal Debt Negotiation on WhatsApp' }).first();
   expect(await waText(ask)).toContain('I would like a consultation about *Personal Debt Negotiation*');
-  const form = await waText(page.locator('[data-konsul-link]'));
-  expect(form).toContain('*Service: Personal Debt Negotiation*\nClient type: Individual');
+  const card = await waText(page.locator(`[data-konsultasi-wa] ${WA}`));
+  expect(card).toBe('Hello Samatva, I would like a consultation about *Personal Debt Negotiation*.');
 });
 
 test('breadcrumb navigates', async ({ page }) => {

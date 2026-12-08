@@ -15,7 +15,7 @@ const layanan = defineCollection({
     slug: z.string(),
     /** Service name in cards, breadcrumbs and WhatsApp messages. */
     nama: z.string(),
-    /** Who the service is for; presets the consultation form. */
+    /** Who the service is for; tailors the WhatsApp consultation checklist. */
     klien: z.enum(jenisKlienList),
     /** Page heading (h1). */
     judul: z.string(),

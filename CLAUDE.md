@@ -1,7 +1,7 @@
 # samatva.id: aturan kerja untuk Claude Code
 
 Situs Samatva, konsultan jasa negosiasi hutang untuk individu dan korporasi. Dwibahasa ID (`/`) dan EN (`/en/`),
-konsultasi awal lewat WhatsApp (form konsultasi menyusun pesan WhatsApp; tidak ada data yang dikirim ke server).
+konsultasi langsung lewat WhatsApp (tanpa formulir; pemilik tidak mau ada form di situs).
 Astro 7 statis + Tailwind 4 + MDX, di-hosting sebagai static assets di Cloudflare Workers (`wrangler.jsonc`).
 Kerangkanya sama dengan repo Coverbanserep dan Multitangki; desainnya berbeda (finansial, mengikuti panduan logo).
 
@@ -16,7 +16,7 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
 
 ## Aturan yang paling sering dilanggar
 
-- **Dua bahasa selalu bersamaan.** Setiap perubahan teks, layanan, FAQ, atau pilihan form dilakukan di ID dan EN.
+- **Dua bahasa selalu bersamaan.** Setiap perubahan teks, layanan, atau FAQ dilakukan di ID dan EN.
 - **Tanpa janji hasil.** Jangan menulis "pasti disetujui", "hutang lunas", persentase potongan, tingkat
   keberhasilan, testimoni, atau biaya jasa sebelum ada di `docs/fakta-bisnis.md`. Keputusan ada pada kreditur;
   klien membayar langsung ke kreditur.
@@ -26,8 +26,8 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
   paragraf pembuka. Mengubah salah satunya berarti mengecek kata kuncinya.
 - **Tanpa angka rupiah** di halaman dan tanpa `offers` di JSON-LD: situs belum menampilkan biaya.
 - **Data usaha** (WhatsApp, alamat, jam) hanya di `src/data/bisnis.ts`. Jangan menulis nomor atau alamat langsung.
-- **Form konsultasi** hanya meminta rentang dan kategori. Jangan menambah isian nomor rekening, nomor kartu,
-  NIK, atau data sensitif lain.
+- **Tanpa formulir.** Konsultasi langsung via WhatsApp (tombol dan kartu `KonsultasiWa`). Jangan menambah form
+  kontak, form konsultasi, atau isian data apa pun.
 - **Keamanan dan performa**: tanpa atribut `style` inline, tanpa blok `<style>`, tanpa `unsafe-inline`
   (CSP dihasilkan `integrations/headers.ts`); JavaScript < 15 KB gzip per halaman; tanpa embed peta.
 - Penanda `TODO-KONFIRMASI` boleh di komentar frontmatter, tapi tidak boleh lolos ke hasil build.
@@ -50,8 +50,7 @@ outline (`scripts/gen-wordmark.py`, `scripts/gen-brand.py`), tidak bergantung pa
 | Daftar layanan dan slug ID | `src/lib/content-pure.ts` (`layananKeys`, `slugId`) |
 | Artikel | `src/content/blog/{id,en}/*.mdx` |
 | Kata kunci per halaman | `src/data/kata-kunci.ts` |
-| Pilihan form konsultasi | `src/data/konsultasi.ts` |
-| Form konsultasi dan pesan WhatsApp | `src/components/KonsultasiBox.astro`, `src/lib/whatsapp.ts` |
+| Kartu konsultasi WhatsApp dan sapaan pesan | `src/components/KonsultasiWa.astro`, `src/lib/whatsapp.ts` |
 | Label UI bersama (menu, tombol) | `src/i18n/id.ts`, `src/i18n/en.ts`; URL halaman di `src/i18n/routes.ts` |
 | SEO, JSON-LD, sitemap, llms.txt, robots | `src/components/Seo.astro`, `src/lib/*.ts` |
 | Warna dan gaya | `src/styles/global.css` (token `--color-*`, mode terang/gelap) |
@@ -72,7 +71,7 @@ Sebelum menyatakan pekerjaan selesai, jalankan skill `cek-situs`. Jangan bilang 
 
 ## Skill proyek
 
-- `ubah-konten`: mengubah teks halaman, layanan, FAQ, pilihan form, atau gambar.
+- `ubah-konten`: mengubah teks halaman, layanan, FAQ, atau gambar.
 - `tulis-artikel`: menulis artikel blog baru (ID dan EN).
 - `cek-situs`: verifikasi wajib sebelum commit.
 

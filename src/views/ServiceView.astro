@@ -7,7 +7,7 @@ import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import PostCard from '../components/PostCard.astro';
-import KonsultasiBox from '../components/KonsultasiBox.astro';
+import KonsultasiWa from '../components/KonsultasiWa.astro';
 import WaButton from '../components/WaButton.astro';
 import Wave from '../components/Wave.astro';
 import { t, type Locale } from '../i18n/ui';
@@ -88,7 +88,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
           <WaButton locale={locale} serviceName={data.nama} variant="ghost" label={copy.ask(data.nama)} class="mt-6 h-auto w-full whitespace-normal sm:w-auto" />
         </div>
         <div class="lg:sticky lg:top-28 lg:self-start">
-          <KonsultasiBox locale={locale} layanan={data.nama} klien={data.klien} />
+          <KonsultasiWa locale={locale} layanan={data.nama} klien={data.klien} />
         </div>
       </div>
     </div>
