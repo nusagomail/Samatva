@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import displayFontUrl from '../assets/fonts/dm-sans-subset.woff2?url';
+import bodyFontUrl from '../assets/fonts/inter-subset.woff2?url';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WaFloat from '../components/WaFloat.astro';
+import { themeInitScript } from '../scripts/theme-init';
+import { orgJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+import { t, type Locale } from '../i18n/ui';
+import type { Alternates } from '../i18n/routes';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  path: string;
+  alternates: Alternates;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  noindex?: boolean;
+  /** Language-switcher target when the page has no translation. */
+  langFallback?: string;
+}
+
+const { title, description, locale, path, alternates, image, type, jsonld = [], noindex, langFallback } =
+  Astro.props;
+const site = getSiteUrl();
+const analyticsToken = process.env.CF_ANALYTICS_TOKEN;
+const ld = [orgJsonLd(site, locale), ...jsonld];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <script is:inline set:html={themeInitScript} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1513" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
+    <link rel="preload" href={bodyFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/rss+xml" title={`Samatva Blog (${locale.toUpperCase()})`} href={locale === 'id' ? '/rss.xml' : '/en/rss.xml'} />
+    <Seo
+      title={title}
+      description={description}
+      locale={locale}
+      path={path}
+      alternates={alternates}
+      image={image}
+      type={type}
+      jsonld={ld}
+      noindex={noindex}
+    />
+  </head>
+  <body class="bg-bg text-text antialiased">
+    <a
+      href="#main"
+      class="sr-only-focusable btn btn-primary fixed top-3 left-3 z-[60]"
+    >{t(locale).meta.skipToContent}</a>
+    <Header locale={locale} path={path} alternates={alternates} langFallback={langFallback} />
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <WaFloat locale={locale} />
+    {analyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      ></script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+interface Props { items: { tanya: string; jawab: string }[] }
+const { items } = Astro.props;
+---
+<div class="border-t border-border">
+  {items.map((it) => (
+    <details class="group border-b border-border">
+      <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-semibold leading-snug sm:text-xl [&::-webkit-details-marker]:hidden">
+        <span>{it.tanya}</span>
+        <span class="mt-1 grid size-7 shrink-0 place-items-center rounded-(--radius-control) border border-border text-accent-text transition-transform group-open:rotate-45" aria-hidden="true">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        </span>
+      </summary>
+      <p class="max-w-2xl pb-7 leading-relaxed text-muted">{it.jawab}</p>
+    </details>
+  ))}
+</div>

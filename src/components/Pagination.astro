@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { blogIndexPath } from '../i18n/routes';
+
+interface Props { current: number; last: number; locale: Locale }
+const { current, last, locale } = Astro.props;
+const d = t(locale).content;
+const link = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-(--radius-control) border border-border px-3 font-semibold hover:border-text';
+const pages = Array.from({ length: last }, (_, i) => i + 1);
+---
+{last > 1 && (
+  <nav aria-label={d.pagination} class="flex flex-wrap items-center justify-center gap-2 text-sm">
+    {current > 1 && <a href={blogIndexPath(locale, current - 1)} rel="prev" class={link}>{d.prev}</a>}
+    {pages.map((p) =>
+      p === current ? (
+        <span aria-current="page" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-(--radius-control) bg-primary px-3 font-semibold text-on-primary">{p}</span>
+      ) : (
+        <a href={blogIndexPath(locale, p)} class={link} aria-label={`${d.page} ${p}`}>{p}</a>
+      ),
+    )}
+    {current < last && <a href={blogIndexPath(locale, current + 1)} rel="next" class={link}>{d.next}</a>}
+  </nav>
+)}

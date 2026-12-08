@@ -1,0 +1,115 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Toc from '../components/Toc.astro';
+import Img from '../components/Img.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Cta from '../components/Cta.astro';
+import { t, type Locale } from '../i18n/ui';
+import { blogPath, pagePath } from '../i18n/routes';
+import { getLayananByKey, postAlternates, postSlug, type LayananEntry, type PostEntry } from '../lib/content';
+import { blogPostingJsonLd, breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { entry: PostEntry; locale: Locale }
+const { entry, locale } = Astro.props;
+const { data } = entry;
+const d = t(locale);
+const { Content, headings } = await render(entry);
+
+const copy = {
+  id: { author: 'Tim Samatva', by: 'Oleh', published: 'Diterbitkan', updated: 'Diperbarui' },
+  en: { author: 'Samatva Team', by: 'By', published: 'Published', updated: 'Updated' },
+}[locale];
+
+const fmt = (date: Date) =>
+  new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+const path = blogPath(postSlug(entry), locale);
+const alternates = await postAlternates(entry);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.blog, path: pagePath('blog', locale) },
+  { name: data.judul, path },
+];
+const related = (
+  await Promise.all(data.layananTerkait.map((k) => getLayananByKey(k, locale)))
+).filter((p): p is LayananEntry => Boolean(p));
+
+const site = getSiteUrl();
+const jsonld = [
+  blogPostingJsonLd(site, {
+    judul: data.judul,
+    deskripsi: data.deskripsi,
+    path,
+    terbit: data.terbit,
+    diperbarui: data.diperbarui,
+    gambar: data.sampul.src,
+    locale,
+  }),
+  breadcrumbJsonLd(site, crumbs),
+];
+const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
+---
+<BaseLayout
+  title={`${data.judul} | Samatva`}
+  description={data.deskripsi}
+  locale={locale}
+  path={path}
+  alternates={alternates}
+  langFallback={pagePath('blog', locale === 'id' ? 'en' : 'id')}
+  image={data.sampul.format === 'svg' ? undefined : data.sampul.src}
+  type="article"
+  jsonld={jsonld}
+>
+  <article>
+    <header>
+      <div class="container-site pt-8 pb-4 sm:pt-12">
+        <Breadcrumb items={crumbs} locale={locale} />
+        <h1 class="mt-10 max-w-4xl text-[2.4rem] leading-[1.06] sm:text-5xl lg:text-6xl">{data.judul}</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{data.deskripsi}</p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+          <span>{copy.by} <span class="font-semibold text-text">{copy.author}</span></span>
+          <span>{copy.published} <time datetime={data.terbit.toISOString()} class="font-semibold text-text">{fmt(data.terbit)}</time></span>
+          {data.diperbarui && (
+            <span>{copy.updated} <time datetime={data.diperbarui.toISOString()} class="font-semibold text-text">{fmt(data.diperbarui)}</time></span>
+          )}
+        </p>
+      </div>
+    </header>
+
+    <div class="container-site grid gap-10 py-10 sm:py-12 lg:grid-cols-[1fr_18rem] lg:gap-14">
+      <div class="min-w-0">
+        <div class="mb-10 max-w-3xl overflow-hidden rounded-(--radius-card) border border-border bg-surface-2">
+          <Img
+            src={data.sampul}
+            alt={data.sampulAlt}
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 1024px) 48rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-video w-full object-cover"
+          />
+        </div>
+        <div class="prose-mc"><Content /></div>
+      </div>
+      {hasToc && (
+        <aside class="lg:order-last lg:self-start lg:sticky lg:top-24">
+          <Toc headings={headings} locale={locale} />
+        </aside>
+      )}
+    </div>
+  </article>
+
+  <div class="container-site grid gap-14 pb-16 sm:pb-20">
+    {related.length > 0 && (
+      <section aria-labelledby="terkait">
+        <h2 id="terkait" class="text-[2rem] leading-tight">{d.service.relatedServices}</h2>
+        <ul class="mt-10 grid gap-6 md:grid-cols-2">
+          {related.map((p) => <li class="grid"><ServiceCard entry={p} locale={locale} /></li>)}
+        </ul>
+      </section>
+    )}
+    <Cta locale={locale} />
+  </div>
+</BaseLayout>

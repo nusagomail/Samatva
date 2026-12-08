@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WaButton from '../components/WaButton.astro';
+import PostCard from '../components/PostCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import KonsultasiBox from '../components/KonsultasiBox.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import type { Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/routes';
+import { getLayanan, getPosts } from '../lib/content';
+import { faqJsonLd, websiteJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+
+const layanan = await getLayanan(locale);
+const posts = (await getPosts(locale)).slice(0, 3);
+const site = getSiteUrl();
+const path = pagePath('home', locale);
+
+const copy = {
+  id: {
+    title: 'Jasa Negosiasi Hutang untuk Individu & Korporasi | Samatva',
+    description:
+      'Samatva, jasa negosiasi hutang untuk individu dan korporasi: telaah kewajiban, proposal restrukturisasi, dan pendampingan berunding dengan kreditur.',
+    eyebrow: 'Konsultan negosiasi hutang',
+    h1: 'Jasa Negosiasi Hutang untuk Individu dan Korporasi',
+    lead: [
+      'Samatva adalah jasa negosiasi hutang yang membantu Anda dan usaha Anda keluar dari tekanan cicilan. Kami menelaah seluruh kewajiban, menyusun proposal yang realistis, lalu mendampingi Anda berunding dengan bank, multifinance, dan kreditur lain.',
+      'Tujuan kami sederhana: kesepakatan yang setara bagi debitur dan kreditur.',
+    ],
+    viewServices: 'Lihat Layanan',
+    conceptLabel: 'Dari gejolak ke stabil',
+    concept: [
+      { title: 'Gejolak', text: 'Tekanan cicilan, tunggakan, dan telepon penagih.' },
+      { title: 'Garis rata', text: 'Rencana bayar yang tenang dan terkendali.' },
+      { title: 'Titik emas', text: 'Kesepakatan tertulis yang setara.' },
+    ],
+    factsLabel: 'Sekilas',
+    facts: [
+      { k: 'Klien', v: 'Individu & korporasi' },
+      { k: 'Konsultasi awal', v: 'Via WhatsApp' },
+      { k: 'Area layanan', v: 'Seluruh Indonesia' },
+      { k: 'Pembayaran', v: 'Langsung ke kreditur' },
+    ],
+    signsTitle: 'Tanda saatnya bicara dengan kreditur',
+    signsLead: 'Negosiasi paling efektif dilakukan sebelum tunggakan menumpuk. Bila salah satu tanda ini Anda alami, sekaranglah waktunya.',
+    signs: [
+      'Cicilan memakan sebagian besar penghasilan atau arus kas bulanan.',
+      'Anda membayar satu tagihan dengan meminjam dari tempat lain.',
+      'Tunggakan mulai muncul dan denda terus bertambah.',
+      'Penagih semakin sering menghubungi, dan Anda tidak tahu harus menjawab apa.',
+    ],
+    servicesTitle: 'Dua layanan, satu pendekatan',
+    servicesLead: 'Kebutuhan individu dan perusahaan berbeda, tetapi prinsipnya sama: data yang jujur, proposal yang sanggup dijalankan, dan perundingan yang tertata.',
+    principlesTitle: 'Cara kami bekerja',
+    principles: [
+      { title: 'Data dulu, baru bicara', text: 'Kami memetakan seluruh kewajiban dan kemampuan bayar sebelum menghubungi kreditur.' },
+      { title: 'Proposal yang sanggup dijalankan', text: 'Kami tidak mengusulkan janji yang tidak bisa Anda tepati. Kesepakatan yang realistis lebih bertahan lama.' },
+      { title: 'Keputusan tetap di tangan Anda', text: 'Setiap pilihan dan konsekuensinya kami jelaskan. Tidak ada langkah yang diambil tanpa persetujuan Anda.' },
+      { title: 'Bukan pemberi pinjaman', text: 'Kami tidak menalangi hutang dan tidak menerima pembayaran cicilan. Anda membayar langsung ke kreditur.' },
+    ],
+    flowTitle: 'Alur kerja',
+    flow: [
+      { title: 'Konsultasi awal', text: 'Ceritakan kondisi Anda secara garis besar lewat WhatsApp.' },
+      { title: 'Telaah', text: 'Kami memetakan kewajiban, dokumen, dan kemampuan bayar.' },
+      { title: 'Proposal', text: 'Strategi dan proposal disusun bersama Anda untuk setiap kreditur.' },
+      { title: 'Perundingan', text: 'Kami mendampingi atau mewakili Anda sampai ada jawaban.' },
+      { title: 'Kesepakatan', text: 'Kesepakatan dituangkan secara tertulis, lalu Anda menjalankan jadwal baru.' },
+    ],
+    formTitle: 'Mulai dari satu percakapan',
+    formLead: 'Isi gambaran singkat kondisi Anda. Pesan WhatsApp tersusun otomatis, dan kami membalas pada jam operasional.',
+    formPoints: [
+      'Cukup gambaran umum; angka pasti dibahas kemudian.',
+      'Data yang Anda isi tidak dikirim ke server kami.',
+      'Konsultasi awal tidak dikenakan biaya.',
+    ],
+    postsTitle: 'Panduan',
+    allPosts: 'Semua artikel',
+    faqTitle: 'Pertanyaan umum',
+    faq: [
+      { tanya: 'Apa yang dikerjakan jasa negosiasi hutang?', jawab: 'Kami menelaah seluruh kewajiban dan kemampuan bayar Anda, menyusun proposal untuk setiap kreditur, lalu mendampingi atau mewakili Anda saat berunding sampai ada kesepakatan tertulis.' },
+      { tanya: 'Apakah Samatva memberi pinjaman?', jawab: 'Tidak. Samatva adalah konsultan negosiasi, bukan pemberi pinjaman. Kami tidak menalangi atau mengambil alih hutang; pembayaran tetap dilakukan langsung ke kreditur.' },
+      { tanya: 'Apakah hasil negosiasi dijamin?', jawab: 'Tidak ada pihak yang bisa menjamin hasil, karena keputusan akhir ada pada kreditur. Kami memastikan proposal Anda disusun dengan data yang lengkap dan realistis.' },
+      { tanya: 'Berapa biaya konsultasinya?', jawab: 'Konsultasi awal lewat WhatsApp tidak dikenakan biaya. Biaya pendampingan kami sampaikan setelah kami memahami kondisi Anda, sebelum pekerjaan dimulai.' },
+      { tanya: 'Apakah bisa untuk perusahaan?', jawab: 'Bisa. Kami melayani individu maupun korporasi, termasuk UMKM, untuk kredit modal kerja, kredit investasi, leasing, dan hutang dagang.' },
+      { tanya: 'Apakah konsultasi bisa dilakukan dari luar Jawa?', jawab: 'Bisa. Konsultasi dan pengiriman dokumen dapat dilakukan lewat WhatsApp dari seluruh Indonesia.' },
+    ],
+    ctaTitle: 'Tekanan hutang bisa mereda',
+    ctaText: 'Ceritakan kondisi Anda lewat WhatsApp. Kami bantu memetakan langkah yang masuk akal, tanpa menghakimi.',
+  },
+  en: {
+    title: 'Debt Negotiation Services for Individuals & Companies | Samatva',
+    description:
+      'Samatva offers debt negotiation services for individuals and companies: reviewing obligations, restructuring proposals and support with creditors.',
+    eyebrow: 'Debt negotiation consultancy',
+    h1: 'Debt Negotiation Services for Individuals and Companies',
+    lead: [
+      'Samatva provides debt negotiation services that help you and your business out from under repayment pressure. We review all your obligations, prepare a realistic proposal, then support you as you negotiate with banks, multifinance companies and other creditors.',
+      'Our goal is simple: a fair agreement for both debtor and creditor.',
+    ],
+    viewServices: 'View Services',
+    conceptLabel: 'From turbulence to stability',
+    concept: [
+      { title: 'Turbulence', text: 'Repayment pressure, arrears and collection calls.' },
+      { title: 'Level line', text: 'A calm, manageable repayment plan.' },
+      { title: 'Gold point', text: 'A fair agreement in writing.' },
+    ],
+    factsLabel: 'At a glance',
+    facts: [
+      { k: 'Clients', v: 'Individuals & companies' },
+      { k: 'First consultation', v: 'On WhatsApp' },
+      { k: 'Service area', v: 'All of Indonesia' },
+      { k: 'Payments', v: 'Directly to creditors' },
+    ],
+    signsTitle: 'Signs it is time to talk to your creditors',
+    signsLead: 'Negotiation works best before arrears pile up. If any of these sound familiar, now is the time.',
+    signs: [
+      'Repayments take most of your monthly income or cash flow.',
+      'You pay one bill by borrowing from somewhere else.',
+      'Arrears have started and penalties keep growing.',
+      'Collectors call more and more often, and you do not know what to tell them.',
+    ],
+    servicesTitle: 'Two services, one approach',
+    servicesLead: 'Individuals and companies need different things, but the principles are the same: honest data, a proposal you can keep to, and well-organized negotiations.',
+    principlesTitle: 'How we work',
+    principles: [
+      { title: 'Data first, then talk', text: 'We map all your obligations and what you can afford before we contact any creditor.' },
+      { title: 'Proposals you can keep', text: 'We do not propose promises you cannot keep. A realistic agreement lasts longer.' },
+      { title: 'You stay in charge', text: 'We explain every option and its consequences. Nothing happens without your approval.' },
+      { title: 'Not a lender', text: 'We do not bail out debts or collect repayments. You pay your creditors directly.' },
+    ],
+    flowTitle: 'How it works',
+    flow: [
+      { title: 'First consultation', text: 'Give us the broad picture on WhatsApp.' },
+      { title: 'Review', text: 'We map your obligations, documents and what you can afford.' },
+      { title: 'Proposal', text: 'A strategy and proposal for each creditor, prepared with you.' },
+      { title: 'Negotiation', text: 'We support or represent you until there is an answer.' },
+      { title: 'Agreement', text: 'The agreement is put in writing and you follow the new schedule.' },
+    ],
+    formTitle: 'It starts with one conversation',
+    formLead: 'Give us a short overview of your situation. Your WhatsApp message is put together for you, and we reply during business hours.',
+    formPoints: [
+      'A broad picture is enough; exact figures come later.',
+      'Nothing you enter is sent to our server.',
+      'The first consultation is free of charge.',
+    ],
+    postsTitle: 'Guides',
+    allPosts: 'All articles',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { tanya: 'What does a debt negotiation service do?', jawab: 'We review all your obligations and what you can afford, prepare a proposal for each creditor, then support or represent you in negotiations until there is a written agreement.' },
+      { tanya: 'Does Samatva lend money?', jawab: 'No. Samatva is a negotiation consultancy, not a lender. We do not bail out or take over debts; payments go directly to your creditors.' },
+      { tanya: 'Is the outcome guaranteed?', jawab: 'Nobody can guarantee an outcome, because the final decision rests with the creditor. We make sure your proposal is built on complete, realistic data.' },
+      { tanya: 'How much does a consultation cost?', jawab: 'The first consultation on WhatsApp is free of charge. We tell you our fee for ongoing support once we understand your situation, before any work starts.' },
+      { tanya: 'Do you work with companies?', jawab: 'Yes. We work with individuals and companies, including SMEs, on working capital loans, investment loans, leasing and trade debt.' },
+      { tanya: 'Can I consult from outside Java?', jawab: 'Yes. Consultations and documents can be handled on WhatsApp from anywhere in Indonesia.' },
+    ],
+    ctaTitle: 'Debt pressure can ease',
+    ctaText: 'Tell us about your situation on WhatsApp. We help you map out sensible next steps, without judgment.',
+  },
+}[locale];
+
+const wave = 'M3 0C3 -10 8 -21.5 14 -21.5C22 -21.5 28 17 36 17C43 17 48 -9 55 -9C58 -9 60 0 63 0L89 0';
+const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.75rem]';
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('home', 'id'), en: pagePath('home', 'en') }}
+  jsonld={[websiteJsonLd(site, locale), faqJsonLd(copy.faq)]}
+>
+  <!-- Hero -->
+  <section class="panel relative overflow-hidden">
+    <div class="container-site relative grid gap-12 pt-14 pb-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:pt-24 lg:pb-20">
+      <div class="relative z-10">
+        <p class="kicker">{copy.eyebrow}</p>
+        <h1 class="mt-5 text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-[4rem]">{copy.h1}</h1>
+        {copy.lead.map((para, i) => (
+          <p class:list={['max-w-xl text-lg leading-relaxed text-panel-muted', i === 0 ? 'mt-7' : 'mt-4']}>{para}</p>
+        ))}
+        <div class="mt-9 flex flex-wrap gap-3">
+          <WaButton locale={locale} variant="gold" class="h-auto whitespace-normal" />
+          <a href={pagePath('services', locale)} class="btn btn-ghost">{copy.viewServices}</a>
+        </div>
+      </div>
+
+      <figure class="relative rounded-(--radius-card) border border-panel-border bg-panel-2 p-6 sm:p-8">
+        <figcaption class="kicker">{copy.conceptLabel}</figcaption>
+        <!-- The logo's construction drawing: three falling waves on one centre line, then the level line and gold dot. -->
+        <svg class="mt-6 w-full" viewBox="-4 -32 108 60" fill="none" aria-hidden="true">
+          <g stroke="currentColor" opacity="0.12" stroke-width="0.25">
+            {[-30, -20, -10, 10, 20].map((y) => <line x1="-4" x2="104" y1={y} y2={y} />)}
+            {[10, 20, 30, 40, 50, 60, 70, 80, 90].map((x) => <line x1={x} x2={x} y1="-32" y2="28" />)}
+          </g>
+          <line x1="-4" x2="104" y1="0" y2="0" stroke="var(--color-dot)" stroke-width="0.5" stroke-dasharray="1.6 1.4" />
+          <path d={wave} stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="94" cy="0" r="5" fill="var(--color-dot)" />
+        </svg>
+        <dl class="mt-6 grid gap-4 border-t border-panel-border pt-5 sm:grid-cols-3">
+          {copy.concept.map((c, i) => (
+            <div>
+              <dt class="flex items-center gap-2 font-display font-semibold">
+                <span class:list={['size-2 rounded-full', i === 2 ? 'bg-(--color-dot)' : 'bg-panel-muted']} aria-hidden="true"></span>{c.title}
+              </dt>
+              <dd class="mt-1 text-sm leading-relaxed text-panel-muted">{c.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
+    </div>
+    <div class="relative z-10 border-t border-panel-border">
+      <h2 class="sr-only">{copy.factsLabel}</h2>
+      <dl class="container-site grid grid-cols-2 lg:grid-cols-4">
+        {copy.facts.map((sp, i) => (
+          <div class:list={['py-5 sm:py-6', i % 2 === 1 && 'border-l border-panel-border pl-5 sm:pl-8', i >= 2 && 'border-t border-panel-border lg:border-t-0', i === 2 && 'lg:border-l lg:pl-8']}>
+            <dt class="text-sm text-panel-muted">{sp.k}</dt>
+            <dd class="mt-1 font-display text-lg font-semibold sm:text-xl">{sp.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Signs -->
+  <section aria-labelledby="tanda-title">
+    <div class="container-site grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.4fr]">
+      <SectionHeading id="tanda-title" title={copy.signsTitle} lead={copy.signsLead} />
+      <ol class="grid gap-x-10 sm:grid-cols-2">
+        {copy.signs.map((s, i) => (
+          <li class="border-t border-border py-6">
+            <span class="num text-sm text-muted" aria-hidden="true">0{i + 1}</span>
+            <p class="mt-2 text-lg leading-snug">{s}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="layanan" aria-labelledby="layanan-title" class="scroll-mt-20 border-t border-border bg-surface">
+    <div class="container-site py-20 sm:py-28">
+      <SectionHeading id="layanan-title" title={copy.servicesTitle} lead={copy.servicesLead} />
+      <ul class="mt-12 grid gap-6 md:grid-cols-2">
+        {layanan.map((p) => <li class="grid"><ServiceCard entry={p} locale={locale} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section aria-labelledby="prinsip-title" class="border-t border-border">
+    <div class="container-site grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
+      <SectionHeading id="prinsip-title" title={copy.principlesTitle} />
+      <div class="grid gap-x-12 sm:grid-cols-2">
+        {copy.principles.map((w) => (
+          <div class="border-t border-border py-7">
+            <h3 class="flex items-center gap-3 text-xl"><span class="size-2 shrink-0 rounded-full bg-(--color-dot)" aria-hidden="true"></span>{w.title}</h3>
+            <p class="mt-3 leading-relaxed text-muted">{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section aria-labelledby="alur-title" class="border-t border-border">
+    <div class="container-site py-20 sm:py-28">
+      <h2 id="alur-title" class={h2}>{copy.flowTitle}</h2>
+      <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+        {copy.flow.map((s, i) => (
+          <li class="relative">
+            <div class="flex items-center gap-3" aria-hidden="true">
+              <span class:list={['num grid size-10 shrink-0 place-items-center rounded-full text-sm', i === copy.flow.length - 1 ? 'bg-(--color-gold) text-[#1c1c1a]' : 'bg-primary text-on-primary']}>{i + 1}</span>
+              {i < copy.flow.length - 1 && <span class="hidden h-px flex-1 bg-border lg:block"></span>}
+            </div>
+            <h3 class="mt-4 text-xl">{s.title}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Consultation form -->
+  <section aria-labelledby="mulai-title" class="border-t border-border bg-surface-2/60">
+    <div class="container-site grid items-start gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28">
+        <SectionHeading id="mulai-title" title={copy.formTitle} lead={copy.formLead} />
+        <ul class="mt-8 grid gap-3">
+          {copy.formPoints.map((p) => (
+            <li class="flex gap-3 leading-relaxed"><span class="mt-2.5 h-px w-5 shrink-0 bg-(--color-gold)" aria-hidden="true"></span>{p}</li>
+          ))}
+        </ul>
+      </div>
+      <KonsultasiBox locale={locale} id="konsultasi" headingLevel="h3" />
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section aria-labelledby="posts-title" class="border-t border-border">
+      <div class="container-site py-20 sm:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading id="posts-title" title={copy.postsTitle} />
+          <a href={pagePath('blog', locale)} class="link">{copy.allPosts}</a>
+        </div>
+        <ul class="mt-12 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+          {posts.map((p) => <li class="grid"><PostCard post={p} locale={locale} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="faq-title" class="border-t border-border">
+    <div class="container-site grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
+      <SectionHeading id="faq-title" title={copy.faqTitle} />
+      <Faq items={copy.faq} />
+    </div>
+  </section>
+
+  <div class="container-site pb-20 sm:pb-28">
+    <Cta locale={locale} title={copy.ctaTitle} text={copy.ctaText} />
+  </div>
+</BaseLayout>

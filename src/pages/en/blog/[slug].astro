@@ -1,0 +1,14 @@
+---
+import PostView from '../../../views/PostView.astro';
+import { assertContentValid, getPosts, postSlug, type PostEntry } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  await assertContentValid();
+  const entries = await getPosts('en');
+  return entries.map((entry) => ({ params: { slug: postSlug(entry) }, props: { entry } }));
+}
+
+interface Props { entry: PostEntry }
+const { entry } = Astro.props;
+---
+<PostView entry={entry} locale="en" />

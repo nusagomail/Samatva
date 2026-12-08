@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+
+interface Props { id: string; title: string; locale: Locale }
+const { id, title, locale } = Astro.props;
+const label = `${t(locale).content.playVideo}: ${title}`;
+---
+<a
+  class="yt group relative block aspect-video w-full overflow-hidden rounded-(--radius-card) border border-border bg-panel"
+  href={`https://www.youtube.com/watch?v=${id}`}
+  rel="noopener noreferrer"
+  aria-label={label}
+  data-yt-id={id}
+  data-yt-title={title}
+>
+  <img
+    src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+    width="480"
+    height="360"
+    loading="lazy"
+    alt=""
+    class="size-full object-cover"
+  />
+  <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+    <span class="grid size-16 place-items-center rounded-full bg-primary text-on-primary shadow-lg transition-transform group-hover:scale-110">
+      <svg viewBox="0 0 24 24" class="ml-1 size-7" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+    </span>
+  </span>
+</a>
+<script>
+  import '../scripts/youtube';
+</script>

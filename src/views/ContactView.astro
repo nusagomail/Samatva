@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WaButton from '../components/WaButton.astro';
+import KonsultasiBox from '../components/KonsultasiBox.astro';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/routes';
+import { bisnis } from '../data/bisnis';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Kontak: Konsultasi Hutang via WhatsApp | Samatva',
+    description: `Konsultasi hutang via WhatsApp atau telepon ${bisnis.teleponTampil}. Buka ${bisnis.jam.id}, melayani individu dan korporasi di seluruh Indonesia.`,
+    h1: 'Kontak dan konsultasi hutang via WhatsApp',
+    lead: 'Cara tercepat memulai adalah konsultasi hutang via WhatsApp: ceritakan kondisi Anda secara garis besar, lalu tim kami membalas pada jam operasional.',
+    waTitle: 'Chat WhatsApp',
+    waText: 'Kirim pesan kapan saja. Kami membalas pada jam operasional.',
+    phoneTitle: 'Telepon',
+    phoneText: 'Hubungi kami langsung pada jam operasional.',
+    addressTitle: 'Alamat',
+    hoursTitle: 'Jam operasional',
+    areaTitle: 'Area layanan',
+    areaText: 'Konsultasi dan pengiriman dokumen bisa dilakukan jarak jauh. Pertemuan tatap muka diatur sesuai kesepakatan.',
+  },
+  en: {
+    title: 'Contact: Debt Consultation on WhatsApp | Samatva',
+    description: `Debt consultation on WhatsApp or by phone at ${bisnis.teleponTampil}. Open ${bisnis.jam.en}, for individuals and companies across Indonesia.`,
+    h1: 'Contact us for a debt consultation on WhatsApp',
+    lead: 'The fastest way to start is a debt consultation on WhatsApp: give us the broad picture of your situation and our team replies during business hours.',
+    waTitle: 'WhatsApp chat',
+    waText: 'Send a message at any time. We reply during business hours.',
+    phoneTitle: 'Phone',
+    phoneText: 'Call us directly during business hours.',
+    addressTitle: 'Address',
+    hoursTitle: 'Business hours',
+    areaTitle: 'Service area',
+    areaText: 'Consultations and documents can be handled remotely. Face-to-face meetings are arranged by agreement.',
+  },
+}[locale];
+
+const path = pagePath('contact', locale);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.contact, path },
+];
+const label = 'text-sm font-medium text-muted';
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('contact', 'id'), en: pagePath('contact', 'en') }}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
+
+  <div class="container-site grid items-start gap-14 pb-20 sm:pb-28 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+    <div>
+      <section class="panel rounded-(--radius-card) p-8 sm:p-10">
+        <h2 class="text-[2rem] leading-tight">{copy.waTitle}</h2>
+        <p class="mt-3 text-panel-muted">{copy.waText}</p>
+        <WaButton locale={locale} variant="gold" class="mt-8" />
+      </section>
+
+      <dl class="mt-6 grid gap-x-10 sm:grid-cols-2">
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.phoneTitle}</dt>
+          <dd class="mt-2">
+            <a href={bisnis.teleponHref} class="num text-2xl underline decoration-border decoration-1 underline-offset-4 hover:decoration-(--color-gold)">{bisnis.teleponTampil}</a>
+            <p class="mt-1 text-sm text-muted">{copy.phoneText}</p>
+          </dd>
+        </div>
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.hoursTitle}</dt>
+          <dd class="mt-2 font-display text-xl font-semibold">{bisnis.jam[locale]}</dd>
+        </div>
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.addressTitle}</dt>
+          <dd class="mt-2"><address class="leading-relaxed not-italic">{bisnis.alamatSatuBaris}</address></dd>
+        </div>
+        <div class="border-b border-border py-6">
+          <dt class={label}>{copy.areaTitle}</dt>
+          <dd class="mt-2 font-display text-xl font-semibold">{d.footer.serviceAreaValue}</dd>
+          <dd class="mt-1 text-sm text-muted">{copy.areaText}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <KonsultasiBox locale={locale} />
+  </div>
+</BaseLayout>

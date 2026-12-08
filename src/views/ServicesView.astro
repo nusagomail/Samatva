@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Cta from '../components/Cta.astro';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath } from '../i18n/routes';
+import { getLayanan } from '../lib/content';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Layanan Negosiasi Hutang Individu & Korporasi | Samatva',
+    description:
+      'Layanan negosiasi hutang Samatva untuk individu dan korporasi: pemetaan kewajiban, proposal ke kreditur, dan pendampingan sampai kesepakatan tertulis.',
+    h1: 'Layanan negosiasi hutang',
+    lead: 'Samatva menyediakan layanan negosiasi hutang untuk dua jenis klien: individu yang cicilannya terlalu berat, dan perusahaan yang kewajibannya tidak lagi sejalan dengan arus kas.',
+    compareTitle: 'Perbandingan singkat',
+    compareHead: ['', 'Individu', 'Korporasi'],
+    compare: [
+      { k: 'Untuk', v: ['Karyawan, profesional, pemilik usaha perorangan', 'Perusahaan, UMKM, badan usaha'] },
+      { k: 'Jenis hutang', v: ['Kartu kredit, KTA, KPR, kredit kendaraan, pinjol', 'Modal kerja, investasi, leasing, hutang dagang'] },
+      { k: 'Dasar proposal', v: ['Penghasilan dan pengeluaran rumah tangga', 'Laporan keuangan dan proyeksi arus kas'] },
+      { k: 'Konsultasi awal', v: ['Via WhatsApp', 'Via WhatsApp'] },
+    ],
+  },
+  en: {
+    title: 'Debt Negotiation Support for Individuals & Companies | Samatva',
+    description:
+      "Samatva's debt negotiation support for individuals and companies: mapping obligations, proposals to creditors and support until a written agreement.",
+    h1: 'Debt negotiation support',
+    lead: 'Samatva offers debt negotiation support for two kinds of clients: individuals whose repayments have become too heavy, and companies whose obligations no longer match their cash flow.',
+    compareTitle: 'At a glance',
+    compareHead: ['', 'Individuals', 'Companies'],
+    compare: [
+      { k: 'For', v: ['Employees, professionals, sole proprietors', 'Companies, SMEs, other businesses'] },
+      { k: 'Types of debt', v: ['Credit cards, personal loans, mortgages, vehicle loans, online loans', 'Working capital, investment, leasing, trade debt'] },
+      { k: 'Proposal based on', v: ['Household income and spending', 'Financial statements and cash flow projections'] },
+      { k: 'First consultation', v: ['On WhatsApp', 'On WhatsApp'] },
+    ],
+  },
+}[locale];
+
+const layanan = await getLayanan(locale);
+const path = pagePath('services', locale);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.services, path },
+];
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('services', 'id'), en: pagePath('services', 'en') }}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
+
+  <div class="container-site pb-20 sm:pb-28">
+    <ul class="grid gap-6 md:grid-cols-2">
+      {layanan.map((p) => <li class="grid"><ServiceCard entry={p} locale={locale} headingLevel="h2" /></li>)}
+    </ul>
+
+    <section aria-labelledby="ringkasan" class="mt-24">
+      <h2 id="ringkasan" class="text-[2rem] leading-[1.1] sm:text-[2.5rem]">{copy.compareTitle}</h2>
+      <div class="mt-8 overflow-x-auto rounded-(--radius-control) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-focus)" tabindex="0" role="region" aria-labelledby="ringkasan">
+        <table class="w-full min-w-[36rem] text-left">
+          <thead>
+            <tr class="border-b border-border text-sm text-muted">
+              {copy.compareHead.map((h, i) => (i === 0 ? <td class="py-3 pr-4"></td> : <th scope="col" class="py-3 pr-4 font-display text-base font-semibold text-text">{h}</th>))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border border-b border-border">
+            {copy.compare.map((r) => (
+              <tr>
+                <th scope="row" class="w-[22%] py-5 pr-4 align-top text-sm font-medium text-muted">{r.k}</th>
+                {r.v.map((v) => <td class="py-5 pr-4 align-top leading-relaxed">{v}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-site pb-20 sm:pb-28">
+    <Cta locale={locale} />
+  </div>
+</BaseLayout>

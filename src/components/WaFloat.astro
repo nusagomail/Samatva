@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { waLink } from '../lib/whatsapp';
+import WaIcon from './WaIcon.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<a
+  href={waLink(locale)}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={t(locale).buttons.whatsapp}
+  title={t(locale).buttons.whatsapp}
+  data-wa-float
+  class="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 grid size-14 place-items-center rounded-full bg-wa text-white shadow-(--shadow-float) ring-1 ring-white/20 transition-transform hover:scale-105 focus-visible:scale-105"
+>
+  <WaIcon class="size-7" />
+</a>

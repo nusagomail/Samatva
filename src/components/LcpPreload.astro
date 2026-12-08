@@ -1,0 +1,13 @@
+---
+/**
+ * Preloads the page's largest image (its AVIF candidates) so it downloads alongside the font and CSS.
+ * Use with slot="head" and the same widths/sizes as the <Img> it stands for, so the URLs match.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { src: ImageMetadata; widths: number[]; sizes: string }
+const { src, widths, sizes } = Astro.props;
+const img = src.format === 'svg' ? undefined : await getImage({ src, widths, sizes, format: 'avif' });
+---
+{img && <link rel="preload" as="image" type="image/avif" imagesrcset={img.srcSet.attribute} imagesizes={sizes} fetchpriority="high" />}

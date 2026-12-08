@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../i18n/ui';
+import { locales, t } from '../i18n/ui';
+import { pagePath, type Alternates } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  alternates: Alternates;
+  /** Used when the current page has no translation in the target locale. */
+  fallback?: string;
+  class?: string;
+}
+const { locale, alternates, fallback, class: className = '' } = Astro.props;
+const d = t(locale).language;
+const items = locales.map((l) => ({
+  locale: l,
+  href: l === locale ? (alternates[l] ?? pagePath('home', l)) : (alternates[l] ?? fallback ?? pagePath('home', l)),
+  name: t(l).language[l],
+  current: l === locale,
+}));
+---
+<nav aria-label={d.label} class:list={['inline-flex shrink-0 items-center rounded-(--radius-control) border border-border p-0.5 text-xs font-semibold tracking-wider', className]}>
+  {items.map((it) => (
+    <a
+      href={it.href}
+      hreflang={it.locale}
+      lang={it.locale}
+      aria-current={it.current ? 'true' : undefined}
+      title={it.name}
+      class:list={[
+        'grid h-8 min-w-9 place-items-center rounded-[7px] px-1.5 uppercase transition-colors sm:min-w-10 sm:px-2',
+        it.current ? 'bg-text text-bg' : 'text-muted hover:text-text',
+      ]}
+    >
+      <span aria-hidden="true">{it.locale}</span>
+      <span class="sr-only">{it.name}</span>
+    </a>
+  ))}
+</nav>

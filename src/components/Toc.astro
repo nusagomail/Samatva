@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+
+interface Props { headings: { depth: number; slug: string; text: string }[]; locale: Locale }
+const { headings, locale } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length >= 3 && (
+  <nav aria-label={t(locale).content.toc} class="card p-5 text-sm">
+    <p class="mb-3 font-display text-lg font-semibold">{t(locale).content.toc}</p>
+    <ul class="space-y-2">
+      {items.map((h) => (
+        <li class:list={[h.depth === 3 && 'ml-4']}>
+          <a href={`#${h.slug}`} class="text-muted hover:text-accent-text">{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

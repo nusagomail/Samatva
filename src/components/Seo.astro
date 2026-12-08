@@ -1,0 +1,54 @@
+---
+import { getSiteUrl, isIndexable } from '../lib/site';
+import type { Locale } from '../i18n/ui';
+import type { Alternates } from '../i18n/routes';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  path: string;
+  alternates: Alternates;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  noindex?: boolean;
+}
+
+const {
+  title, description, locale, path, alternates,
+  image = '/og-default.png', type = 'website', jsonld = [], noindex = false,
+} = Astro.props;
+
+const site = getSiteUrl();
+const canonical = new URL(path, site).href;
+const ogImage = new URL(image, site).href;
+const hreflangs = (Object.entries(alternates) as [Locale, string][])
+  .filter(([, p]) => Boolean(p))
+  .map(([l, p]) => ({ lang: l, href: new URL(p, site).href }));
+const xDefault = alternates.id ? new URL(alternates.id, site).href : undefined;
+const ogLocale = locale === 'id' ? 'id_ID' : 'en_US';
+const ogAlt = locale === 'id' ? 'en_US' : 'id_ID';
+const hasAlt = hreflangs.some((h) => h.lang !== locale);
+const robots = !isIndexable(site) || noindex;
+const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{!noindex && <link rel="canonical" href={canonical} />}
+{hreflangs.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
+{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+{robots && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Samatva" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={ogLocale} />
+{hasAlt && <meta property="og:locale:alternate" content={ogAlt} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{ld.map((j) => <script type="application/ld+json" set:html={j} />)}

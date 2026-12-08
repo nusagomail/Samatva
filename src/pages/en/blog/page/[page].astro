@@ -1,0 +1,14 @@
+---
+import BlogIndexView from '../../../../views/BlogIndexView.astro';
+import { assertContentValid, blogPageCount } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  await assertContentValid();
+  const last = await blogPageCount('en');
+  // Page 1 lives at /en/blog/, so only pages 2..last are generated here.
+  return Array.from({ length: Math.max(0, last - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+
+const page = Number(Astro.params.page);
+---
+<BlogIndexView locale="en" page={page} />

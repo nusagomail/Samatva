@@ -1,0 +1,14 @@
+---
+import ServiceView from '../../../views/ServiceView.astro';
+import { assertContentValid, getLayanan, type LayananEntry } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  await assertContentValid();
+  const entries = await getLayanan('en');
+  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+interface Props { entry: LayananEntry }
+const { entry } = Astro.props;
+---
+<ServiceView entry={entry} locale="en" />

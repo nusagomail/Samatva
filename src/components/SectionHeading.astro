@@ -1,0 +1,11 @@
+---
+/** Optional kicker + h2 + optional lead, used to open page sections consistently. */
+interface Props { eyebrow?: string; title: string; lead?: string; id?: string; class?: string }
+const { eyebrow, title, lead, id, class: className = '' } = Astro.props;
+---
+<div class:list={['max-w-2xl', className]}>
+  {eyebrow && <p class="kicker">{eyebrow}</p>}
+  <h2 id={id} class:list={['text-[2rem] leading-[1.1] sm:text-[2.75rem]', eyebrow && 'mt-2']}>{title}</h2>
+  {lead && <p class="mt-5 text-lg leading-relaxed text-muted">{lead}</p>}
+  <slot />
+</div>

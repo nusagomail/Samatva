@@ -1,0 +1,23 @@
+---
+import Breadcrumb from './Breadcrumb.astro';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  crumbs: { name: string; path: string }[];
+  locale: Locale;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+const { crumbs, locale, eyebrow, title, lead } = Astro.props;
+---
+<section>
+  <div class="container-site pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <Breadcrumb items={crumbs} locale={locale} />
+    {eyebrow && <p class="kicker mt-10">{eyebrow}</p>}
+    <h1 class:list={['max-w-4xl text-[2.5rem] leading-[1.06] sm:text-6xl lg:text-[4.25rem]', eyebrow ? 'mt-3' : 'mt-10']}>{title}</h1>
+    {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p>}
+    <slot />
+    <div class="settle mt-12 sm:mt-14" aria-hidden="true"></div>
+  </div>
+</section>
