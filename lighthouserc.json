@@ -5,7 +5,7 @@
         "http://localhost:8787/",
         "http://localhost:8787/layanan/negosiasi-hutang-individu/",
         "http://localhost:8787/en/services/personal-debt-negotiation/",
-        "http://localhost:8787/blog/cara-membaca-ukuran-ban-serep/"
+        "http://localhost:8787/blog/apa-itu-negosiasi-hutang/"
       ],
       "numberOfRuns": 3,
       "settings": {
