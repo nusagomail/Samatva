@@ -1,0 +1,31 @@
+---
+import Img from './Img.astro';
+import type { Locale } from '../i18n/ui';
+import { blogPath } from '../i18n/routes';
+import { postSlug, type PostEntry } from '../lib/content';
+
+interface Props { post: PostEntry; locale: Locale; headingLevel?: 'h2' | 'h3' }
+const { post, locale, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = post;
+const href = blogPath(postSlug(post), locale);
+const tag = data.tag[0] ? data.tag[0].charAt(0).toUpperCase() + data.tag[0].slice(1) : '';
+const date = new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(data.terbit);
+---
+<article class="group relative flex flex-col">
+  <div class="aspect-video overflow-hidden rounded-(--radius-card) bg-surface-2">
+    <Img
+      src={data.sampul}
+      alt=""
+      widths={[320, 480, 640]}
+      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+      class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+    />
+  </div>
+  <p class="mt-5 text-sm text-muted">
+    {tag && <span class="text-accent-text">{tag}</span>}
+    {tag && <span aria-hidden="true"> · </span>}
+    <time datetime={data.terbit.toISOString()}>{date}</time>
+  </p>
+  <Heading class="mt-2 text-[1.375rem] leading-snug"><a href={href} class="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-1 group-hover:underline-offset-4">{data.judul}</a></Heading>
+  <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{data.deskripsi}</p>
+</article>

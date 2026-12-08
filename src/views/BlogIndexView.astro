@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import Cta from '../components/Cta.astro';
+import { t, locales, type Locale } from '../i18n/ui';
+import { blogIndexPath, pagePath, type Alternates } from '../i18n/routes';
+import { getPosts, POSTS_PER_PAGE } from '../lib/content';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale; page?: number }
+const { locale, page = 1 } = Astro.props;
+const d = t(locale);
+
+const copy = {
+  id: {
+    title: 'Blog: Panduan Mengelola Hutang | Samatva',
+    description:
+      'Panduan mengelola hutang dari Samatva: memahami negosiasi hutang, restrukturisasi kredit, dan menyiapkan dokumen sebelum konsultasi.',
+    h1: 'Panduan mengelola hutang',
+    lead: 'Panduan mengelola hutang dari tim Samatva, mulai dari memahami cara kerja negosiasi dengan kreditur hingga pilihan restrukturisasi kredit dan dokumen yang perlu disiapkan.',
+    empty: 'Belum ada artikel. Silakan kunjungi kembali nanti.',
+    pageTitle: (n: number) => `Blog: Panduan Mengelola Hutang, Halaman ${n} | Samatva`,
+    pageDescription: (n: number) => `Panduan mengelola hutang dari Samatva, halaman ${n}: negosiasi, restrukturisasi kredit, dan persiapan konsultasi.`,
+  },
+  en: {
+    title: 'Blog: Debt Management Guides | Samatva',
+    description:
+      'Debt management guides from Samatva: how debt negotiation works, loan restructuring, and what to prepare before a consultation.',
+    h1: 'Debt management guides',
+    lead: 'Debt management guides from the Samatva team, from how negotiation with creditors works to loan restructuring options and the documents to prepare.',
+    empty: 'No articles yet. Please check back soon.',
+    pageTitle: (n: number) => `Blog: Debt Management Guides, Page ${n} | Samatva`,
+    pageDescription: (n: number) => `Debt management guides from Samatva, page ${n}: negotiation, loan restructuring and preparing for a consultation.`,
+  },
+}[locale];
+
+const all = await getPosts(locale);
+const last = Math.max(1, Math.ceil(all.length / POSTS_PER_PAGE));
+const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+
+const lastPages = Object.fromEntries(
+  await Promise.all(
+    locales.map(async (l) => [l, Math.max(1, Math.ceil((await getPosts(l)).length / POSTS_PER_PAGE))] as const),
+  ),
+) as Record<Locale, number>;
+const alternates: Alternates = {};
+for (const l of locales) if (page <= lastPages[l]) alternates[l] = blogIndexPath(l, page);
+
+const path = blogIndexPath(locale, page);
+const blogRoot = { name: d.nav.blog, path: pagePath('blog', locale) };
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  blogRoot,
+  ...(page > 1 ? [{ name: `${d.content.page} ${page}`, path }] : []),
+];
+---
+<BaseLayout
+  title={page > 1 ? copy.pageTitle(page) : copy.title}
+  description={page > 1 ? copy.pageDescription(page) : copy.description}
+  locale={locale}
+  path={path}
+  alternates={alternates}
+  langFallback={pagePath('blog', locale === 'id' ? 'en' : 'id')}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+>
+  <section>
+    <div class="container-site pt-8 pb-12 sm:pt-12 sm:pb-16">
+      <Breadcrumb items={crumbs} locale={locale} />
+      <h1 class="mt-10 max-w-4xl text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl">{copy.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{copy.lead}</p>
+      <div class="settle mt-12 sm:mt-14" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="container-site pb-12 sm:pb-16">
+    {posts.length > 0 ? (
+      <ul class="grid gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        {posts.map((p) => <li class="grid"><PostCard post={p} locale={locale} headingLevel="h2" /></li>)}
+      </ul>
+    ) : (
+      <p class="text-muted">{copy.empty}</p>
+    )}
+    <div class="mt-10"><Pagination current={page} last={last} locale={locale} /></div>
+  </div>
+
+  <div class="container-site pb-16 sm:pb-20">
+    <Cta locale={locale} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,71 @@
+export const id = {
+  meta: { skipToContent: 'Lewati ke konten utama' },
+  nav: {
+    home: 'Beranda',
+    services: 'Layanan',
+    about: 'Tentang Kami',
+    contact: 'Kontak',
+    blog: 'Blog',
+    privacy: 'Kebijakan Privasi',
+    main: 'Navigasi utama',
+    openMenu: 'Buka menu',
+    closeMenu: 'Tutup menu',
+    breadcrumb: 'Jejak halaman',
+  },
+  buttons: {
+    whatsapp: 'Konsultasi via WhatsApp',
+    viewServices: 'Lihat Layanan',
+    readMore: 'Lihat Detail',
+    call: 'Telepon',
+  },
+  content: {
+    playVideo: 'Putar video',
+    videoTitle: 'Video',
+    toc: 'Daftar Isi',
+    pagination: 'Navigasi halaman',
+    prev: 'Sebelumnya',
+    next: 'Berikutnya',
+    page: 'Halaman',
+    ctaTitle: 'Ceritakan kondisi hutang Anda',
+    ctaText: 'Konsultasi awal lewat WhatsApp. Ceritakan secara garis besar; kami bantu memetakan langkah yang masuk akal.',
+    ctaTextService: 'Ada pertanyaan tentang {service}? Hubungi kami lewat WhatsApp untuk konsultasi awal.',
+  },
+  theme: {
+    light: 'Mode terang',
+    dark: 'Mode gelap',
+    toggle: 'Ganti tema',
+  },
+  language: {
+    label: 'Bahasa',
+    id: 'Bahasa Indonesia',
+    en: 'English',
+  },
+  service: {
+    situasi: 'Cocok untuk Anda yang',
+    jenisHutang: 'Jenis hutang yang kami tangani',
+    cakupan: 'Yang kami kerjakan',
+    proses: 'Alur kerja',
+    dokumen: 'Dokumen yang perlu disiapkan',
+    faq: 'Pertanyaan umum',
+    relatedServices: 'Layanan terkait',
+    relatedArticles: 'Artikel terkait',
+  },
+  footer: {
+    tagline: 'Konsultan jasa negosiasi hutang untuk individu dan korporasi. Dari gejolak ke stabil.',
+    pages: 'Halaman',
+    hours: 'Jam Operasional',
+    serviceArea: 'Area layanan',
+    serviceAreaValue: 'Seluruh Indonesia',
+    address: 'Alamat',
+    contact: 'Kontak',
+    rights: 'Hak cipta dilindungi.',
+  },
+  notFound: {
+    title: 'Halaman Tidak Ditemukan',
+    text: 'Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan.',
+    backHome: 'Kembali ke Beranda',
+  },
+} as const;
+
+type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
+export type Dict = Widen<typeof id>;

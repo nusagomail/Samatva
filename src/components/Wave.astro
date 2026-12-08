@@ -1,0 +1,16 @@
+---
+/**
+ * Decorative line from the logo: a wave that settles into a flat line ending in a gold dot.
+ * `korporasi` stacks a second, quieter line beneath (several creditors, one strategy).
+ */
+interface Props { class?: string; variant?: 'individu' | 'korporasi' }
+const { class: className = '', variant = 'individu' } = Astro.props;
+const wave = 'M3 0C3 -10 8 -21.5 14 -21.5C22 -21.5 28 17 36 17C43 17 48 -9 55 -9C58 -9 60 0 63 0L89 0';
+---
+<svg class={className} viewBox={variant === 'korporasi' ? '0 -26 100 66' : '0 -26 100 47'} fill="none" aria-hidden="true">
+  <path d={wave} stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="94" cy="0" r="5" fill="var(--color-dot)" />
+  {variant === 'korporasi' && (
+    <path d="M3 32C9 32 12 24 18 24C24 24 27 32 33 32L89 32" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+  )}
+</svg>

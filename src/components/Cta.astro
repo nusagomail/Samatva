@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import WaButton from './WaButton.astro';
+
+interface Props { locale: Locale; serviceName?: string; title?: string; text?: string; label?: string; href?: string }
+const { locale, serviceName, title, label, href } = Astro.props;
+const d = t(locale).content;
+const text = Astro.props.text ?? (serviceName ? d.ctaTextService.replace('{service}', serviceName) : d.ctaText);
+---
+<section class="panel relative overflow-hidden rounded-(--radius-card) px-8 py-12 sm:px-14 sm:py-16">
+  <svg class="pointer-events-none absolute -right-10 -bottom-6 w-[28rem] max-w-[80%] text-panel-border" viewBox="0 0 100 40" fill="none" aria-hidden="true">
+    <path d="M3 20C3 10 8 -1.5 14 -1.5C22 -1.5 28 37 36 37C43 37 48 11 55 11C58 11 60 20 63 20L89 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    <circle cx="94" cy="20" r="2.4" fill="var(--color-dot)" />
+  </svg>
+  <div class="relative grid items-end gap-8 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
+    <div>
+      <h2 class="text-[2rem] leading-[1.12] sm:text-5xl">{title ?? d.ctaTitle}</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-panel-muted">{text}</p>
+    </div>
+    <div class="lg:justify-self-end">
+      <WaButton locale={locale} serviceName={serviceName} variant="gold" label={label} href={href} class="h-auto whitespace-normal" />
+    </div>
+  </div>
+</section>

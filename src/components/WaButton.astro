@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { waLink } from '../lib/whatsapp';
+import WaIcon from './WaIcon.astro';
+
+interface Props {
+  locale: Locale;
+  serviceName?: string;
+  variant?: 'primary' | 'ghost' | 'gold';
+  class?: string;
+  label?: string;
+  /** Overrides the generated wa.me link (e.g. a pre-filled message). */
+  href?: string;
+}
+const { locale, serviceName, variant = 'primary', class: className = '', label, href } = Astro.props;
+const variants = { primary: 'btn-primary', ghost: 'btn-ghost', gold: 'btn-gold' };
+---
+<a
+  href={href ?? waLink(locale, serviceName)}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={['btn', variants[variant], className]}
+  data-wa-button
+>
+  <WaIcon class="size-5 shrink-0" />
+  <span>{label ?? t(locale).buttons.whatsapp}</span>
+</a>

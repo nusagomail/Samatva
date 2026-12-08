@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Garis bergelombang yang mereda">
+  <rect width="1200" height="800" fill="#f4f1ea"/>
+  <path d="M160 400C160 260 230 150 310 150C420 150 500 640 610 640C710 640 780 300 880 300C930 300 950 400 990 400H1020" fill="none" stroke="#0f4c45" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1080" cy="400" r="40" fill="#b8893a"/>
+</svg>

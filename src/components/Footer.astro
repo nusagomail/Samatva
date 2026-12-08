@@ -1,0 +1,83 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { pagePath, servicePath, type PageKey } from '../i18n/routes';
+import { bisnis } from '../data/bisnis';
+import { getLayanan } from '../lib/content';
+import Logo from './Logo.astro';
+import WaButton from './WaButton.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const keys: PageKey[] = ['home', 'services', 'about', 'blog', 'contact'];
+const layanan = await getLayanan(locale);
+const year = new Date().getFullYear();
+const heading = 'mb-4 text-sm font-semibold text-panel-muted';
+const big = {
+  id: 'Dari gejolak ke stabil. Mulai dari satu percakapan.',
+  en: 'From turbulence to stability. It starts with one conversation.',
+}[locale];
+---
+<footer class="panel mt-auto">
+  <div class="container-site pt-16 pb-12 sm:pt-20">
+    <p class="max-w-3xl font-display text-[2rem] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-5xl">{big}</p>
+    <WaButton locale={locale} variant="gold" class="mt-9" />
+    <div class="settle mt-14" aria-hidden="true"></div>
+  </div>
+  <div class="container-site grid gap-10 pt-2 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <div class="sm:col-span-2 lg:col-span-4">
+      <a href={pagePath('home', locale)} class="inline-block text-panel-text" aria-label={`${bisnis.nama} — ${d.nav.home}`}>
+        <Logo class="h-8 w-auto" />
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-panel-muted">{d.footer.tagline}</p>
+    </div>
+
+    <nav class="lg:col-span-3" aria-label={d.nav.services}>
+      <h2 class={heading}>{d.nav.services}</h2>
+      <ul class="space-y-2.5 text-sm">
+        {layanan.map((p) => (
+          <li><a href={servicePath(p.data.slug, locale)} class="hover:text-accent-text">{p.data.nama}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class={heading}>{d.footer.contact}</h2>
+      <dl class="space-y-4 text-sm">
+        <div>
+          <dt class="sr-only">{d.buttons.call}</dt>
+          <dd><a href={bisnis.teleponHref} class="text-base font-semibold tabular-nums underline decoration-panel-border underline-offset-4 hover:decoration-accent-text">{bisnis.teleponTampil}</a></dd>
+        </div>
+        <div>
+          <dt class="sr-only">{d.footer.address}</dt>
+          <dd><address class="leading-relaxed text-panel-muted not-italic">{bisnis.alamatSatuBaris}</address></dd>
+        </div>
+        <div>
+          <dt class="text-panel-muted">{d.footer.hours}</dt>
+          <dd class="mt-1">{bisnis.jam[locale]}</dd>
+        </div>
+        <div>
+          <dt class="text-panel-muted">{d.footer.serviceArea}</dt>
+          <dd class="mt-1">{d.footer.serviceAreaValue}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <nav class="lg:col-span-2" aria-label={d.footer.pages}>
+      <h2 class={heading}>{d.footer.pages}</h2>
+      <ul class="space-y-2.5 text-sm">
+        {keys.map((k) => (
+          <li><a href={pagePath(k, locale)} class="hover:text-accent-text">{d.nav[k]}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-panel-border">
+    <div class="container-site flex flex-col gap-2 pt-6 pb-24 text-xs text-panel-muted sm:flex-row sm:items-center sm:justify-between sm:pb-6">
+      <p>© {year} {bisnis.nama}. {d.footer.rights}</p>
+      <a href={pagePath('privacy', locale)} class="hover:text-panel-text">{d.nav.privacy}</a>
+    </div>
+  </div>
+</footer>

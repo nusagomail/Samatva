@@ -1,0 +1,7 @@
+---
+import BlogIndexView from '../../views/BlogIndexView.astro';
+import { assertContentValid } from '../../lib/content';
+
+await assertContentValid();
+---
+<BlogIndexView locale="id" />

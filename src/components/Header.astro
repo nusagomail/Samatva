@@ -1,0 +1,98 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { pagePath, type Alternates, type PageKey } from '../i18n/routes';
+import { bisnis } from '../data/bisnis';
+import Logo from './Logo.astro';
+import LangSwitcher from './LangSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import WaButton from './WaButton.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Alternates;
+  langFallback?: string;
+}
+const { locale, path, alternates, langFallback } = Astro.props;
+const d = t(locale);
+const keys: PageKey[] = ['home', 'services', 'about', 'blog', 'contact'];
+const links = keys.map((k) => {
+  const href = pagePath(k, locale);
+  const current = k === 'home' ? path === href : path.startsWith(href);
+  return { href, label: d.nav[k], current, exact: path === href };
+});
+const homeHref = pagePath('home', locale);
+---
+<header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-bg">
+  <div class="container-site relative flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-6">
+    <a href={homeHref} class="-m-1 shrink-0 p-1 text-primary dark:text-text" aria-label={`${bisnis.nama} — ${d.nav.home}`}>
+      <Logo class="h-5 w-auto min-[400px]:h-7 sm:h-8" />
+    </a>
+
+    <nav aria-label={d.nav.main} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={l.exact ? 'page' : undefined}
+              class:list={[
+                'relative px-3 py-2 text-[0.9375rem] font-medium transition-colors',
+                l.current ? 'text-text' : 'text-muted hover:text-text',
+              ]}
+            >
+              {l.label}
+              {l.current && <span class="absolute -bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-(--color-dot)" aria-hidden="true"></span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <LangSwitcher locale={locale} alternates={alternates} fallback={langFallback} />
+      <ThemeToggle locale={locale} class="size-10" />
+      <WaButton locale={locale} class="hidden min-h-10 py-2 lg:inline-flex" label="WhatsApp" />
+
+      <details class="group lg:hidden">
+        <summary
+          class="inline-grid size-10 cursor-pointer list-none place-items-center rounded-(--radius-control) border border-border text-text transition-colors hover:border-text [&::-webkit-details-marker]:hidden"
+        >
+          <span class="sr-only group-open:hidden">{d.nav.openMenu}</span>
+          <span class="sr-only hidden group-open:inline">{d.nav.closeMenu}</span>
+          <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16" /></svg>
+          <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </summary>
+
+        <div class="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-bg px-5 pt-2 pb-6 shadow-(--shadow-card) sm:px-8">
+          <nav aria-label={d.nav.main}>
+            <ul class="divide-y divide-border">
+              {links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    aria-current={l.exact ? 'page' : undefined}
+                    class:list={[
+                      'flex items-center justify-between py-4 font-display text-2xl font-semibold',
+                      l.current ? 'text-text' : 'text-muted hover:text-text',
+                    ]}
+                  >
+                    <span>{l.label}</span>
+                    {l.current && <span class="size-2 rounded-full bg-(--color-dot)" aria-hidden="true"></span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="settle mt-2" aria-hidden="true"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 py-5">
+            <span class="text-sm text-muted">{d.footer.contact}</span>
+            <a href={bisnis.teleponHref} class="text-sm font-semibold text-text tabular-nums">{bisnis.teleponTampil}</a>
+          </div>
+          <WaButton locale={locale} class="w-full" />
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
