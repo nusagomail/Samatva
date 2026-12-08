@@ -1,6 +1,6 @@
 ---
 name: ubah-konten
-description: Gunakan saat mengubah teks, judul, FAQ, ruang lingkup layanan, pilihan form konsultasi, atau gambar di situs samatva.id (beranda, halaman layanan, tentang, kontak, privasi). Memastikan ID dan EN berubah bersamaan, kata kunci tetap terpenuhi, dan tidak ada klaim baru di luar docs/fakta-bisnis.md.
+description: Gunakan saat mengubah teks, judul, FAQ, ruang lingkup layanan, kartu konsultasi WhatsApp, atau gambar di situs samatva.id (beranda, halaman layanan, tentang, kontak, privasi). Memastikan ID dan EN berubah bersamaan, kata kunci tetap terpenuhi, dan tidak ada klaim baru di luar docs/fakta-bisnis.md.
 ---
 
 # Mengubah konten situs
@@ -32,9 +32,9 @@ description: Gunakan saat mengubah teks, judul, FAQ, ruang lingkup layanan, pili
 menampilkan biaya, catat dulu di `docs/fakta-bisnis.md`, lalu ubah tes harga di `tests/dist/pages.test.ts` atas
 permintaan itu.
 
-**Pilihan form konsultasi** (jenis hutang, rentang total hutang, jumlah kreditur, kondisi pembayaran). Ubah di
-`src/data/konsultasi.ts`, label ID dan EN sekaligus. Teks pesan WhatsApp ada di `src/lib/whatsapp.ts`
-(perbarui `tests/unit/whatsapp.test.ts` dan `tests/e2e/services.spec.ts` bila kalimatnya berubah).
+**Konsultasi WhatsApp.** Situs tidak memakai formulir (keputusan pemilik). Daftar "yang bisa diceritakan" ada di
+`src/components/KonsultasiWa.astro`; sapaan pesan WhatsApp di `src/lib/whatsapp.ts` (perbarui
+`tests/unit/whatsapp.test.ts` dan `tests/e2e/services.spec.ts` bila kalimatnya berubah).
 
 **Gambar.** Gambar Open Graph dibuat oleh `python3 scripts/gen-brand.py` ke `src/assets/brand/og.jpg`. Sampul
 artikel ada di `src/assets/blog/`. Logo ada di `src/components/Logo.astro` dan `public/favicon.svg`; ikuti panduan

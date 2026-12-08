@@ -7,7 +7,7 @@ export const layananKeys = [
 ] as const;
 export type LayananKey = (typeof layananKeys)[number];
 
-/** Who a service is for; the consultation form uses it to preset the client type. */
+/** Who a service is for; the WhatsApp consultation card uses it to tailor its checklist. */
 export const jenisKlienList = ['individu', 'korporasi'] as const;
 export type JenisKlien = (typeof jenisKlienList)[number];
 

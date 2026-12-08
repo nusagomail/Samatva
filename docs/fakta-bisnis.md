@@ -51,4 +51,5 @@ baru, atau dijadikan dasar klaim tambahan sebelum pemilik mengonfirmasi.
   debitur, kreditur, restrukturisasi, KTA, KPR, kartu kredit, pinjol (pinjaman online), multifinance, leasing,
   debt collector, tenor, cicilan, denda, bunga, write-off, BI Checking/SLIK OJK, WhatsApp, via, cookie, form.
 - Tanpa emoji, tanpa tanda seru beruntun, tanpa "terbaik/nomor 1" atau klaim lain yang tidak ada buktinya.
-- Tombol utama: "Konsultasi via WhatsApp". Tombol form: "Kirim via WhatsApp".
+- Tombol utama: "Konsultasi via WhatsApp".
+- Situs tidak memakai formulir. Konsultasi langsung lewat WhatsApp (keputusan pemilik, 8 Desember 2026).

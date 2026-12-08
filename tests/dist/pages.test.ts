@@ -182,32 +182,27 @@ describe('pages', () => {
     }
   });
 
-  it('the consultation form builds a WhatsApp message on home, contact and service pages', () => {
-    const withForm = ['index.html', 'en/index.html', 'kontak/index.html', 'en/contact/index.html', ...serviceFiles];
-    for (const f of withForm) {
+  it('there are no forms; home, contact and service pages offer a direct WhatsApp consultation', () => {
+    for (const f of listHtml()) {
       const doc = loadHtml(f);
-      const form = doc.querySelector('[data-konsul]');
-      expect(form, f).toBeTruthy();
-      for (const key of ['nama', 'kota', 'total', 'kreditur', 'cerita']) {
-        expect(form!.querySelector(`[data-f="${key}"]`), `${f}: ${key}`).toBeTruthy();
-      }
-      expect(form!.querySelectorAll('input[data-jenis]').length, f).toBeGreaterThan(3);
-      expect(form!.querySelectorAll('input[data-kondisi]').length, f).toBe(4);
-      const link = form!.querySelector('a[data-konsul-link]');
+      expect(doc.querySelectorAll('form, input, select, textarea'), f).toHaveLength(0);
+    }
+    const withCard = ['index.html', 'en/index.html', 'kontak/index.html', 'en/contact/index.html', ...serviceFiles];
+    for (const f of withCard) {
+      const card = loadHtml(f).querySelector('[data-konsultasi-wa]');
+      expect(card, f).toBeTruthy();
+      const link = card!.querySelector(WA);
       expect(link, f).toBeTruthy();
       const text = new URL(link!.getAttribute('href')!).searchParams.get('text') ?? '';
-      expect(text, f).toMatch(
-        f.startsWith('en/') ? /^Hello Samatva, I would like a debt negotiation consultation\./ : /^Halo Samatva, saya ingin konsultasi negosiasi hutang\./,
-      );
+      expect(text, f).toMatch(f.startsWith('en/') ? /^Hello Samatva, I would like a consultation about / : /^Halo Samatva, saya ingin konsultasi tentang /);
     }
-    // On a service page the client type is preset and the message names the service.
-    const corp = loadHtml('layanan/negosiasi-hutang-korporasi/index.html').querySelector('[data-konsul]')!;
-    const text = new URL(corp.querySelector('a[data-konsul-link]')!.getAttribute('href')!).searchParams.get('text')!;
-    expect(text).toContain('*Layanan: Negosiasi Hutang Korporasi*');
-    expect(text).toContain('Jenis klien: Korporasi');
-    expect(corp.querySelector('[data-f="perusahaan"]')).toBeTruthy();
-    const indiv = loadHtml('layanan/negosiasi-hutang-individu/index.html').querySelector('[data-konsul]')!;
-    expect(indiv.querySelector('[data-f="perusahaan"]')).toBeFalsy();
+    // On a service page the greeting names the service and the checklist fits the client type.
+    const corp = loadHtml('layanan/negosiasi-hutang-korporasi/index.html').querySelector('[data-konsultasi-wa]')!;
+    expect(new URL(corp.querySelector(WA)!.getAttribute('href')!).searchParams.get('text')).toBe(
+      'Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Korporasi*.',
+    );
+    expect(corp.text).toContain('Nama perusahaan');
+    expect(loadHtml('layanan/negosiasi-hutang-individu/index.html').querySelector('[data-konsultasi-wa]')!.text).not.toContain('Nama perusahaan');
   });
 
   it('home and service pages carry FAQ and service structured data', () => {

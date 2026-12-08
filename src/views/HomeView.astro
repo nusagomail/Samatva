@@ -4,7 +4,7 @@ import WaButton from '../components/WaButton.astro';
 import PostCard from '../components/PostCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import KonsultasiBox from '../components/KonsultasiBox.astro';
+import KonsultasiWa from '../components/KonsultasiWa.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import type { Locale } from '../i18n/ui';
@@ -72,10 +72,10 @@ const copy = {
       { title: 'Kesepakatan', text: 'Kesepakatan dituangkan secara tertulis, lalu Anda menjalankan jadwal baru.' },
     ],
     formTitle: 'Mulai dari satu percakapan',
-    formLead: 'Isi gambaran singkat kondisi Anda. Pesan WhatsApp tersusun otomatis, dan kami membalas pada jam operasional.',
+    formLead: 'Ceritakan kondisi Anda secara garis besar langsung lewat WhatsApp. Kami membalas pada jam operasional.',
     formPoints: [
       'Cukup gambaran umum; angka pasti dibahas kemudian.',
-      'Data yang Anda isi tidak dikirim ke server kami.',
+      'Tulis dengan kata-kata Anda sendiri; tidak ada formulir yang harus diisi.',
       'Konsultasi awal tidak dikenakan biaya.',
     ],
     postsTitle: 'Panduan',
@@ -142,10 +142,10 @@ const copy = {
       { title: 'Agreement', text: 'The agreement is put in writing and you follow the new schedule.' },
     ],
     formTitle: 'It starts with one conversation',
-    formLead: 'Give us a short overview of your situation. Your WhatsApp message is put together for you, and we reply during business hours.',
+    formLead: 'Tell us the broad picture of your situation directly on WhatsApp. We reply during business hours.',
     formPoints: [
       'A broad picture is enough; exact figures come later.',
-      'Nothing you enter is sent to our server.',
+      'Write in your own words; there is no form to fill in.',
       'The first consultation is free of charge.',
     ],
     postsTitle: 'Guides',
@@ -286,7 +286,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.75rem]';
     </div>
   </section>
 
-  <!-- Consultation form -->
+  <!-- Consultation on WhatsApp -->
   <section aria-labelledby="mulai-title" class="border-t border-border bg-surface-2/60">
     <div class="container-site grid items-start gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
       <div class="lg:sticky lg:top-28">
@@ -297,7 +297,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.75rem]';
           ))}
         </ul>
       </div>
-      <KonsultasiBox locale={locale} id="konsultasi" headingLevel="h3" />
+      <KonsultasiWa locale={locale} id="konsultasi" headingLevel="h3" />
     </div>
   </section>
 
