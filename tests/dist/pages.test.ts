@@ -206,7 +206,7 @@ describe('pages', () => {
       /IDR ?(?:40|55|300|400)(?:,000){2}\b/,
       /maksimal 10%|di bawah 10%|paling banyak 10%|maximum of 10%|below 10%|at most 10%/i,
       /5\s*[–-]\s*10%/,
-      /pengurangan (?:saldo )?hutang pokok|reduction (?:of|in) (?:the )?principal/i,
+      /pengurangan (?:saldo )?hutang pokok|pengurangan tunggakan pokok|reduc(?:tion|ing) (?:of |in )?(?:the )?principal/i,
       /minimum (?:total )?hutang (?:untuk|adalah)|minimum debt (?:amount )?(?:for|is) /i,
     ];
     for (const f of listHtml()) {
