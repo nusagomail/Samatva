@@ -16,7 +16,7 @@ export interface KataKunci {
 
 type PerBahasa = Record<Locale, KataKunci>;
 
-export const kataKunciHalaman: Record<'home' | 'services' | 'about' | 'contact' | 'blog' | 'privacy', PerBahasa> = {
+export const kataKunciHalaman: Record<'home' | 'services' | 'fees' | 'about' | 'contact' | 'blog' | 'privacy', PerBahasa> = {
   home: {
     id: { utama: 'jasa negosiasi hutang', pendukung: ['konsultan hutang', 'restrukturisasi kredit', 'keringanan cicilan'] },
     en: { utama: 'debt negotiation service', pendukung: ['debt consultant', 'loan restructuring', 'lower repayments'] },
@@ -24,6 +24,10 @@ export const kataKunciHalaman: Record<'home' | 'services' | 'about' | 'contact' 
   services: {
     id: { utama: 'layanan negosiasi hutang', pendukung: ['negosiasi hutang perorangan', 'negosiasi hutang perusahaan'] },
     en: { utama: 'debt negotiation services', pendukung: ['personal debt negotiation', 'corporate debt negotiation'] },
+  },
+  fees: {
+    id: { utama: 'biaya konsultasi hutang', pendukung: ['biaya pendampingan negosiasi hutang', 'success fee negosiasi hutang', 'analisis dokumen hutang', 'jasa negosiasi hutang'] },
+    en: { utama: 'debt negotiation fees', pendukung: ['debt consultation costs', 'success fee', 'document analysis'] },
   },
   about: {
     id: { utama: 'konsultan negosiasi hutang', pendukung: ['Samatva', 'kesepakatan yang setara'] },

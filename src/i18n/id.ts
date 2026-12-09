@@ -3,6 +3,7 @@ export const id = {
   nav: {
     home: 'Beranda',
     services: 'Layanan',
+    fees: 'Biaya',
     about: 'Tentang Kami',
     contact: 'Kontak',
     blog: 'Blog',

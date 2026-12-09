@@ -16,7 +16,7 @@ interface Props {
 }
 const { locale, path, alternates, langFallback } = Astro.props;
 const d = t(locale);
-const keys: PageKey[] = ['home', 'services', 'about', 'blog', 'contact'];
+const keys: PageKey[] = ['home', 'services', 'fees', 'about', 'blog', 'contact'];
 const links = keys.map((k) => {
   const href = pagePath(k, locale);
   const current = k === 'home' ? path === href : path.startsWith(href);
@@ -30,7 +30,7 @@ const homeHref = pagePath('home', locale);
       <Logo class="h-5 w-auto min-[400px]:h-7 sm:h-8" />
     </a>
 
-    <nav aria-label={d.nav.main} class="hidden lg:block">
+    <nav aria-label={d.nav.main} class="hidden xl:block">
       <ul class="flex items-center gap-1">
         {links.map((l) => (
           <li>
@@ -38,7 +38,7 @@ const homeHref = pagePath('home', locale);
               href={l.href}
               aria-current={l.exact ? 'page' : undefined}
               class:list={[
-                'relative px-3 py-2 text-[0.9375rem] font-medium transition-colors',
+                'relative whitespace-nowrap px-2.5 py-2 text-[0.9375rem] font-medium transition-colors xl:px-3',
                 l.current ? 'text-text' : 'text-muted hover:text-text',
               ]}
             >
@@ -55,7 +55,7 @@ const homeHref = pagePath('home', locale);
       <ThemeToggle locale={locale} class="size-10" />
       <WaButton locale={locale} class="hidden min-h-10 py-2 lg:inline-flex" label="WhatsApp" />
 
-      <details class="group lg:hidden">
+      <details class="group xl:hidden">
         <summary
           class="inline-grid size-10 cursor-pointer list-none place-items-center rounded-(--radius-control) border border-border text-text transition-colors hover:border-text [&::-webkit-details-marker]:hidden"
         >

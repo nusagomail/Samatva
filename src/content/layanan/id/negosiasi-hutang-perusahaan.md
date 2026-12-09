@@ -67,7 +67,7 @@ faq:
   - tanya: Berapa lama prosesnya?
     jawab: Bergantung pada kelengkapan data, jumlah kreditur, kompleksitas perkara, dan respons setiap kreditur. Kami menyampaikan perkiraan waktu setelah diagnosis awal.
   - tanya: Berapa biaya layanannya?
-    jawab: Konsultasi awal tidak dikenakan biaya. Biaya pendampingan kami sampaikan setelah memahami skala dan kondisi usaha, sebelum pekerjaan dimulai.
+    jawab: Konsultasi awal gratis. Tarif standar perusahaan tercantum di halaman Biaya Layanan. Biaya final dan success fee ditetapkan dalam proposal berdasarkan nilai kewajiban, jumlah kreditur, kompleksitas kasus, dan ruang lingkup pendampingan.
   - tanya: Apakah informasi perusahaan dijaga kerahasiaannya?
     jawab: Ya. Informasi perusahaan hanya digunakan untuk menangani perkara Anda dan tidak dibagikan kepada pihak lain tanpa persetujuan Anda.
 terkait:

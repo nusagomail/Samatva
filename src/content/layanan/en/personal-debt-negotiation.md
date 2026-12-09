@@ -60,8 +60,8 @@ faq:
     jawab: No. Samatva is a negotiation consultancy, not a lender. We do not take over or bail out your debts; you keep paying your creditors directly.
   - tanya: Is the outcome guaranteed?
     jawab: Nobody can guarantee an outcome, because the final decision rests with the creditor. What we do is prepare a sensible, well-documented proposal so the creditor has a clear basis for considering it.
-  - tanya: How much does a consultation cost?
-    jawab: The first consultation on WhatsApp is free of charge. We tell you our fee for ongoing support once we understand your situation, before any work starts.
+  - tanya: How much does the service cost?
+    jawab: The first consultation on WhatsApp is free. The strategy & document analysis fee, the negotiation support fee (only if you choose it) and the success fee for individuals are listed on our Fees page.
   - tanya: Should I stop paying while the negotiation is going on?
     jawab: Do not stop payments based on assumptions. We discuss every step and its consequences with you before you decide.
   - tanya: How does this affect my credit history in SLIK OJK?

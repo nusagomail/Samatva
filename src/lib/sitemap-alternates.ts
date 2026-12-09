@@ -21,7 +21,7 @@ export interface SitemapLink {
   url: string;
 }
 
-const pageKeys: PageKey[] = ['home', 'services', 'about', 'contact', 'blog', 'privacy'];
+const pageKeys: PageKey[] = ['home', 'services', 'fees', 'about', 'contact', 'blog', 'privacy'];
 
 /** Every set of pages that are translations of each other (only sets with 2+ locales). */
 export function alternateGroups(posts: BlogMeta[]): Alternates[] {

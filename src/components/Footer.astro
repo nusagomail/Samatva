@@ -10,7 +10,7 @@ import WaButton from './WaButton.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const d = t(locale);
-const keys: PageKey[] = ['home', 'services', 'about', 'blog', 'contact'];
+const keys: PageKey[] = ['home', 'services', 'fees', 'about', 'blog', 'contact'];
 const layanan = await getLayanan(locale);
 const year = new Date().getFullYear();
 const heading = 'mb-4 text-sm font-semibold text-panel-muted';

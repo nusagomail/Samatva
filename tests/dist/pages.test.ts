@@ -22,11 +22,13 @@ const expected = [
   'kontak/index.html',
   'kebijakan-privasi/index.html',
   'layanan/index.html',
+  'biaya-layanan/index.html',
   'en/index.html',
   'en/about/index.html',
   'en/contact/index.html',
   'en/privacy-policy/index.html',
   'en/services/index.html',
+  'en/fees/index.html',
   ...serviceFiles,
   '404.html',
 ];
@@ -56,8 +58,8 @@ function singleLanguagePost(rel: string): boolean {
 }
 
 describe('pages', () => {
-  it('builds all 15 core pages', () => {
-    expect(expected).toHaveLength(15);
+  it('builds all 17 core pages', () => {
+    expect(expected).toHaveLength(17);
     const all = html();
     for (const f of expected) expect(all, f).toContain(f);
   });
@@ -170,15 +172,45 @@ describe('pages', () => {
     }
   });
 
-  it('no page shows prices or fee figures, and no structured data carries offers', () => {
-    const price = /Rp \d{1,3}(?:\.\d{3})+/;
+  it('fee figures appear only on the fees pages, never in titles or descriptions, and no structured data carries offers', () => {
+    const price = /Rp ?\d{1,3}(?:\.\d{3})+|IDR ?\d{1,3}(?:,\d{3})+/;
+    const feePages = ['biaya-layanan/index.html', 'en/fees/index.html'];
     for (const f of listHtml()) {
       const doc = loadHtml(f);
-      expect(doc.querySelector('main')?.text ?? '', f).not.toMatch(price);
+      if (!feePages.includes(f)) expect(doc.querySelector('main')?.text ?? '', f).not.toMatch(price);
       expect(doc.querySelector('title')?.text ?? '', f).not.toMatch(price);
+      expect(doc.querySelector('meta[name="description"]')?.getAttribute('content') ?? '', f).not.toMatch(price);
       for (const b of doc.querySelectorAll('script[type="application/ld+json"]')) {
         expect(b.text, f).not.toMatch(/"offers"|"price"/);
       }
+    }
+  });
+
+  it('the fees pages show the approved rates, both success fee formulas and the disclaimer', () => {
+    const id = loadHtml('biaya-layanan/index.html').querySelector('main')!.text.replace(/\s+/g, ' ');
+    for (const s of ['Rp250.000', 'Rp2.500.000', 'Rp5.000.000', 'Rp15.000.000', 'Gratis', '5%', '10%', 'Rp3.000.000',
+      'Biaya final dan success fee ditetapkan dalam proposal berdasarkan nilai kewajiban, jumlah kreditur, kompleksitas kasus, dan ruang lingkup pendampingan.',
+      'bukan fee atas penghematan', 'tidak dijamin', 'Penawaran khusus']) {
+      expect(id, s).toContain(s);
+    }
+    const en = loadHtml('en/fees/index.html').querySelector('main')!.text.replace(/\s+/g, ' ');
+    for (const s of ['IDR 250,000', 'IDR 2,500,000', 'IDR 5,000,000', 'IDR 15,000,000', 'Free', '5%', '10%', 'IDR 3,000,000', 'not a fee on savings', 'not guaranteed']) {
+      expect(en, s).toContain(s);
+    }
+  });
+
+  it('no page states a minimum debt amount, a 10% cap on total fees, or superseded fee terms', () => {
+    const banned = [
+      /Rp ?40(?:\.000){2}|Rp ?300(?:\.000){2}|Rp ?55(?:\.000){2}|Rp ?400(?:\.000){2}/,
+      /\b(?:40|55|300|400) juta\b/i,
+      /IDR ?(?:40|55|300|400)(?:,000){2}\b/,
+      /maksimal 10%|di bawah 10%|paling banyak 10%|maximum of 10%|below 10%|at most 10%/i,
+      /5\s*[–-]\s*10%/,
+      /minimum (?:total )?hutang (?:untuk|adalah)|minimum debt (?:amount )?(?:for|is) /i,
+    ];
+    for (const f of listHtml()) {
+      const text = loadHtml(f).querySelector('main')?.text ?? '';
+      for (const re of banned) expect(text, `${f} ${re}`).not.toMatch(re);
     }
   });
 
