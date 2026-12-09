@@ -190,11 +190,11 @@ describe('pages', () => {
     const id = loadHtml('biaya-layanan/index.html').querySelector('main')!.text.replace(/\s+/g, ' ');
     for (const s of ['Rp250.000', 'Rp2.500.000', 'Rp5.000.000', 'Rp15.000.000', 'Gratis', '5%', '10%', 'Rp3.000.000',
       'Biaya final dan success fee ditetapkan dalam proposal berdasarkan nilai kewajiban, jumlah kreditur, kompleksitas kasus, dan ruang lingkup pendampingan.',
-      'bukan fee atas penghematan', 'tidak dijamin', 'Penawaran khusus']) {
+      'bukan dari penghematan', 'Hutang pokok tetap dibayar penuh', 'Tarif 10% berlaku untuk perorangan dan perusahaan', 'tidak dijamin', 'Penawaran khusus']) {
       expect(id, s).toContain(s);
     }
     const en = loadHtml('en/fees/index.html').querySelector('main')!.text.replace(/\s+/g, ' ');
-    for (const s of ['IDR 250,000', 'IDR 2,500,000', 'IDR 5,000,000', 'IDR 15,000,000', 'Free', '5%', '10%', 'IDR 3,000,000', 'not a fee on savings', 'not guaranteed']) {
+    for (const s of ['IDR 250,000', 'IDR 2,500,000', 'IDR 5,000,000', 'IDR 15,000,000', 'Free', '5%', '10%', 'IDR 3,000,000', 'not on savings', 'principal is still paid in full', 'not guaranteed']) {
       expect(en, s).toContain(s);
     }
   });
@@ -206,6 +206,7 @@ describe('pages', () => {
       /IDR ?(?:40|55|300|400)(?:,000){2}\b/,
       /maksimal 10%|di bawah 10%|paling banyak 10%|maximum of 10%|below 10%|at most 10%/i,
       /5\s*[–-]\s*10%/,
+      /pengurangan (?:saldo )?hutang pokok|reduction (?:of|in) (?:the )?principal/i,
       /minimum (?:total )?hutang (?:untuk|adalah)|minimum debt (?:amount )?(?:for|is) /i,
     ];
     for (const f of listHtml()) {
