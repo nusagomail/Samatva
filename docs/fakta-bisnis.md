@@ -30,18 +30,20 @@ dan `/en/fees/`, `src/views/FeesView.astro`)
 - Biaya analisis terpisah dan tetap berlaku setelah analisis selesai; klien bebas bernegosiasi sendiri sesudahnya.
   Biaya pendampingan hanya berlaku bila klien memilih pendampingan. Tidak dikreditkan ke biaya lain.
 - Success fee restrukturisasi: 5% dari saldo hutang pokok yang direstrukturisasi dan tercantum dalam kesepakatan
-  tertulis dengan kreditur. Ini imbalan atas pekerjaan restrukturisasi, **bukan** fee atas penghematan.
-- Success fee pengurangan pokok: 10% dari nilai pengurangan saldo hutang pokok yang disepakati tertulis. Penghapusan
-  bunga, denda, dan biaya tidak dihitung sebagai pengurangan pokok.
-- Kasus gabungan (pengurangan pokok + restrukturisasi) mengikuti perjanjian tertulis agar tidak dihitung ganda.
+  tertulis dengan kreditur. Ini imbalan atas pekerjaan restrukturisasi, dihitung dari pokok, bukan dari penghematan.
+- Success fee penghematan: 10% dari penghematan, yaitu selisih total tagihan (pokok, bunga, denda, biaya) sebelum
+  negosiasi dengan total yang disepakati tertulis untuk dibayar. Berlaku untuk perorangan **dan** perusahaan.
+- Hutang pokok tidak pernah berkurang; penghematan selalu berasal dari bunga, denda, dan biaya. Jangan menulis
+  "pengurangan hutang pokok" atau menjanjikan potongan pokok.
+- Kasus gabungan (restrukturisasi + penghematan) mengikuti perjanjian tertulis agar tidak dihitung ganda.
 - Kasus kompleks: penawaran khusus setelah evaluasi, tanpa angka paket di situs.
 - Tidak ada minimum nilai hutang yang berlaku mutlak; setiap kasus dievaluasi.
-- Contoh di situs hanya dua: restrukturisasi pokok Rp100 juta → fee 5% = Rp5 juta; pengurangan pokok Rp100 juta
-  menjadi Rp70 juta → fee 10% × Rp30 juta = Rp3 juta, disertai disclaimer bahwa hasil bergantung pada persetujuan
+- Contoh di situs hanya dua: restrukturisasi pokok Rp100 juta → fee 5% = Rp5 juta; total tagihan Rp100 juta
+  (pokok Rp70 juta + bunga, denda, biaya Rp30 juta) dibayar Rp70 juta → penghematan Rp30 juta → fee 10% = Rp3 juta, disertai disclaimer bahwa hasil bergantung pada persetujuan
   kreditur dan tidak dijamin.
 - **Jangan ditulis**: minimum hutang dalam angka berapa pun (termasuk Rp40 juta, Rp55 juta, Rp300 juta, Rp400 juta
-  dari draf lama); "total biaya maksimal 10%" atau klaim serupa; success fee "dari penghematan" atau rentang 5–10%
-  untuk perusahaan (draf lama); bagian profitabilitas dan tabel simulasi internal briefing.
+  dari draf lama); "total biaya maksimal 10%" atau klaim serupa; rentang success fee 5–10% untuk perusahaan
+  (draf lama); bagian profitabilitas dan tabel simulasi internal briefing.
 - Angka biaya hanya tampil di halaman biaya layanan, tidak di `<title>`, meta description, JSON-LD (tanpa `offers`),
   llms.txt, atau halaman lain (dijaga `tests/dist/pages.test.ts`). Halaman lain cukup menautkan ke halaman biaya.
 
