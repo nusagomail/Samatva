@@ -38,6 +38,9 @@ baru, atau dijadikan dasar klaim tambahan sebelum pemilik mengonfirmasi.
 - Fokus pada negosiasi di luar pengadilan. Bila perkara sudah masuk pengadilan (PKPU, kepailitan, gugatan),
   klien perlu advokat untuk proses persidangan.
 - Arti nama: "Samatva berarti keseimbangan dan ketenangan batin" (dipakai di halaman Tentang Kami).
+- Naskah copywriting dan SEO dari pemilik (Desember 2026) meminta tinjauan hukum/komplians atas penyebutan
+  SLIK OJK, bentuk restrukturisasi, pinjol berizin, perwakilan dengan kuasa, serta PKPU dan kepailitan. Situs
+  menulisnya dengan hati-hati; jangan diperkuat sebelum ada konfirmasi.
 - Belum ada data biaya jasa, struktur fee, badan hukum, izin, lama berdiri, jumlah klien, tingkat keberhasilan,
   atau testimoni. **Jangan menulis klaim tentang itu**, termasuk persentase potongan hutang.
 

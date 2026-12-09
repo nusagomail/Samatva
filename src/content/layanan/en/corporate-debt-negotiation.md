@@ -4,14 +4,15 @@ kunci: corporate-debt-negotiation
 slug: corporate-debt-negotiation
 nama: Corporate Debt Negotiation
 klien: korporasi
-judul: "Corporate Debt Negotiation for Healthy Cash Flow Again"
+judul: "Corporate Debt Negotiation for a Healthier Cash Flow"
+judulSeo: Corporate Debt Negotiation and Restructuring Support
 kicker: For companies, SMEs and other businesses
 pembuka:
-  - "Samatva's corporate debt negotiation service helps companies whose obligations no longer match their cash flow. We review the business's finances, prepare a data-backed restructuring proposal, then support management in negotiations with banks, leasing companies and other creditors."
+  - "Samatva's corporate debt negotiation service supports companies whose obligations no longer match their cash flow. We review the financial position, prepare a data-backed proposal and support management discussions with banks, leasing companies and other creditors."
   - "With a fair agreement, the business keeps running, employees keep their jobs, and creditors gain certainty of payment."
 urutan: 2
 ringkasan: "Restructuring support for working capital loans, investment loans, leasing and trade debt: a financial diagnosis, cash flow projections, a proposal to each creditor, and negotiation support."
-deskripsiMeta: "Corporate debt negotiation: a financial diagnosis, a restructuring proposal and support in negotiations with banks, leasing companies and suppliers."
+deskripsiMeta: "Corporate debt negotiation with Samatva: data-backed restructuring proposals based on your financials and cash flow, plus support in creditor negotiations."
 situasi:
   - Have cash flow under pressure so the repayment schedule no longer fits
   - Find the conditions in your loan agreements hard to meet
@@ -56,7 +57,7 @@ dokumen:
   - Correspondence with creditors, if any
 faq:
   - tanya: Does the company need to be in arrears to use this service?
-    jawab: No. Restructuring is better requested before arrears grow, while more options are still available.
+    jawab: Not necessarily. It is better to talk to creditors early, before arrears grow, while more options are still available.
   - tanya: Does Samatva provide funding or take over the company's debts?
     jawab: No. Samatva is a negotiation consultancy, not a financing company. Agreements are made between the company and its creditors, and payments go directly to the creditors.
   - tanya: Is the outcome of a restructuring guaranteed?
@@ -64,7 +65,7 @@ faq:
   - tanya: What if the case is already in court, for example a PKPU or bankruptcy petition?
     jawab: Samatva focuses on out-of-court negotiation. Once a case is in the courts, the company needs an advocate for the court proceedings.
   - tanya: How long does it take?
-    jawab: It depends on the number of creditors, how complete the data is, and each creditor's policy. We give you an estimate after the initial diagnosis.
+    jawab: It depends on how complete the documents are, the number of creditors, the complexity of the case and each creditor's response. We give you an estimate after the initial diagnosis.
   - tanya: How much does the service cost?
     jawab: The first consultation is free of charge. We tell you our fee for ongoing support once we understand the size and situation of the business, before any work starts.
   - tanya: Is company information kept confidential?

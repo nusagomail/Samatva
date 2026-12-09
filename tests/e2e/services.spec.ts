@@ -7,7 +7,7 @@ const waText = async (loc: import('@playwright/test').Locator) =>
 test('service page asks about the service on WhatsApp', async ({ page }) => {
   await page.goto('/layanan/negosiasi-hutang-individu/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Jasa Negosiasi Hutang Individu: Cicilan yang Kembali Masuk Akal',
+    'Jasa Negosiasi Hutang Individu: Cicilan Kembali Masuk Akal',
   );
   const ask = page.locator(`main ${WA}`, { hasText: 'Tanya Negosiasi Hutang Individu via WhatsApp' }).first();
   await expect(ask).toBeVisible();
@@ -86,9 +86,9 @@ test('service cards are fully clickable', async ({ page }) => {
 
 test('home lists the latest articles', async ({ page }) => {
   await page.goto('/en/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Debt Negotiation Services for Individuals and Companies');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Debt Negotiation Service for Individuals and Companies');
   await expect(page.getByRole('heading', { name: 'Guides', exact: true })).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'What Is Debt Negotiation and When Do You Need It' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'What Is Debt Negotiation and When Do You Need It?' })).toHaveAttribute(
     'href',
     '/en/blog/what-is-debt-negotiation/',
   );

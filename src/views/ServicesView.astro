@@ -3,10 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Cta from '../components/Cta.astro';
+import FaqSection from '../components/FaqSection.astro';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath } from '../i18n/routes';
 import { getLayanan } from '../lib/content';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
 interface Props { locale: Locale }
@@ -15,12 +16,13 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Layanan Negosiasi Hutang Individu & Korporasi | Samatva',
+    title: 'Layanan Negosiasi Hutang Individu dan Korporasi | Samatva',
     description:
-      'Layanan negosiasi hutang Samatva untuk individu dan korporasi: pemetaan kewajiban, proposal ke kreditur, dan pendampingan sampai kesepakatan tertulis.',
-    h1: 'Layanan negosiasi hutang',
-    lead: 'Samatva menyediakan layanan negosiasi hutang untuk dua jenis klien: individu yang cicilannya terlalu berat, dan perusahaan yang kewajibannya tidak lagi sejalan dengan arus kas.',
-    compareTitle: 'Perbandingan singkat',
+      'Pelajari layanan negosiasi hutang Samatva untuk individu dan perusahaan, dari pemetaan kewajiban hingga pendampingan perundingan.',
+    h1: 'Layanan Negosiasi Hutang untuk Individu dan Perusahaan',
+    lead: 'Samatva menyediakan layanan negosiasi hutang untuk individu yang cicilannya terlalu berat dan perusahaan yang kewajibannya tidak lagi sejalan dengan arus kas.',
+    compareTitle: 'Perbedaan pendekatan',
+    compareLead: 'Proposal individu bertumpu pada penghasilan dan pengeluaran rumah tangga. Proposal korporasi bertumpu pada laporan keuangan dan proyeksi arus kas.',
     compareHead: ['', 'Individu', 'Korporasi'],
     compare: [
       { k: 'Untuk', v: ['Karyawan, profesional, pemilik usaha perorangan', 'Perusahaan, UMKM, badan usaha'] },
@@ -28,14 +30,22 @@ const copy = {
       { k: 'Dasar proposal', v: ['Penghasilan dan pengeluaran rumah tangga', 'Laporan keuangan dan proyeksi arus kas'] },
       { k: 'Konsultasi awal', v: ['Via WhatsApp', 'Via WhatsApp'] },
     ],
+    faqTitle: 'Pertanyaan umum',
+    faq: [
+      { tanya: 'Apa perbedaan layanan individu dan korporasi?', jawab: 'Layanan individu berfokus pada kemampuan bayar rumah tangga, sedangkan layanan korporasi berfokus pada kondisi keuangan dan arus kas usaha.' },
+      { tanya: 'Apakah Samatva memberi pinjaman?', jawab: 'Tidak. Samatva bukan pemberi pinjaman. Pembayaran tetap dilakukan langsung kepada kreditur.' },
+      { tanya: 'Apakah layanan tersedia di seluruh Indonesia?', jawab: 'Ya. Area layanan kami seluruh Indonesia. Konsultasi dan pengiriman dokumen dapat dilakukan jarak jauh lewat WhatsApp.' },
+    ],
+    ctaText: 'Hubungi Samatva melalui WhatsApp dan jelaskan apakah kebutuhan Anda bersifat pribadi atau korporasi.',
   },
   en: {
-    title: 'Debt Negotiation Support for Individuals & Companies | Samatva',
+    title: 'Personal and Corporate Debt Negotiation Services | Samatva',
     description:
-      "Samatva's debt negotiation support for individuals and companies: mapping obligations, proposals to creditors and support until a written agreement.",
-    h1: 'Debt negotiation support',
-    lead: 'Samatva offers debt negotiation support for two kinds of clients: individuals whose repayments have become too heavy, and companies whose obligations no longer match their cash flow.',
+      "Explore Samatva's debt negotiation services for individuals and companies, from obligation mapping to creditor discussions.",
+    h1: 'Debt Negotiation Services for Individuals and Companies',
+    lead: 'Samatva provides debt negotiation services for individuals whose repayments have become too heavy and companies whose obligations no longer match their cash flow.',
     compareTitle: 'At a glance',
+    compareLead: 'Personal proposals are based on household income and spending. Corporate proposals are based on financial statements and cash flow projections.',
     compareHead: ['', 'Individuals', 'Companies'],
     compare: [
       { k: 'For', v: ['Employees, professionals, sole proprietors', 'Companies, SMEs, other businesses'] },
@@ -43,6 +53,13 @@ const copy = {
       { k: 'Proposal based on', v: ['Household income and spending', 'Financial statements and cash flow projections'] },
       { k: 'First consultation', v: ['On WhatsApp', 'On WhatsApp'] },
     ],
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { tanya: 'How do the services differ?', jawab: 'Personal support focuses on household repayment capacity; corporate support focuses on business finances and cash flow.' },
+      { tanya: 'Does Samatva provide loans?', jawab: 'No. Samatva is not a lender. Payments are made directly to creditors.' },
+      { tanya: 'Is the service available across Indonesia?', jawab: 'Yes. Our service area is all of Indonesia. Consultations and documents can be handled remotely on WhatsApp.' },
+    ],
+    ctaText: 'Contact Samatva on WhatsApp and tell us whether you need personal or corporate support.',
   },
 }[locale];
 
@@ -59,7 +76,7 @@ const crumbs = [
   locale={locale}
   path={path}
   alternates={{ id: pagePath('services', 'id'), en: pagePath('services', 'en') }}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs), faqJsonLd(copy.faq)]}
 >
   <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
 
@@ -70,6 +87,7 @@ const crumbs = [
 
     <section aria-labelledby="ringkasan" class="mt-24">
       <h2 id="ringkasan" class="text-[2rem] leading-[1.1] sm:text-[2.5rem]">{copy.compareTitle}</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{copy.compareLead}</p>
       <div class="mt-8 overflow-x-auto rounded-(--radius-control) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-focus)" tabindex="0" role="region" aria-labelledby="ringkasan">
         <table class="w-full min-w-[36rem] text-left">
           <thead>
@@ -90,7 +108,9 @@ const crumbs = [
     </section>
   </div>
 
+  <FaqSection title={copy.faqTitle} items={copy.faq} />
+
   <div class="container-site pb-20 sm:pb-28">
-    <Cta locale={locale} />
+    <Cta locale={locale} text={copy.ctaText} />
   </div>
 </BaseLayout>

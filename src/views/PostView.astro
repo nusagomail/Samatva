@@ -6,10 +6,11 @@ import Toc from '../components/Toc.astro';
 import Img from '../components/Img.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
 import { t, type Locale } from '../i18n/ui';
 import { blogPath, pagePath } from '../i18n/routes';
 import { getLayananByKey, postAlternates, postSlug, type LayananEntry, type PostEntry } from '../lib/content';
-import { blogPostingJsonLd, breadcrumbJsonLd } from '../lib/jsonld';
+import { blogPostingJsonLd, breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
 interface Props { entry: PostEntry; locale: Locale }
@@ -48,11 +49,12 @@ const jsonld = [
     locale,
   }),
   breadcrumbJsonLd(site, crumbs),
+  ...(data.faq?.length ? [faqJsonLd(data.faq)] : []),
 ];
 const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
 ---
 <BaseLayout
-  title={`${data.judul} | Samatva`}
+  title={`${data.judulSeo ?? data.judul} | Samatva`}
   description={data.deskripsi}
   locale={locale}
   path={path}
@@ -92,6 +94,12 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
           />
         </div>
         <div class="prose-mc"><Content /></div>
+        {data.faq && data.faq.length > 0 && (
+          <section aria-labelledby="faq-artikel" class="mt-16">
+            <h2 id="faq-artikel" class="text-[2rem] leading-tight">{d.service.faq}</h2>
+            <div class="mt-8"><Faq items={data.faq} /></div>
+          </section>
+        )}
       </div>
       {hasToc && (
         <aside class="lg:order-last lg:self-start lg:sticky lg:top-24">

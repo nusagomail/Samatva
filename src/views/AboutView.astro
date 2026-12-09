@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Cta from '../components/Cta.astro';
+import FaqSection from '../components/FaqSection.astro';
 import Logo from '../components/Logo.astro';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath } from '../i18n/routes';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
 interface Props { locale: Locale }
@@ -14,16 +15,16 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Tentang Samatva, Konsultan Negosiasi Hutang | Samatva',
+    title: 'Tentang Samatva | Konsultan Negosiasi Hutang',
     description:
-      'Samatva adalah konsultan negosiasi hutang untuk individu dan korporasi, dengan satu tujuan: kesepakatan yang setara bagi debitur dan kreditur.',
-    h1: 'Tentang Samatva, konsultan negosiasi hutang',
-    lead: 'Samatva adalah konsultan negosiasi hutang untuk individu dan korporasi. Kami membantu debitur dan kreditur kembali duduk bersama, dengan data yang jujur dan proposal yang sanggup dijalankan.',
+      'Kenali Samatva, konsultan negosiasi hutang untuk individu dan perusahaan yang mengutamakan data jujur dan proposal realistis.',
+    h1: 'Tentang Samatva, Konsultan Negosiasi Hutang',
+    lead: 'Samatva adalah konsultan negosiasi hutang untuk individu dan korporasi. Kami membantu debitur dan kreditur kembali duduk bersama dengan data yang jujur dan proposal yang sanggup dijalankan.',
     nameTitle: 'Arti nama dan logo kami',
     nameText: 'Samatva berarti keseimbangan dan ketenangan batin. Logo kami menggambarkan perjalanan yang kami dampingi: gelombang yang menurun adalah kondisi keuangan yang bergejolak karena tekanan hutang, garis rata adalah keseimbangan yang kembali setelah negosiasi, dan titik emas adalah tujuan yang tercapai, yaitu kesepakatan yang setara bagi debitur dan kreditur.',
     sections: [
-      { title: 'Berpihak pada solusi', text: 'Kami mewakili kepentingan klien, tetapi proposal yang kami susun juga harus masuk akal bagi kreditur. Hanya kesepakatan seperti itu yang bertahan.' },
-      { title: 'Tenang dan tanpa menghakimi', text: 'Hutang bisa menimpa siapa saja, karena penghasilan turun, usaha melambat, atau musibah. Kami fokus pada langkah ke depan.' },
+      { title: 'Berpihak pada solusi', text: 'Kami memperjuangkan kepentingan klien sekaligus menyusun proposal yang masuk akal untuk dinilai kreditur. Hanya kesepakatan seperti itu yang bertahan.' },
+      { title: 'Tenang dan tanpa menghakimi', text: 'Tekanan hutang dapat terjadi karena penghasilan turun, usaha melambat, atau keadaan tak terduga. Fokus kami adalah memahami kondisi Anda dan membahas langkah ke depan.' },
       { title: 'Jelas sejak awal', text: 'Ruang lingkup, langkah, dan biaya pendampingan dijelaskan sebelum pekerjaan dimulai.' },
     ],
     commitTitle: 'Yang kami jaga',
@@ -33,18 +34,25 @@ const copy = {
       { title: 'Kerahasiaan', text: 'Data dan dokumen Anda hanya dipakai untuk menangani perkara Anda.' },
       { title: 'Mudah dihubungi', text: 'Pertanyaan dilayani lewat WhatsApp dan telepon pada jam operasional.' },
     ],
+    faqTitle: 'Pertanyaan umum',
+    faq: [
+      { tanya: 'Apakah Samatva bisa mewakili debitur?', jawab: 'Bisa, bila Anda memberi kuasa. Kami dapat mendampingi atau mewakili Anda saat berunding dengan kreditur. Bentuk dan batas kuasa dibahas sebelum pekerjaan dimulai.' },
+      { tanya: 'Apakah Samatva menjamin hutang berkurang?', jawab: 'Tidak. Keputusan akhir berada pada kreditur. Kami tidak menjanjikan hutang hapus atau potongan tertentu.' },
+      { tanya: 'Bagaimana data klien digunakan?', jawab: 'Data dan dokumen Anda hanya dipakai untuk menangani perkara Anda. Rinciannya ada di Kebijakan Privasi.' },
+    ],
+    ctaText: 'Ceritakan kondisi Anda secara garis besar melalui WhatsApp untuk memulai konsultasi awal.',
   },
   en: {
-    title: 'About Samatva, a Debt Negotiation Consultancy | Samatva',
+    title: 'About Samatva | Debt Negotiation Consultancy',
     description:
-      'Samatva is a debt negotiation consultancy for individuals and companies, with one goal: a fair agreement for both debtor and creditor.',
-    h1: 'About Samatva, a debt negotiation consultancy',
-    lead: 'Samatva is a debt negotiation consultancy for individuals and companies. We help debtors and creditors sit down together again, with honest data and a proposal that can actually be kept.',
+      'Learn about Samatva, a debt negotiation consultancy focused on honest information, realistic proposals and a transparent process.',
+    h1: 'About Samatva, a Debt Negotiation Consultancy',
+    lead: 'Samatva is a debt negotiation consultancy for individuals and companies. We help debtors and creditors sit down together with honest information and a proposal that can realistically be maintained.',
     nameTitle: 'What our name and logo mean',
     nameText: 'Samatva means balance and equanimity. Our logo shows the journey we support: the falling wave is finances in turmoil under debt pressure, the level line is the balance that returns after negotiation, and the gold point is the goal reached: a fair agreement for both debtor and creditor.',
     sections: [
-      { title: 'On the side of solutions', text: 'We represent our clients, but every proposal we prepare must also make sense to the creditor. Only agreements like that last.' },
-      { title: 'Calm and without judgment', text: 'Debt can happen to anyone, through a drop in income, a slower business or a misfortune. We focus on the way forward.' },
+      { title: 'Solution-focused', text: 'We support our clients’ interests while preparing proposals creditors can reasonably assess. Only agreements like that last.' },
+      { title: 'Calm and non-judgmental', text: 'Debt pressure can follow a drop in income, a slower business or the unexpected. We focus on understanding your situation and discussing practical next steps.' },
       { title: 'Clear from the start', text: 'Scope, steps and our fee for ongoing support are explained before any work starts.' },
     ],
     commitTitle: 'What we stand by',
@@ -54,6 +62,13 @@ const copy = {
       { title: 'Confidentiality', text: 'Your data and documents are used only to handle your case.' },
       { title: 'Easy to reach', text: 'Questions are handled on WhatsApp and by phone during business hours.' },
     ],
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { tanya: 'Can Samatva represent a debtor?', jawab: 'Yes, if you give us a power of attorney. We can support or represent you in negotiations with creditors. The form and limits of that authority are discussed before work starts.' },
+      { tanya: 'Does Samatva guarantee reduced debt?', jawab: 'No. The final decision rests with the creditor. We never promise that debts disappear or a set discount.' },
+      { tanya: 'How is client information used?', jawab: 'Your data and documents are used only to handle your case. The details are in our Privacy Policy.' },
+    ],
+    ctaText: 'Tell us about your situation on WhatsApp to begin an initial consultation.',
   },
 }[locale];
 
@@ -69,7 +84,7 @@ const crumbs = [
   locale={locale}
   path={path}
   alternates={{ id: pagePath('about', 'id'), en: pagePath('about', 'en') }}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs), faqJsonLd(copy.faq)]}
 >
   <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
 
@@ -104,7 +119,11 @@ const crumbs = [
         ))}
       </dl>
     </section>
+  </div>
 
-    <Cta locale={locale} />
+  <FaqSection title={copy.faqTitle} items={copy.faq} />
+
+  <div class="container-site pb-20 sm:pb-28">
+    <Cta locale={locale} text={copy.ctaText} />
   </div>
 </BaseLayout>

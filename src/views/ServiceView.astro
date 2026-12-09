@@ -60,7 +60,7 @@ const jsonld = [
 const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
 ---
 <BaseLayout
-  title={copy.title(data.nama)}
+  title={data.judulSeo ? `${data.judulSeo} | Samatva` : copy.title(data.nama)}
   description={data.deskripsiMeta}
   locale={locale}
   path={path}
