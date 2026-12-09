@@ -56,7 +56,7 @@ function leadParagraph(main: HTMLElement): string {
 
 describe('target keyword per page', () => {
   it('covers every service and article', () => {
-    expect(cases.length).toBe(2 * (6 + layananKeys.length) + 6);
+    expect(cases.length).toBe(2 * (Object.keys(kataKunciHalaman).length + layananKeys.length) + 6);
   });
 
   for (const c of cases) {

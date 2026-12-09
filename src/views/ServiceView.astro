@@ -26,12 +26,14 @@ const copy = {
   id: {
     title: (n: string) => `Jasa ${n}: Proposal & Pendampingan | Samatva`,
     ask: (p: string) => `Tanya ${p} via WhatsApp`,
+    feesLink: 'Lihat biaya layanan',
     audience: { individu: 'Debitur perorangan', korporasi: 'Perusahaan dan badan usaha' },
     docsNote: 'Belum lengkap? Tidak apa-apa. Konsultasi awal bisa dimulai dengan dokumen yang ada.',
   },
   en: {
     title: (n: string) => `${n} Services: Proposals & Support | Samatva`,
     ask: (p: string) => `Ask about ${p} on WhatsApp`,
+    feesLink: 'See our fees',
     audience: { individu: 'Individual borrowers', korporasi: 'Companies and businesses' },
     docsNote: 'Missing something? That is fine. The first consultation can start with what you have.',
   },
@@ -86,6 +88,7 @@ const h2 = 'text-[2rem] leading-[1.1] sm:text-[2.5rem]';
             </ul>
           </div>
           <WaButton locale={locale} serviceName={data.nama} variant="ghost" label={copy.ask(data.nama)} class="mt-6 h-auto w-full whitespace-normal sm:w-auto" />
+          <p class="mt-5"><a href={pagePath('fees', locale)} class="font-medium underline decoration-border underline-offset-4 hover:decoration-(--color-gold)">{copy.feesLink}</a></p>
         </div>
         <div class="lg:sticky lg:top-28 lg:self-start">
           <KonsultasiWa locale={locale} layanan={data.nama} klien={data.klien} />

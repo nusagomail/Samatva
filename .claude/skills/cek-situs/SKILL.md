@@ -16,7 +16,8 @@ npx playwright test --trace off           # e2e + axe + responsif, beberapa meni
 - `npm run test:dist` gagal di `astro check` → ada kesalahan tipe atau frontmatter tidak sesuai skema
   (`src/content.config.ts`). Baca pesan errornya, perbaiki sumbernya.
 - Gagal di `keywords.test.ts` → kata kunci utama hilang dari title, H1, meta description, atau paragraf pembuka.
-- Gagal di `pages.test.ts` bagian harga → ada angka rupiah di halaman (situs ini tidak menampilkan biaya), atau kartu
+- Gagal di `pages.test.ts` bagian harga → ada angka rupiah di luar halaman Biaya Layanan, tarif di halaman biaya
+  tidak sesuai `docs/fakta-bisnis.md`, ada minimum hutang atau klaim "maksimal 10%", atau kartu
   konsultasi WhatsApp (`[data-konsultasi-wa]`) hilang dari beranda, kontak, atau halaman layanan.
 - Gagal di `links.test.ts` → link internal salah (cek garis miring di akhir dan slug bahasa).
 - Gagal CSP/inline style → ada `style="..."` atau `<style>`; pindahkan ke kelas di `src/styles/global.css`.

@@ -22,6 +22,8 @@ const copy = {
     h1: 'Layanan Negosiasi Hutang untuk Perorangan dan Perusahaan',
     lead: 'Samatva menyediakan layanan negosiasi hutang untuk debitur perorangan yang cicilannya terlalu berat dan perusahaan yang kewajibannya tidak lagi sejalan dengan arus kas.',
     compareTitle: 'Perbedaan pendekatan',
+    feesText: 'Konsultasi awal gratis. Rincian biaya analisis dokumen, pendampingan negosiasi, dan success fee ada di halaman',
+    feesLink: 'Biaya Layanan',
     compareLead: 'Proposal perorangan bertumpu pada penghasilan dan pengeluaran rumah tangga. Proposal perusahaan bertumpu pada laporan keuangan dan proyeksi arus kas.',
     compareHead: ['', 'Perorangan', 'Perusahaan'],
     compare: [
@@ -45,6 +47,8 @@ const copy = {
     h1: 'Debt Negotiation Services for Individuals and Companies',
     lead: 'Samatva provides debt negotiation services for individuals whose repayments have become too heavy and companies whose obligations no longer match their cash flow.',
     compareTitle: 'At a glance',
+    feesText: 'The first consultation is free. Document analysis, negotiation support and success fees are explained on our',
+    feesLink: 'Fees page',
     compareLead: 'Personal proposals are based on household income and spending. Corporate proposals are based on financial statements and cash flow projections.',
     compareHead: ['', 'Individuals', 'Companies'],
     compare: [
@@ -105,6 +109,7 @@ const crumbs = [
           </tbody>
         </table>
       </div>
+      <p class="mt-8 max-w-3xl leading-relaxed text-muted">{copy.feesText} <a href={pagePath('fees', locale)} class="font-medium text-text underline decoration-border underline-offset-4 hover:decoration-(--color-gold)">{copy.feesLink}</a>.</p>
     </section>
   </div>
 

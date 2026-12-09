@@ -5,6 +5,7 @@ export const en: Dict = {
   nav: {
     home: 'Home',
     services: 'Services',
+    fees: 'Fees',
     about: 'About Us',
     contact: 'Contact',
     blog: 'Blog',

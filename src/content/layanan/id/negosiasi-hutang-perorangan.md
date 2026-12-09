@@ -60,8 +60,8 @@ faq:
     jawab: Tidak. Samatva adalah konsultan negosiasi, bukan pemberi pinjaman. Kami tidak menalangi atau mengambil alih hutang Anda; pembayaran tetap Anda lakukan langsung ke kreditur.
   - tanya: Apakah hasil negosiasi dijamin?
     jawab: Tidak ada pihak yang bisa menjamin hasil, karena keputusan akhir ada pada kreditur. Yang kami lakukan adalah menyusun proposal yang masuk akal dan didukung data, sehingga kreditur punya dasar yang jelas untuk mempertimbangkannya.
-  - tanya: Berapa biaya konsultasinya?
-    jawab: Konsultasi awal lewat WhatsApp tidak dikenakan biaya. Biaya pendampingan kami sampaikan setelah kami memahami kondisi Anda, sebelum pekerjaan dimulai.
+  - tanya: Berapa biaya layanannya?
+    jawab: Konsultasi awal lewat WhatsApp gratis. Biaya strategi & analisis dokumen, biaya pendampingan negosiasi (hanya bila Anda memilihnya), dan success fee untuk perorangan tercantum di halaman Biaya Layanan.
   - tanya: Apakah saya sebaiknya berhenti membayar cicilan selama negosiasi?
     jawab: Jangan menghentikan pembayaran berdasarkan asumsi. Setiap langkah dan konsekuensinya kami bahas bersama Anda sebelum Anda memutuskan.
   - tanya: Bagaimana pengaruhnya terhadap riwayat kredit saya di SLIK OJK?

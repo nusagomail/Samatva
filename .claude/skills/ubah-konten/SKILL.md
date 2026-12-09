@@ -28,9 +28,10 @@ description: Gunakan saat mengubah teks, judul, FAQ, ruang lingkup layanan, kart
 
 ## 3. Kasus khusus
 
-**Biaya jasa.** Situs belum menampilkan biaya apa pun dan tes menolak angka rupiah di halaman. Bila pemilik ingin
-menampilkan biaya, catat dulu di `docs/fakta-bisnis.md`, lalu ubah tes harga di `tests/dist/pages.test.ts` atas
-permintaan itu.
+**Biaya jasa.** Tarif dan ketentuannya ada di `docs/fakta-bisnis.md` bagian "Biaya layanan" dan hanya tampil di
+`src/views/FeesView.astro` (`/biaya-layanan/`, `/en/fees/`). Ubah tarif hanya atas permintaan pemilik: perbarui
+fakta-bisnis dulu, lalu FeesView (ID dan EN), lalu tes tarif di `tests/dist/pages.test.ts`. Halaman lain cukup
+menautkan ke halaman biaya, tanpa angka.
 
 **Konsultasi WhatsApp.** Situs tidak memakai formulir (keputusan pemilik). Daftar "yang bisa diceritakan" ada di
 `src/components/KonsultasiWa.astro`; sapaan pesan WhatsApp di `src/lib/whatsapp.ts` (perbarui
@@ -43,7 +44,7 @@ logo (gelombang menurun, garis rata, titik emas).
 **Data usaha** (WhatsApp, alamat, jam). Ubah hanya di `src/data/bisnis.ts`.
 
 **Halaman baru.** Tambahkan kunci di `src/i18n/routes.ts`, view baru di `src/views/`, dua pembungkus di
-`src/pages/` (ID dan EN), dan kata kunci di `kataKunciHalaman`. Tes `builds all 15 core pages` perlu diperbarui.
+`src/pages/` (ID dan EN), dan kata kunci di `kataKunciHalaman`. Tes `builds all 17 core pages` perlu diperbarui.
 
 **Layanan baru.** Tambahkan kunci di `layananKeys` dan `slugId` (`src/lib/content-pure.ts`), dua file di
 `src/content/layanan/`, kata kunci di `kataKunciLayanan`, dan perbarui daftar di `tests/dist/pages.test.ts`.

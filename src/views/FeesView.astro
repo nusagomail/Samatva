@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WaButton from '../components/WaButton.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Cta from '../components/Cta.astro';
+import { t, type Locale } from '../i18n/ui';
+import { pagePath, servicePath } from '../i18n/routes';
+import { slugId } from '../lib/content-pure';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
+import { waUrl } from '../lib/whatsapp';
+import { getSiteUrl } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+/*
+ * Tarif dari Briefing Tarif Layanan (revisi), lihat docs/fakta-bisnis.md bagian "Biaya layanan".
+ * Angka rupiah hanya boleh tampil di halaman ini (dijaga tests/dist/pages.test.ts).
+ * Jangan menampilkan minimum hutang atau klaim "total biaya maksimal 10%".
+ */
+const copy = {
+  id: {
+    title: 'Biaya Konsultasi Hutang & Pendampingan Negosiasi | Samatva',
+    description:
+      'Biaya konsultasi hutang Samatva: analisis dokumen, pendampingan negosiasi, dan success fee untuk perorangan dan perusahaan. Konsultasi awal gratis.',
+    h1: 'Biaya Konsultasi Hutang dan Pendampingan Negosiasi',
+    lead: 'Pahami biaya konsultasi hutang dan pilihan layanannya sejak awal. Samatva menyediakan konsultasi awal gratis, analisis dokumen, penyusunan strategi, serta pendampingan negosiasi hutang untuk perorangan dan perusahaan.',
+    intro:
+      'Setiap kondisi hutang memiliki kebutuhan dan tingkat kompleksitas yang berbeda. Karena itu, biaya analisis dokumen, biaya pendampingan negosiasi, dan success fee kami pisahkan. Setelah menerima hasil analisis dan strategi, Anda bebas memilih untuk bernegosiasi sendiri atau melanjutkan dengan pendampingan Samatva.',
+    fixedTitle: 'Biaya tetap',
+    fixedLead: 'Biaya pendampingan hanya berlaku bila Anda memilih layanan pendampingan.',
+    rowLabels: {
+      konsultasi: 'Konsultasi awal',
+      analisis: 'Strategi & analisis dokumen',
+      pendampingan: 'Pendampingan negosiasi',
+      total: 'Total bila memakai kedua layanan',
+      kompleks: 'Kasus kompleks',
+    },
+    pendampinganNote: 'Hanya bila dipilih',
+    free: 'Gratis',
+    special: 'Penawaran khusus',
+    plans: [
+      {
+        key: 'perorangan',
+        name: 'Perorangan',
+        layanan: 'personal-debt-negotiation' as const,
+        analisis: 'Rp250.000',
+        pendampingan: 'Rp2.500.000',
+        total: 'Rp2.750.000',
+        note: '',
+      },
+      {
+        key: 'perusahaan',
+        name: 'Perusahaan',
+        layanan: 'corporate-debt-negotiation' as const,
+        analisis: 'Rp5.000.000',
+        pendampingan: 'Rp15.000.000',
+        total: 'Rp20.000.000',
+        note: 'Tarif standar. Biaya final dan success fee ditetapkan dalam proposal berdasarkan nilai kewajiban, jumlah kreditur, kompleksitas kasus, dan ruang lingkup pendampingan.',
+      },
+    ],
+    planCta: 'Konsultasi Gratis via WhatsApp',
+    planMessage: (name: string) => `Halo Samatva, saya ingin konsultasi gratis tentang layanan ${name.toLowerCase()}.`,
+    serviceLink: (name: string) => `Lihat layanan ${name.toLowerCase()}`,
+    feeTitle: 'Success fee',
+    feeLead:
+      'Success fee terpisah dari biaya tetap dan hanya dikenakan bila ada hasil yang disepakati secara tertulis dengan kreditur. Besarnya bergantung pada jenis hasil negosiasi.',
+    fees: [
+      {
+        title: 'Restrukturisasi hutang pokok',
+        rate: '5%',
+        basis: 'dari saldo hutang pokok yang direstrukturisasi dan tercantum dalam kesepakatan tertulis dengan kreditur.',
+        text: 'Fee ini adalah imbalan atas pekerjaan restrukturisasi, misalnya perpanjangan tenor atau penjadwalan ulang, bukan fee atas penghematan. Perpanjangan tenor yang hanya mengubah jadwal pembayaran tidak dihitung sebagai pengurangan pokok.',
+        exampleLabel: 'Contoh',
+        example: 'Hutang pokok yang direstrukturisasi Rp100.000.000. Success fee 5% × Rp100.000.000 = Rp5.000.000.',
+      },
+      {
+        title: 'Pengurangan hutang pokok',
+        rate: '10%',
+        basis: 'dari nilai pengurangan saldo hutang pokok yang disepakati secara tertulis oleh kreditur.',
+        text: 'Penghapusan bunga, denda, dan biaya tidak dihitung sebagai pengurangan hutang pokok dalam rumus ini.',
+        exampleLabel: 'Contoh',
+        example: 'Hutang pokok Rp100.000.000 menjadi Rp70.000.000. Pengurangannya Rp30.000.000, sehingga success fee 10% × Rp30.000.000 = Rp3.000.000.',
+      },
+    ],
+    combined:
+      'Bila satu kasus menghasilkan pengurangan hutang pokok sekaligus restrukturisasi, perhitungannya mengikuti perjanjian tertulis yang disepakati sebelum pekerjaan dimulai, agar tidak terjadi penghitungan ganda.',
+    disclaimer:
+      'Contoh di atas hanya ilustrasi cara menghitung success fee. Hasil negosiasi bergantung pada persetujuan kreditur dan tidak dijamin.',
+    termsTitle: 'Ketentuan',
+    terms: [
+      'Konsultasi awal lewat WhatsApp gratis.',
+      'Biaya strategi & analisis dokumen dibayar terpisah dan tetap berlaku setelah analisis selesai, baik Anda kemudian bernegosiasi sendiri maupun memakai pendampingan Samatva.',
+      'Biaya pendampingan negosiasi hanya berlaku bila Anda memilih layanan pendampingan.',
+      'Tidak ada minimum nilai hutang yang berlaku mutlak. Setiap kasus dievaluasi berdasarkan kompleksitas, jumlah kreditur, dokumen, dan ruang lingkup pekerjaan.',
+      'Bila beban kerja atau kompleksitas kasus tidak sebanding dengan tarif standar, kami memberikan penawaran khusus sebelum pekerjaan dimulai.',
+      'Pajak, waktu pembayaran success fee, pembatalan kesepakatan, dan biaya pihak ketiga mengikuti perjanjian layanan.',
+    ],
+    complexTitle: 'Kasus kompleks',
+    complexText:
+      'Untuk kasus dengan banyak kreditur, dokumen yang rumit, atau ruang lingkup yang luas, kami menyusun penawaran khusus setelah evaluasi. Angka paketnya tidak kami tampilkan karena berbeda untuk setiap kasus.',
+    complexCta: 'Minta Penawaran Khusus',
+    complexMessage: 'Halo Samatva, saya ingin meminta penawaran khusus untuk kasus hutang saya.',
+    faqTitle: 'Pertanyaan umum',
+    faq: [
+      { tanya: 'Apakah konsultasi awal Samatva berbayar?', jawab: 'Tidak. Konsultasi awal diberikan gratis untuk memahami gambaran kondisi dan kebutuhan Anda.' },
+      { tanya: 'Apakah saya wajib memakai jasa pendampingan setelah membayar analisis dokumen?', jawab: 'Tidak. Biaya strategi & analisis dokumen dibayar untuk pekerjaan analisis dan pemetaan strategi. Setelah menerima hasilnya, Anda dapat bernegosiasi sendiri atau memakai pendampingan Samatva.' },
+      { tanya: 'Apakah biaya analisis sudah termasuk biaya pendampingan negosiasi?', jawab: 'Tidak. Keduanya komponen biaya yang terpisah. Biaya pendampingan hanya berlaku bila Anda memilih layanan pendampingan.' },
+      { tanya: 'Apakah ada minimum jumlah hutang untuk memakai layanan Samatva?', jawab: 'Tidak ada minimum nilai hutang yang berlaku mutlak. Setiap kasus dievaluasi berdasarkan kebutuhan, kompleksitas, dan ruang lingkup pekerjaan.' },
+      { tanya: 'Bagaimana success fee dihitung?', jawab: 'Untuk restrukturisasi, success fee sebesar 5% dari saldo hutang pokok yang direstrukturisasi, sebagai imbalan atas pekerjaan restrukturisasi. Untuk pengurangan hutang pokok, success fee sebesar 10% dari nilai pengurangan pokok yang disepakati. Rinciannya dituangkan dalam perjanjian layanan.' },
+      { tanya: 'Apakah penghapusan bunga dan denda dihitung sebagai pengurangan pokok?', jawab: 'Tidak. Dasar perhitungan success fee untuk pengurangan hutang pokok adalah pengurangan saldo pokok. Penghapusan bunga, denda, dan biaya tidak termasuk dalam rumus tersebut.' },
+      { tanya: 'Apakah Samatva menjamin hutang saya akan berkurang?', jawab: 'Tidak. Hasil negosiasi bergantung pada keputusan kreditur, kondisi kewajiban, dokumen, dan faktor lain. Samatva membantu analisis dan pendampingan, tetapi tidak menjamin persetujuan atau besaran pengurangan tertentu.' },
+      { tanya: 'Mengapa biaya untuk perusahaan berbeda dari perorangan?', jawab: 'Layanan perusahaan umumnya memerlukan analisis kewajiban, dokumen, arus kas, koordinasi antarkreditur, dan ruang lingkup pendampingan yang berbeda. Biaya final perusahaan ditetapkan dalam proposal sesuai kompleksitas kasus.' },
+    ],
+    ctaTitle: 'Konsultasikan kondisi hutang Anda',
+    ctaText: 'Konsultasi awal gratis lewat WhatsApp. Ceritakan kondisi Anda secara garis besar, lalu kami jelaskan pilihan layanan dan biayanya.',
+  },
+  en: {
+    title: 'Debt Negotiation Fees and Consultation Costs | Samatva',
+    description:
+      "Samatva's debt negotiation fees for individuals and companies: document analysis, negotiation support and success fees. The first consultation is free.",
+    h1: 'Debt Negotiation Fees and Consultation Costs',
+    lead: 'Understand our debt negotiation fees and service options from the start. Samatva offers a free first consultation, document analysis, strategy and debt negotiation support for individuals and companies.',
+    intro:
+      'Every debt situation has different needs and a different level of complexity. That is why the document analysis fee, the negotiation support fee and the success fee are kept separate. Once you receive the analysis and strategy, you are free to negotiate yourself or continue with Samatva’s support.',
+    fixedTitle: 'Fixed fees',
+    fixedLead: 'The negotiation support fee only applies if you choose negotiation support.',
+    rowLabels: {
+      konsultasi: 'First consultation',
+      analisis: 'Strategy & document analysis',
+      pendampingan: 'Negotiation support',
+      total: 'Total if you use both services',
+      kompleks: 'Complex cases',
+    },
+    pendampinganNote: 'Only if chosen',
+    free: 'Free',
+    special: 'Custom quote',
+    plans: [
+      {
+        key: 'perorangan',
+        name: 'Individuals',
+        layanan: 'personal-debt-negotiation' as const,
+        analisis: 'IDR 250,000',
+        pendampingan: 'IDR 2,500,000',
+        total: 'IDR 2,750,000',
+        note: '',
+      },
+      {
+        key: 'perusahaan',
+        name: 'Companies',
+        layanan: 'corporate-debt-negotiation' as const,
+        analisis: 'IDR 5,000,000',
+        pendampingan: 'IDR 15,000,000',
+        total: 'IDR 20,000,000',
+        note: 'Standard rates. The final fee and success fee are set in a proposal based on the value of the obligations, the number of creditors, the complexity of the case and the scope of support.',
+      },
+    ],
+    planCta: 'Free Consultation on WhatsApp',
+    planMessage: (name: string) => `Hello Samatva, I would like a free consultation about your services for ${name.toLowerCase()}.`,
+    serviceLink: (name: string) => `See the service for ${name.toLowerCase()}`,
+    feeTitle: 'Success fee',
+    feeLead:
+      'The success fee is separate from the fixed fees and only applies when there is an outcome agreed in writing with the creditor. The amount depends on the type of outcome.',
+    fees: [
+      {
+        title: 'Restructuring of principal',
+        rate: '5%',
+        basis: 'of the principal balance that is restructured and stated in a written agreement with the creditor.',
+        text: 'This fee is payment for the restructuring work, such as a longer tenor or a new schedule, not a fee on savings. A tenor extension that only changes the payment schedule does not count as a reduction of principal.',
+        exampleLabel: 'Example',
+        example: 'Restructured principal of IDR 100,000,000. Success fee 5% × IDR 100,000,000 = IDR 5,000,000.',
+      },
+      {
+        title: 'Reduction of principal',
+        rate: '10%',
+        basis: 'of the reduction in principal balance agreed in writing by the creditor.',
+        text: 'Waived interest, penalties and charges do not count as a reduction of principal under this formula.',
+        exampleLabel: 'Example',
+        example: 'Principal of IDR 100,000,000 reduced to IDR 70,000,000. The reduction is IDR 30,000,000, so the success fee is 10% × IDR 30,000,000 = IDR 3,000,000.',
+      },
+    ],
+    combined:
+      'If one case results in both a reduction of principal and a restructuring, the calculation follows the written agreement made before work starts, so nothing is counted twice.',
+    disclaimer:
+      'These examples only illustrate how the success fee is calculated. The outcome of a negotiation depends on the creditor’s approval and is not guaranteed.',
+    termsTitle: 'Terms',
+    terms: [
+      'The first consultation on WhatsApp is free.',
+      'The strategy & document analysis fee is paid separately and remains payable once the analysis is done, whether you then negotiate yourself or use Samatva’s support.',
+      'The negotiation support fee only applies if you choose negotiation support.',
+      'There is no absolute minimum debt amount. Every case is assessed on its complexity, number of creditors, documents and scope of work.',
+      'If the workload or complexity of a case does not match the standard rates, we give you a custom quote before work starts.',
+      'Taxes, the timing of success fee payments, cancelled agreements and third-party costs follow the service agreement.',
+    ],
+    complexTitle: 'Complex cases',
+    complexText:
+      'For cases with many creditors, complicated documents or a broad scope, we prepare a custom quote after an assessment. We do not list package prices because they differ for every case.',
+    complexCta: 'Request a Custom Quote',
+    complexMessage: 'Hello Samatva, I would like to request a custom quote for my debt case.',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { tanya: 'Is the first consultation with Samatva paid?', jawab: 'No. The first consultation is free, so we can understand your situation and needs.' },
+      { tanya: 'Do I have to use negotiation support after paying for the document analysis?', jawab: 'No. The strategy & document analysis fee pays for the analysis and strategy. Once you receive it, you can negotiate yourself or use Samatva’s support.' },
+      { tanya: 'Does the analysis fee include negotiation support?', jawab: 'No. They are separate fees. The negotiation support fee only applies if you choose negotiation support.' },
+      { tanya: 'Is there a minimum debt amount to use Samatva’s services?', jawab: 'There is no absolute minimum debt amount. Every case is assessed on its needs, complexity and scope of work.' },
+      { tanya: 'How is the success fee calculated?', jawab: 'For a restructuring, the success fee is 5% of the restructured principal balance, as payment for the restructuring work. For a reduction of principal, it is 10% of the agreed reduction. The details are set out in the service agreement.' },
+      { tanya: 'Do waived interest and penalties count as a reduction of principal?', jawab: 'No. For a reduction of principal, the success fee is based on the reduction in the principal balance. Waived interest, penalties and charges are not part of that formula.' },
+      { tanya: 'Does Samatva guarantee my debt will be reduced?', jawab: 'No. The outcome depends on the creditor’s decision, your obligations, your documents and other factors. Samatva helps with analysis and support, but does not guarantee approval or any particular reduction.' },
+      { tanya: 'Why are fees for companies different from fees for individuals?', jawab: 'Corporate cases usually need a different analysis of obligations, documents and cash flow, coordination between creditors and a different scope of support. The final fee for a company is set in a proposal according to the complexity of the case.' },
+    ],
+    ctaTitle: 'Talk to us about your debt',
+    ctaText: 'The first consultation on WhatsApp is free. Give us the broad picture and we will explain your service options and their costs.',
+  },
+}[locale];
+
+const path = pagePath('fees', locale);
+const crumbs = [
+  { name: d.nav.home, path: pagePath('home', locale) },
+  { name: d.nav.fees, path },
+];
+const serviceHref = (k: 'personal-debt-negotiation' | 'corporate-debt-negotiation') =>
+  servicePath(locale === 'id' ? slugId[k] : k, locale);
+const row = 'flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border py-4';
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  path={path}
+  alternates={{ id: pagePath('fees', 'id'), en: pagePath('fees', 'en') }}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs), faqJsonLd(copy.faq)]}
+>
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
+
+  <div class="container-site grid gap-24 pb-20 sm:pb-28">
+    <p class="max-w-3xl text-lg leading-relaxed">{copy.intro}</p>
+
+    <section aria-labelledby="biaya-tetap">
+      <h2 id="biaya-tetap" class="text-[2rem] leading-[1.1] sm:text-[2.5rem]">{copy.fixedTitle}</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{copy.fixedLead}</p>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        {copy.plans.map((p) => (
+          <section aria-labelledby={`paket-${p.key}`} class="flex flex-col rounded-(--radius-card) border border-border bg-surface p-6 sm:p-8" data-fee-plan={p.key}>
+            <h3 id={`paket-${p.key}`} class="text-[1.75rem] leading-tight">{p.name}</h3>
+            <dl class="mt-6 border-t border-border">
+              <div class={row}>
+                <dt>{copy.rowLabels.konsultasi}</dt>
+                <dd class="font-display text-lg font-semibold">{copy.free}</dd>
+              </div>
+              <div class={row}>
+                <dt>{copy.rowLabels.analisis}</dt>
+                <dd class="num font-display text-lg font-semibold whitespace-nowrap">{p.analisis}</dd>
+              </div>
+              <div class={row}>
+                <dt>{copy.rowLabels.pendampingan} <span class="text-sm text-muted">({copy.pendampinganNote})</span></dt>
+                <dd class="num font-display text-lg font-semibold whitespace-nowrap">{p.pendampingan}</dd>
+              </div>
+              <div class={row}>
+                <dt class="text-muted">{copy.rowLabels.total}</dt>
+                <dd class="num whitespace-nowrap text-muted">{p.total}</dd>
+              </div>
+              <div class={row}>
+                <dt>{copy.rowLabels.kompleks}</dt>
+                <dd class="font-display text-lg font-semibold">{copy.special}</dd>
+              </div>
+            </dl>
+            {p.note && <p class="mt-5 text-sm leading-relaxed text-muted">{p.note}</p>}
+            <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-8">
+              <WaButton locale={locale} label={copy.planCta} href={waUrl(copy.planMessage(p.name))} class="h-auto whitespace-normal" />
+              <a href={serviceHref(p.layanan)} class="text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-(--color-gold)">{copy.serviceLink(p.name)}</a>
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="success-fee">
+      <h2 id="success-fee" class="text-[2rem] leading-[1.1] sm:text-[2.5rem]">{copy.feeTitle}</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{copy.feeLead}</p>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        {copy.fees.map((f) => (
+          <section class="rounded-(--radius-card) bg-surface-2 p-6 sm:p-8">
+            <h3 class="text-xl">{f.title}</h3>
+            <p class="mt-4"><span class="num font-display text-4xl font-semibold">{f.rate}</span> <span class="leading-relaxed">{f.basis}</span></p>
+            <p class="mt-4 leading-relaxed text-muted">{f.text}</p>
+            <p class="mt-5 border-t border-border pt-5 text-sm leading-relaxed"><strong>{f.exampleLabel}:</strong> {f.example}</p>
+          </section>
+        ))}
+      </div>
+      <p class="mt-8 max-w-3xl leading-relaxed text-muted">{copy.combined}</p>
+      <p class="mt-4 max-w-3xl border-l-2 border-(--color-gold) pl-4 text-sm leading-relaxed" data-fee-disclaimer>{copy.disclaimer}</p>
+    </section>
+
+    <div class="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+      <section aria-labelledby="ketentuan">
+        <h2 id="ketentuan" class="text-[2rem] leading-[1.1] sm:text-[2.5rem]">{copy.termsTitle}</h2>
+        <ul class="mt-8 grid gap-4">
+          {copy.terms.map((x) => (
+            <li class="flex gap-3 leading-relaxed"><span class="mt-2.5 size-2 shrink-0 rounded-full bg-(--color-dot)" aria-hidden="true"></span><span>{x}</span></li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="kasus-kompleks" class="self-start rounded-(--radius-card) border border-border p-6 sm:p-8">
+        <h2 id="kasus-kompleks" class="text-[1.75rem] leading-tight">{copy.complexTitle}</h2>
+        <p class="mt-4 leading-relaxed text-muted">{copy.complexText}</p>
+        <WaButton locale={locale} variant="ghost" label={copy.complexCta} href={waUrl(copy.complexMessage)} class="mt-6 h-auto whitespace-normal" />
+      </section>
+    </div>
+  </div>
+
+  <FaqSection title={copy.faqTitle} items={copy.faq} />
+
+  <div class="container-site pb-20 sm:pb-28">
+    <Cta locale={locale} title={copy.ctaTitle} text={copy.ctaText} label={copy.planCta} />
+  </div>
+</BaseLayout>

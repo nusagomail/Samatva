@@ -37,6 +37,7 @@ ${list(data.en)}
 - Jam kerja / Hours: ${bisnis.jam.id} / ${bisnis.jam.en}
 - Alamat / Address: ${bisnis.alamatSatuBaris}
 - Area layanan / Service area: seluruh Indonesia / all of Indonesia
+- Biaya layanan / Fees: ${abs(site, '/biaya-layanan/')} , ${abs(site, '/en/fees/')}
 - Website: ${abs(site, '/')}
 - English: ${abs(site, '/en/')}
 - Teks lengkap / Full text: ${abs(site, '/llms-full.txt')} , ${abs(site, '/en/llms-full.txt')}

@@ -18,13 +18,15 @@ masuk ke `docs/fakta-bisnis.md`; cara kerja baru masuk ke file ini atau ke skill
 
 - **Dua bahasa selalu bersamaan.** Setiap perubahan teks, layanan, atau FAQ dilakukan di ID dan EN.
 - **Tanpa janji hasil.** Jangan menulis "pasti disetujui", "hutang lunas", persentase potongan, tingkat
-  keberhasilan, testimoni, atau biaya jasa sebelum ada di `docs/fakta-bisnis.md`. Keputusan ada pada kreditur;
+  keberhasilan, testimoni, atau biaya jasa di luar yang tercatat di `docs/fakta-bisnis.md`. Keputusan ada pada kreditur;
   klien membayar langsung ke kreditur.
 - **Istilah pasar** (hutang, KTA, KPR, pinjol, multifinance, debt collector, dll.) dipertahankan; daftarnya di
   `docs/fakta-bisnis.md` bagian "Gaya bahasa". "Hutang" tidak diganti "utang".
 - **Kata kunci utama** tiap halaman (`src/data/kata-kunci.ts`) wajib ada di `<title>`, H1, meta description, dan
   paragraf pembuka. Mengubah salah satunya berarti mengecek kata kuncinya.
-- **Tanpa angka rupiah** di halaman dan tanpa `offers` di JSON-LD: situs belum menampilkan biaya.
+- **Angka biaya hanya di halaman Biaya Layanan** (`/biaya-layanan/`, `/en/fees/`, `src/views/FeesView.astro`), sesuai
+  `docs/fakta-bisnis.md` bagian "Biaya layanan". Tidak di `<title>`, meta description, halaman lain, atau llms.txt;
+  tanpa `offers` di JSON-LD. Jangan menulis minimum hutang atau "total biaya maksimal 10%".
 - **Data usaha** (WhatsApp, alamat, jam) hanya di `src/data/bisnis.ts`. Jangan menulis nomor atau alamat langsung.
 - **Tanpa formulir.** Konsultasi langsung via WhatsApp (tombol dan kartu `KonsultasiWa`). Jangan menambah form
   kontak, form konsultasi, atau isian data apa pun.
@@ -49,6 +51,7 @@ outline (`scripts/gen-wordmark.py`, `scripts/gen-brand.py`), tidak bergantung pa
 | Layanan: teks, cakupan, alur, dokumen, FAQ | `src/content/layanan/id/*.md` dan `src/content/layanan/en/*.md` |
 | Daftar layanan dan slug ID | `src/lib/content-pure.ts` (`layananKeys`, `slugId`) |
 | Artikel | `src/content/blog/{id,en}/*.mdx` |
+| Tarif, success fee, ketentuan biaya | `src/views/FeesView.astro` (cocokkan dengan `docs/fakta-bisnis.md`) |
 | Kata kunci per halaman | `src/data/kata-kunci.ts` |
 | Kartu konsultasi WhatsApp dan sapaan pesan | `src/components/KonsultasiWa.astro`, `src/lib/whatsapp.ts` |
 | Label UI bersama (menu, tombol) | `src/i18n/id.ts`, `src/i18n/en.ts`; URL halaman di `src/i18n/routes.ts` |

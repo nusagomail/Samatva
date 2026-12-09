@@ -67,7 +67,7 @@ faq:
   - tanya: How long does it take?
     jawab: It depends on how complete the documents are, the number of creditors, the complexity of the case and each creditor's response. We give you an estimate after the initial diagnosis.
   - tanya: How much does the service cost?
-    jawab: The first consultation is free of charge. We tell you our fee for ongoing support once we understand the size and situation of the business, before any work starts.
+    jawab: The first consultation is free. Our standard rates for companies are listed on our Fees page. The final fee and success fee are set in a proposal based on the value of the obligations, the number of creditors, the complexity of the case and the scope of support.
   - tanya: Is company information kept confidential?
     jawab: Yes. Company information is used only to handle your case and is not shared with others without your consent.
 terkait:

@@ -1,11 +1,12 @@
 import type { Locale } from './ui';
 
-export type PageKey = 'home' | 'services' | 'about' | 'contact' | 'blog' | 'privacy';
+export type PageKey = 'home' | 'services' | 'fees' | 'about' | 'contact' | 'blog' | 'privacy';
 export type Alternates = Partial<Record<Locale, string>>;
 
 const pages: Record<PageKey, Record<Locale, string>> = {
   home: { id: '/', en: '/en/' },
   services: { id: '/layanan/', en: '/en/services/' },
+  fees: { id: '/biaya-layanan/', en: '/en/fees/' },
   about: { id: '/tentang-kami/', en: '/en/about/' },
   contact: { id: '/kontak/', en: '/en/contact/' },
   blog: { id: '/blog/', en: '/en/blog/' },

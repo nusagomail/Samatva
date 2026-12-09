@@ -19,6 +19,32 @@ Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah 
 - Konsep logo "Dari gejolak ke stabil": gelombang menurun (tekanan hutang yang mereda), garis rata (keseimbangan
   setelah negosiasi), titik emas (kesepakatan yang setara bagi debitur dan kreditur).
 
+**Biaya layanan** (Briefing Tarif Layanan revisi, disetujui pemilik 9 Desember 2026; tampil di `/biaya-layanan/`
+dan `/en/fees/`, `src/views/FeesView.astro`)
+- Konsultasi awal lewat WhatsApp: gratis (perorangan dan perusahaan).
+- Perorangan: strategi & analisis dokumen Rp250.000; pendampingan negosiasi Rp2.500.000; total bila memakai
+  keduanya Rp2.750.000.
+- Perusahaan (tarif standar): strategi & analisis dokumen Rp5.000.000; pendampingan negosiasi Rp15.000.000; total
+  Rp20.000.000. Wajib disertai kalimat: "Biaya final dan success fee ditetapkan dalam proposal berdasarkan nilai
+  kewajiban, jumlah kreditur, kompleksitas kasus, dan ruang lingkup pendampingan."
+- Biaya analisis terpisah dan tetap berlaku setelah analisis selesai; klien bebas bernegosiasi sendiri sesudahnya.
+  Biaya pendampingan hanya berlaku bila klien memilih pendampingan. Tidak dikreditkan ke biaya lain.
+- Success fee restrukturisasi: 5% dari saldo hutang pokok yang direstrukturisasi dan tercantum dalam kesepakatan
+  tertulis dengan kreditur. Ini imbalan atas pekerjaan restrukturisasi, **bukan** fee atas penghematan.
+- Success fee pengurangan pokok: 10% dari nilai pengurangan saldo hutang pokok yang disepakati tertulis. Penghapusan
+  bunga, denda, dan biaya tidak dihitung sebagai pengurangan pokok.
+- Kasus gabungan (pengurangan pokok + restrukturisasi) mengikuti perjanjian tertulis agar tidak dihitung ganda.
+- Kasus kompleks: penawaran khusus setelah evaluasi, tanpa angka paket di situs.
+- Tidak ada minimum nilai hutang yang berlaku mutlak; setiap kasus dievaluasi.
+- Contoh di situs hanya dua: restrukturisasi pokok Rp100 juta → fee 5% = Rp5 juta; pengurangan pokok Rp100 juta
+  menjadi Rp70 juta → fee 10% × Rp30 juta = Rp3 juta, disertai disclaimer bahwa hasil bergantung pada persetujuan
+  kreditur dan tidak dijamin.
+- **Jangan ditulis**: minimum hutang dalam angka berapa pun (termasuk Rp40 juta, Rp55 juta, Rp300 juta, Rp400 juta
+  dari draf lama); "total biaya maksimal 10%" atau klaim serupa; success fee "dari penghematan" atau rentang 5–10%
+  untuk perusahaan (draf lama); bagian profitabilitas dan tabel simulasi internal briefing.
+- Angka biaya hanya tampil di halaman biaya layanan, tidak di `<title>`, meta description, JSON-LD (tanpa `offers`),
+  llms.txt, atau halaman lain (dijaga `tests/dist/pages.test.ts`). Halaman lain cukup menautkan ke halaman biaya.
+
 ## Belum dikonfirmasi
 
 Teks situs ditulis hati-hati dengan asumsi di bawah. Biarkan apa adanya, tapi jangan diperkuat, diulang di tempat
@@ -26,7 +52,6 @@ baru, atau dijadikan dasar klaim tambahan sebelum pemilik mengonfirmasi.
 
 - Jam operasional (sekarang tertulis Senin–Sabtu 08.00–17.00 WIB, sama dengan dua situs lain).
 - Domain final (tes dan contoh memakai `https://samatva.id`).
-- Konsultasi awal lewat WhatsApp tanpa biaya. (Situs sekarang menulis "konsultasi awal gratis".)
 - Samatva bukan bank, bukan pemberi pinjaman, dan tidak menalangi atau mengambil alih hutang klien.
 - Samatva tidak menjamin hasil: keputusan akhir ada pada kreditur. Klien tetap membayar kewajibannya langsung
   ke kreditur sesuai kesepakatan.
@@ -45,8 +70,12 @@ baru, atau dijadikan dasar klaim tambahan sebelum pemilik mengonfirmasi.
 - Naskah copywriting dan SEO dari pemilik (Desember 2026) meminta tinjauan hukum/komplians atas penyebutan
   SLIK OJK, bentuk restrukturisasi, pinjol berizin, perwakilan dengan kuasa, serta PKPU dan kepailitan. Situs
   menulisnya dengan hati-hati; jangan diperkuat sebelum ada konfirmasi.
-- Belum ada data biaya jasa, struktur fee, badan hukum, izin, lama berdiri, jumlah klien, tingkat keberhasilan,
-  atau testimoni. **Jangan menulis klaim tentang itu**, termasuk persentase potongan hutang.
+- Pajak, waktu dan cara pembayaran (penuh di muka atau bertahap), waktu penagihan success fee, perlakuan bila
+  kesepakatan dengan kreditur batal atau berubah, dan biaya pihak ketiga (advokat, notaris, appraisal). Situs hanya
+  menulis bahwa hal-hal ini mengikuti perjanjian layanan.
+- Belum ada data badan hukum, izin, lama berdiri, jumlah klien, tingkat keberhasilan, atau testimoni. **Jangan
+  menulis klaim tentang itu**, termasuk persentase potongan hutang (contoh hitungan success fee di halaman biaya
+  bukan klaim hasil).
 
 ## Gaya bahasa
 

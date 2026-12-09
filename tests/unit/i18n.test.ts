@@ -8,6 +8,7 @@ describe('routes', () => {
   const expected: Record<PageKey, [string, string]> = {
     home: ['/', '/en/'],
     services: ['/layanan/', '/en/services/'],
+    fees: ['/biaya-layanan/', '/en/fees/'],
     about: ['/tentang-kami/', '/en/about/'],
     contact: ['/kontak/', '/en/contact/'],
     blog: ['/blog/', '/en/blog/'],

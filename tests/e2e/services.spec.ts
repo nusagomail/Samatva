@@ -119,3 +119,23 @@ test('unknown url shows the bilingual 404 page', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Kembali ke Beranda' })).toHaveAttribute('href', '/');
   await expect(page.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/en/');
 });
+
+test('fees page is in the menu and its buttons open WhatsApp', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.locator('header nav').getByRole('link', { name: 'Biaya', exact: true }).click();
+  await expect(page).toHaveURL(/\/biaya-layanan\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Biaya Konsultasi Hutang dan Pendampingan Negosiasi');
+  await expect(page.locator('[data-fee-plan]')).toHaveCount(2);
+  await expect(page.locator('[data-fee-disclaimer]')).toContainText('tidak dijamin');
+
+  const plans = page.locator(`[data-fee-plan] ${WA}`);
+  await expect(plans).toHaveCount(2);
+  expect(await waText(plans.nth(1))).toBe('Halo Samatva, saya ingin konsultasi gratis tentang layanan perusahaan.');
+  const quote = page.locator(`main ${WA}`, { hasText: 'Minta Penawaran Khusus' });
+  await expect(quote).toHaveAttribute('target', '_blank');
+  await expect(page.locator('form, input, select, textarea')).toHaveCount(0);
+
+  await page.goto('/en/fees/');
+  await expect(page.locator(`main ${WA}`, { hasText: 'Request a Custom Quote' })).toBeVisible();
+});
