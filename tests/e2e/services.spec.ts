@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const WA = 'a[href^="https://wa.me/6285186800193"]';
+const WA = 'a[href^="https://wa.me/6285714027045"]';
 const waText = async (loc: import('@playwright/test').Locator) =>
   new URL((await loc.getAttribute('href')) ?? '').searchParams.get('text') ?? '';
 
@@ -107,8 +107,8 @@ test('faq items expand', async ({ page }) => {
 test('contact page offers WhatsApp and phone without a map', async ({ page }) => {
   await page.goto('/kontak/');
   await expect(page.locator(`main ${WA}`).first()).toBeVisible();
-  await expect(page.locator('main a[href="tel:+6285186800193"]')).toBeVisible();
-  await expect(page.locator('main address')).toContainText('Gunung Sindur');
+  await expect(page.locator('main a[href="tel:+6285714027045"]')).toBeVisible();
+  await expect(page.locator('main address')).toContainText('Sawangan Baru');
   await expect(page.locator('iframe')).toHaveCount(0);
 });
 

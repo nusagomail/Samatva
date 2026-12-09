@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const WA = 'a[href^="https://wa.me/6285186800193"]';
+const WA = 'a[href^="https://wa.me/6285714027045"]';
 
 test('theme follows system', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });

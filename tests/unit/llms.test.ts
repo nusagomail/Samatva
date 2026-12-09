@@ -29,7 +29,7 @@ describe('buildLlmsTxt', () => {
     expect(txt).not.toContain('Rp ');
   });
   it('contains contact info', () => {
-    for (const s of ['+62 851-8680-0193', 'wa.me/6285186800193', 'seluruh Indonesia', 'Gunung Sindur']) expect(txt).toContain(s);
+    for (const s of ['+62 857-1402-7045', 'wa.me/6285714027045', 'seluruh Indonesia', 'Kota Depok']) expect(txt).toContain(s);
   });
 });
 
