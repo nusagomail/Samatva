@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { jenisKlienList, layananKeys } from './lib/content-pure';
 
-// Keep entry ids as `<locale>/<file>` (e.g. `id/negosiasi-hutang-individu`). The glob loader's default
+// Keep entry ids as `<locale>/<file>` (e.g. `id/negosiasi-hutang-perorangan`). The glob loader's default
 // generateId would use the frontmatter `slug` field as the id, so we override it.
 const generateId = ({ entry }: { entry: string }) =>
   entry.replace(/^(src\/content\/blog|tests\/fixtures\/blog)\//, '').replace(/\.(md|mdx)$/, '');

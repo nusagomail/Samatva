@@ -1,6 +1,6 @@
 # samatva.id: aturan kerja untuk Claude Code
 
-Situs Samatva, konsultan jasa negosiasi hutang untuk individu dan korporasi. Dwibahasa ID (`/`) dan EN (`/en/`),
+Situs Samatva, konsultan jasa negosiasi hutang untuk perorangan dan perusahaan. Dwibahasa ID (`/`) dan EN (`/en/`),
 konsultasi langsung lewat WhatsApp (tanpa formulir; pemilik tidak mau ada form di situs).
 Astro 7 statis + Tailwind 4 + MDX, di-hosting sebagai static assets di Cloudflare Workers (`wrangler.jsonc`).
 Kerangkanya sama dengan repo Coverbanserep dan Multitangki; desainnya berbeda (finansial, mengikuti panduan logo).

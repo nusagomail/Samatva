@@ -5,19 +5,19 @@ const waText = async (loc: import('@playwright/test').Locator) =>
   new URL((await loc.getAttribute('href')) ?? '').searchParams.get('text') ?? '';
 
 test('service page asks about the service on WhatsApp', async ({ page }) => {
-  await page.goto('/layanan/negosiasi-hutang-individu/');
+  await page.goto('/layanan/negosiasi-hutang-perorangan/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Jasa Negosiasi Hutang Individu: Cicilan Kembali Masuk Akal',
+    'Jasa Negosiasi Hutang Perorangan: Cicilan Kembali Masuk Akal',
   );
-  const ask = page.locator(`main ${WA}`, { hasText: 'Tanya Negosiasi Hutang Individu via WhatsApp' }).first();
+  const ask = page.locator(`main ${WA}`, { hasText: 'Tanya Negosiasi Hutang Perorangan via WhatsApp' }).first();
   await expect(ask).toBeVisible();
   await expect(ask).toHaveAttribute('target', '_blank');
   await expect(ask).toHaveAttribute('rel', 'noopener noreferrer');
-  expect(await waText(ask)).toContain('*Negosiasi Hutang Individu*');
+  expect(await waText(ask)).toContain('*Negosiasi Hutang Perorangan*');
 });
 
 test('the consultation card opens WhatsApp directly, without a form', async ({ page }) => {
-  await page.goto('/layanan/negosiasi-hutang-korporasi/');
+  await page.goto('/layanan/negosiasi-hutang-perusahaan/');
   const card = page.locator('[data-konsultasi-wa]');
   await expect(card.getByRole('heading', { name: 'Konsultasi langsung via WhatsApp' })).toBeVisible();
   await expect(card).toContainText('Nama perusahaan dan kota domisili');
@@ -26,7 +26,7 @@ test('the consultation card opens WhatsApp directly, without a form', async ({ p
   const link = card.locator(WA);
   await expect(link).toHaveText('Konsultasi via WhatsApp');
   await expect(link).toHaveAttribute('target', '_blank');
-  expect(await waText(link)).toBe('Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Korporasi*.');
+  expect(await waText(link)).toBe('Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Perusahaan*.');
   const popup = page.waitForEvent('popup');
   await link.click();
   await (await popup).close();
@@ -50,16 +50,16 @@ test('english service page uses the english name in WhatsApp text', async ({ pag
 });
 
 test('breadcrumb navigates', async ({ page }) => {
-  await page.goto('/layanan/negosiasi-hutang-individu/');
+  await page.goto('/layanan/negosiasi-hutang-perorangan/');
   const crumb = page.getByRole('navigation', { name: 'Jejak halaman' });
-  await expect(crumb.locator('[aria-current="page"]')).toHaveText('Negosiasi Hutang Individu');
+  await expect(crumb.locator('[aria-current="page"]')).toHaveText('Negosiasi Hutang Perorangan');
   await crumb.getByRole('link', { name: 'Layanan' }).click();
   await expect(page).toHaveURL(/\/layanan\/$/);
 });
 
 test('language switcher keeps the same service', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/layanan/negosiasi-hutang-korporasi/');
+  await page.goto('/layanan/negosiasi-hutang-perusahaan/');
   await page.locator('header nav[aria-label="Bahasa"] a[hreflang="en"]:visible').click();
   await expect(page).toHaveURL(/\/en\/services\/corporate-debt-negotiation\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -67,21 +67,21 @@ test('language switcher keeps the same service', async ({ page }) => {
 
 test('home shows both services', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jasa Negosiasi Hutang untuk Individu dan Korporasi');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jasa Negosiasi Hutang untuk Perorangan dan Perusahaan');
   await expect(page.getByRole('link', { name: 'Lihat Layanan' })).toHaveAttribute('href', '/layanan/');
   const cards = page.locator('#layanan article');
   await expect(cards).toHaveCount(2);
-  await cards.nth(1).getByRole('link', { name: 'Negosiasi Hutang Korporasi', exact: true }).click();
-  await expect(page).toHaveURL(/\/layanan\/negosiasi-hutang-korporasi\/$/);
+  await cards.nth(1).getByRole('link', { name: 'Negosiasi Hutang Perusahaan', exact: true }).click();
+  await expect(page).toHaveURL(/\/layanan\/negosiasi-hutang-perusahaan\/$/);
 });
 
 test('service cards are fully clickable', async ({ page }) => {
   await page.goto('/layanan/');
-  const card = page.locator('main article').filter({ hasText: 'Negosiasi Hutang Individu' }).first();
+  const card = page.locator('main article').filter({ hasText: 'Negosiasi Hutang Perorangan' }).first();
   await card.scrollIntoViewIfNeeded();
   const box = (await card.boundingBox())!;
   await page.mouse.click(box.x + 20, box.y + 20);
-  await expect(page).toHaveURL(/\/layanan\/negosiasi-hutang-individu\/$/);
+  await expect(page).toHaveURL(/\/layanan\/negosiasi-hutang-perorangan\/$/);
 });
 
 test('home lists the latest articles', async ({ page }) => {
@@ -96,7 +96,7 @@ test('home lists the latest articles', async ({ page }) => {
 });
 
 test('faq items expand', async ({ page }) => {
-  await page.goto('/layanan/negosiasi-hutang-individu/');
+  await page.goto('/layanan/negosiasi-hutang-perorangan/');
   const item = page.locator('main details').first();
   await expect(item).not.toHaveAttribute('open', '');
   await item.locator('summary').click();

@@ -7,8 +7,8 @@ const SITE = 'https://samatva.id';
 const WA = 'a[href*="wa.me/6285186800193"]';
 
 const slugs: Record<string, string> = {
-  'personal-debt-negotiation': 'negosiasi-hutang-individu',
-  'corporate-debt-negotiation': 'negosiasi-hutang-korporasi',
+  'personal-debt-negotiation': 'negosiasi-hutang-perorangan',
+  'corporate-debt-negotiation': 'negosiasi-hutang-perusahaan',
 };
 
 const serviceFiles = [
@@ -197,12 +197,12 @@ describe('pages', () => {
       expect(text, f).toMatch(f.startsWith('en/') ? /^Hello Samatva, I would like a consultation about / : /^Halo Samatva, saya ingin konsultasi tentang /);
     }
     // On a service page the greeting names the service and the checklist fits the client type.
-    const corp = loadHtml('layanan/negosiasi-hutang-korporasi/index.html').querySelector('[data-konsultasi-wa]')!;
+    const corp = loadHtml('layanan/negosiasi-hutang-perusahaan/index.html').querySelector('[data-konsultasi-wa]')!;
     expect(new URL(corp.querySelector(WA)!.getAttribute('href')!).searchParams.get('text')).toBe(
-      'Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Korporasi*.',
+      'Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Perusahaan*.',
     );
     expect(corp.text).toContain('Nama perusahaan');
-    expect(loadHtml('layanan/negosiasi-hutang-individu/index.html').querySelector('[data-konsultasi-wa]')!.text).not.toContain('Nama perusahaan');
+    expect(loadHtml('layanan/negosiasi-hutang-perorangan/index.html').querySelector('[data-konsultasi-wa]')!.text).not.toContain('Nama perusahaan');
   });
 
   it('home and service pages carry FAQ and service structured data', () => {

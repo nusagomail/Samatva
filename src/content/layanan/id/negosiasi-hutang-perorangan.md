@@ -1,18 +1,18 @@
 ---
 # TODO-KONFIRMASI: ruang lingkup, konsultasi awal gratis, dan "bukan pemberi pinjaman" (docs/fakta-bisnis.md).
 kunci: personal-debt-negotiation
-slug: negosiasi-hutang-individu
-nama: Negosiasi Hutang Individu
+slug: negosiasi-hutang-perorangan
+nama: Negosiasi Hutang Perorangan
 klien: individu
-judul: "Jasa Negosiasi Hutang Individu: Cicilan Kembali Masuk Akal"
-judulSeo: Jasa Negosiasi Hutang Individu
+judul: "Jasa Negosiasi Hutang Perorangan: Cicilan Kembali Masuk Akal"
+judulSeo: Jasa Negosiasi Hutang Perorangan
 kicker: Untuk karyawan, profesional, dan pemilik usaha perorangan
 pembuka:
-  - "Layanan negosiasi hutang individu Samatva membantu ketika cicilan terasa terlalu berat. Kami menelaah kewajiban, menyusun proposal yang realistis, dan mendampingi Anda berunding dengan bank, multifinance, atau kreditur lain."
+  - "Layanan negosiasi hutang perorangan Samatva membantu ketika cicilan terasa terlalu berat. Kami menelaah kewajiban, menyusun proposal yang realistis, dan mendampingi Anda berunding dengan bank, multifinance, atau kreditur lain."
   - "Tujuannya bukan menghindari kewajiban, melainkan mencari kesepakatan yang dapat dijalankan: kreditur tetap menerima pembayaran, dan Anda kembali punya ruang untuk menata keuangan keluarga."
 urutan: 1
 ringkasan: "Pendampingan negosiasi untuk kartu kredit, KTA, KPR, kredit kendaraan, dan pinjol: pemetaan kewajiban, analisis kemampuan bayar, proposal ke kreditur, dan pendampingan sampai ada kesepakatan tertulis."
-deskripsiMeta: "Sulit membayar kartu kredit, KTA, KPR, kredit kendaraan, atau pinjol? Negosiasi hutang individu Samatva memetakan kewajiban dan mendampingi perundingan."
+deskripsiMeta: "Sulit membayar kartu kredit, KTA, KPR, kredit kendaraan, atau pinjol? Negosiasi hutang perorangan Samatva memetakan kewajiban dan mendampingi perundingan."
 situasi:
   - Cicilannya sudah memakan sebagian besar penghasilan bulanan
   - Mulai menunggak, atau khawatir akan menunggak dalam waktu dekat

@@ -46,9 +46,9 @@ describe('production build', () => {
       expect(m, loc).not.toBeNull();
       return m![0];
     };
-    const svc = entry('https://samatva.id/layanan/negosiasi-hutang-individu/');
+    const svc = entry('https://samatva.id/layanan/negosiasi-hutang-perorangan/');
     expect(svc).toContain('<xhtml:link rel="alternate" hreflang="en" href="https://samatva.id/en/services/personal-debt-negotiation/"/>');
-    expect(svc).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://samatva.id/layanan/negosiasi-hutang-individu/"/>');
+    expect(svc).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://samatva.id/layanan/negosiasi-hutang-perorangan/"/>');
     expect(entry('https://samatva.id/en/privacy-policy/')).toContain(
       'hreflang="id" href="https://samatva.id/kebijakan-privasi/"',
     );
@@ -60,7 +60,7 @@ describe('production build', () => {
     for (const f of ['llms.txt', 'llms-full.txt', 'en/llms-full.txt', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-default.png', 'site.webmanifest']) {
       expect(existsSync(join(process.cwd(), PROD, f)), f).toBe(true);
     }
-    expect(readDist('llms.txt', PROD)).toContain('https://samatva.id/layanan/negosiasi-hutang-individu/');
+    expect(readDist('llms.txt', PROD)).toContain('https://samatva.id/layanan/negosiasi-hutang-perorangan/');
     expect(JSON.parse(readDist('site.webmanifest', PROD)).name).toBe('Samatva');
   });
   it('og-default.png is 1200x630', async () => {

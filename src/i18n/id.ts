@@ -51,7 +51,7 @@ export const id = {
     relatedArticles: 'Artikel terkait',
   },
   footer: {
-    tagline: 'Konsultan jasa negosiasi hutang untuk individu dan korporasi. Dari gejolak ke stabil.',
+    tagline: 'Konsultan jasa negosiasi hutang untuk perorangan dan perusahaan. Dari gejolak ke stabil.',
     pages: 'Halaman',
     hours: 'Jam Operasional',
     serviceArea: 'Area layanan',

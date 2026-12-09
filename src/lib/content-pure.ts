@@ -12,8 +12,8 @@ export const jenisKlienList = ['individu', 'korporasi'] as const;
 export type JenisKlien = (typeof jenisKlienList)[number];
 
 export const slugId: Record<LayananKey, string> = {
-  'personal-debt-negotiation': 'negosiasi-hutang-individu',
-  'corporate-debt-negotiation': 'negosiasi-hutang-korporasi',
+  'personal-debt-negotiation': 'negosiasi-hutang-perorangan',
+  'corporate-debt-negotiation': 'negosiasi-hutang-perusahaan',
 };
 
 export const POSTS_PER_PAGE = 9;

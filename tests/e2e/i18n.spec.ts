@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('language switcher keeps the page', async ({ page }) => {
-  await page.goto('/layanan/negosiasi-hutang-individu/');
+  await page.goto('/layanan/negosiasi-hutang-perorangan/');
   await page.locator('nav[aria-label] a[hreflang="en"]:visible').first().click();
   await expect(page).toHaveURL(/\/en\/services\/personal-debt-negotiation\/$/);
 

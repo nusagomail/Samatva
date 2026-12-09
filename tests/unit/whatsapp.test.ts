@@ -9,8 +9,8 @@ describe('waLink', () => {
   });
   it('id messages', () => {
     expect(text(waLink('id'))).toBe('Halo Samatva, saya ingin konsultasi tentang hutang saya.');
-    expect(text(waLink('id', 'Negosiasi Hutang Individu'))).toBe(
-      'Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Individu*.',
+    expect(text(waLink('id', 'Negosiasi Hutang Perorangan'))).toBe(
+      'Halo Samatva, saya ingin konsultasi tentang *Negosiasi Hutang Perorangan*.',
     );
   });
   it('en messages', () => {

@@ -12,12 +12,12 @@ describe('sitemap alternates', () => {
   const links = (p: string) => sitemapLinks(new URL(p, site).href, site, groups);
 
   it('pairs services by slugId with hreflang id/en/x-default', () => {
-    expect(links('/layanan/negosiasi-hutang-individu/')).toEqual([
-      { lang: 'id', url: 'https://samatva.id/layanan/negosiasi-hutang-individu/' },
+    expect(links('/layanan/negosiasi-hutang-perorangan/')).toEqual([
+      { lang: 'id', url: 'https://samatva.id/layanan/negosiasi-hutang-perorangan/' },
       { lang: 'en', url: 'https://samatva.id/en/services/personal-debt-negotiation/' },
-      { lang: 'x-default', url: 'https://samatva.id/layanan/negosiasi-hutang-individu/' },
+      { lang: 'x-default', url: 'https://samatva.id/layanan/negosiasi-hutang-perorangan/' },
     ]);
-    expect(links('/en/services/personal-debt-negotiation/')?.[0]?.url).toBe('https://samatva.id/layanan/negosiasi-hutang-individu/');
+    expect(links('/en/services/personal-debt-negotiation/')?.[0]?.url).toBe('https://samatva.id/layanan/negosiasi-hutang-perorangan/');
   });
   it('pairs static pages with different slugs', () => {
     expect(links('/en/privacy-policy/')?.map((l) => l.url)).toContain('https://samatva.id/kebijakan-privasi/');
@@ -64,7 +64,7 @@ describe('lastmodFor', () => {
     expect(lastmodFor('/en/blog/', ctx)).toBe(new Date('2026-05-01').toISOString());
   });
   it('services use file date, others omitted', () => {
-    expect(lastmodFor('/layanan/negosiasi-hutang-individu/', ctx)).toBe('2026-06-01T00:00:00+00:00');
+    expect(lastmodFor('/layanan/negosiasi-hutang-perorangan/', ctx)).toBe('2026-06-01T00:00:00+00:00');
     expect(lastmodFor('/en/services/personal-debt-negotiation/', ctx)).toBe('2026-06-01T00:00:00+00:00');
     expect(lastmodFor('/tentang-kami/', ctx)).toBeUndefined();
     expect(lastmodFor('/blog/unknown/', ctx)).toBeUndefined();

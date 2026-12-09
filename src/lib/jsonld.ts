@@ -9,7 +9,7 @@ const imageUrl = (site: URL, p: string): string =>
   /\.svg(\?|#|$)/i.test(p) ? abs(site, '/og-default.png') : abs(site, p);
 
 const orgDesc: Record<Locale, string> = {
-  id: `${bisnis.nama} adalah konsultan jasa negosiasi hutang untuk individu dan korporasi: menelaah kewajiban, menyusun proposal, dan mendampingi perundingan dengan kreditur.`,
+  id: `${bisnis.nama} adalah konsultan jasa negosiasi hutang untuk perorangan dan perusahaan: menelaah kewajiban, menyusun proposal, dan mendampingi perundingan dengan kreditur.`,
   en: `${bisnis.nama} is a debt negotiation consultancy for individuals and companies: reviewing obligations, preparing proposals and supporting negotiations with creditors.`,
 };
 

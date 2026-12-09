@@ -3,7 +3,7 @@ import { checkPairs, localeOf, layananKeys, slugId } from '../../src/lib/content
 
 describe('localeOf', () => {
   it('derives locale from entry id prefix', () => {
-    expect(localeOf('id/negosiasi-hutang-individu')).toBe('id');
+    expect(localeOf('id/negosiasi-hutang-perorangan')).toBe('id');
     expect(localeOf('en/personal-debt-negotiation')).toBe('en');
   });
   it('throws on unknown prefix', () => {
@@ -23,7 +23,7 @@ describe('checkPairs', () => {
     expect(
       checkPairs(
         [
-          { kunci: 'personal-debt-negotiation', locale: 'id', slug: 'negosiasi-hutang-individu' },
+          { kunci: 'personal-debt-negotiation', locale: 'id', slug: 'negosiasi-hutang-perorangan' },
           { kunci: 'personal-debt-negotiation', locale: 'en', slug: 'personal-debt-negotiation' },
         ],
         true,
@@ -32,7 +32,7 @@ describe('checkPairs', () => {
   });
   it('reports missing translation when required', () => {
     expect(
-      checkPairs([{ kunci: 'personal-debt-negotiation', locale: 'id', slug: 'negosiasi-hutang-individu' }], true)[0],
+      checkPairs([{ kunci: 'personal-debt-negotiation', locale: 'id', slug: 'negosiasi-hutang-perorangan' }], true)[0],
     ).toMatch(/personal-debt-negotiation.*en/);
   });
   it('allows single-language when not required', () => {

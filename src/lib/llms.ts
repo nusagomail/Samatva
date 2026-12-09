@@ -21,7 +21,7 @@ export function buildLlmsTxt(site: URL, data: Record<Locale, LlmsService[]>): st
   const list = (items: LlmsService[]) => items.map((p) => `- [${p.nama}](${abs(site, p.path)}): ${p.ringkasan}`).join('\n');
   return `# ${bisnis.nama}
 
-> ${bisnis.nama} adalah konsultan jasa negosiasi hutang untuk individu dan korporasi. Kami menelaah kondisi keuangan dan seluruh kewajiban, menyusun proposal yang realistis, lalu mendampingi perundingan dengan bank, multifinance, dan kreditur lain. Konsultasi awal lewat WhatsApp. ${bisnis.nama} is a debt negotiation consultancy for individuals and companies. We review your finances and obligations, prepare a realistic proposal, and support your negotiations with banks, multifinance companies and other creditors. First consultation on WhatsApp.
+> ${bisnis.nama} adalah konsultan jasa negosiasi hutang untuk perorangan dan perusahaan. Kami menelaah kondisi keuangan dan seluruh kewajiban, menyusun proposal yang realistis, lalu mendampingi perundingan dengan bank, multifinance, dan kreditur lain. Konsultasi awal lewat WhatsApp. ${bisnis.nama} is a debt negotiation consultancy for individuals and companies. We review your finances and obligations, prepare a realistic proposal, and support your negotiations with banks, multifinance companies and other creditors. First consultation on WhatsApp.
 
 ## Layanan
 
@@ -50,7 +50,7 @@ const labels: Record<Locale, { situasi: string; jenis: string; cakupan: string; 
     cakupan: 'Yang kami kerjakan',
     proses: 'Alur kerja',
     faq: 'Pertanyaan umum',
-    intro: 'Konsultan jasa negosiasi hutang untuk individu dan korporasi. Konsultasi awal lewat WhatsApp; keputusan akhir atas proposal tetap ada pada kreditur.',
+    intro: 'Konsultan jasa negosiasi hutang untuk perorangan dan perusahaan. Konsultasi awal lewat WhatsApp; keputusan akhir atas proposal tetap ada pada kreditur.',
   },
   en: {
     situasi: 'Suitable for',

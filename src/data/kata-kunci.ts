@@ -22,7 +22,7 @@ export const kataKunciHalaman: Record<'home' | 'services' | 'about' | 'contact' 
     en: { utama: 'debt negotiation service', pendukung: ['debt consultant', 'loan restructuring', 'lower repayments'] },
   },
   services: {
-    id: { utama: 'layanan negosiasi hutang', pendukung: ['negosiasi hutang individu', 'negosiasi hutang korporasi'] },
+    id: { utama: 'layanan negosiasi hutang', pendukung: ['negosiasi hutang perorangan', 'negosiasi hutang perusahaan'] },
     en: { utama: 'debt negotiation services', pendukung: ['personal debt negotiation', 'corporate debt negotiation'] },
   },
   about: {
@@ -45,11 +45,11 @@ export const kataKunciHalaman: Record<'home' | 'services' | 'about' | 'contact' 
 
 export const kataKunciLayanan: Record<LayananKey, PerBahasa> = {
   'personal-debt-negotiation': {
-    id: { utama: 'negosiasi hutang individu', pendukung: ['negosiasi hutang kartu kredit', 'keringanan KTA', 'restrukturisasi KPR'] },
+    id: { utama: 'negosiasi hutang perorangan', pendukung: ['negosiasi hutang individu', 'negosiasi hutang kartu kredit', 'keringanan KTA', 'restrukturisasi KPR'] },
     en: { utama: 'personal debt negotiation', pendukung: ['credit card debt negotiation', 'personal loan relief'] },
   },
   'corporate-debt-negotiation': {
-    id: { utama: 'negosiasi hutang korporasi', pendukung: ['negosiasi hutang perusahaan', 'restrukturisasi kredit perusahaan', 'negosiasi hutang usaha'] },
+    id: { utama: 'negosiasi hutang perusahaan', pendukung: ['negosiasi hutang usaha', 'restrukturisasi kredit perusahaan', 'negosiasi hutang korporasi'] },
     en: { utama: 'corporate debt negotiation', pendukung: ['business loan restructuring', 'company debt negotiation'] },
   },
 };

@@ -1,18 +1,18 @@
 ---
 # TODO-KONFIRMASI: ruang lingkup, konsultasi awal gratis, dan fokus di luar pengadilan (docs/fakta-bisnis.md).
 kunci: corporate-debt-negotiation
-slug: negosiasi-hutang-korporasi
-nama: Negosiasi Hutang Korporasi
+slug: negosiasi-hutang-perusahaan
+nama: Negosiasi Hutang Perusahaan
 klien: korporasi
-judul: "Negosiasi Hutang Korporasi untuk Memulihkan Arus Kas"
-judulSeo: Jasa Negosiasi Hutang Korporasi
+judul: "Negosiasi Hutang Perusahaan untuk Memulihkan Arus Kas"
+judulSeo: Jasa Negosiasi Hutang Perusahaan
 kicker: Untuk perusahaan, UMKM, dan badan usaha
 pembuka:
-  - "Layanan negosiasi hutang korporasi Samatva membantu perusahaan yang kewajibannya tidak lagi sejalan dengan arus kas. Kami menelaah kondisi keuangan, menyiapkan proposal berbasis data, dan mendampingi manajemen berunding dengan bank, perusahaan leasing, dan kreditur lain."
+  - "Layanan negosiasi hutang perusahaan dari Samatva membantu usaha yang kewajibannya tidak lagi sejalan dengan arus kas. Kami menelaah kondisi keuangan, menyiapkan proposal berbasis data, dan mendampingi manajemen berunding dengan bank, perusahaan leasing, dan kreditur lain."
   - "Dengan kesepakatan yang setara, usaha tetap berjalan, karyawan tetap bekerja, dan kreditur mendapat kepastian pembayaran."
 urutan: 2
 ringkasan: "Pendampingan restrukturisasi untuk kredit modal kerja, kredit investasi, leasing, dan hutang dagang: diagnosis keuangan, proyeksi arus kas, proposal ke setiap kreditur, dan pendampingan perundingan."
-deskripsiMeta: "Negosiasi hutang korporasi bersama Samatva: proposal restrukturisasi berbasis data keuangan dan proyeksi arus kas, serta pendampingan perundingan."
+deskripsiMeta: "Negosiasi hutang perusahaan bersama Samatva: proposal restrukturisasi berbasis data keuangan dan proyeksi arus kas, serta pendampingan perundingan."
 situasi:
   - Arus kas tertekan sehingga jadwal angsuran tidak lagi sesuai
   - Syarat dalam perjanjian kredit mulai sulit dipenuhi
