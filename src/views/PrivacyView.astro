@@ -2,9 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import WaButton from '../components/WaButton.astro';
+import FaqSection from '../components/FaqSection.astro';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath } from '../i18n/routes';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
 interface Props { locale: Locale }
@@ -13,31 +14,49 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Kebijakan Privasi | Samatva',
+    title: 'Kebijakan Privasi Samatva',
     description:
-      'Kebijakan privasi situs Samatva: tanpa cookie, tanpa formulir, tanpa analitik, serta cara kami menangani pesan WhatsApp dan dokumen Anda.',
-    h1: 'Kebijakan Privasi',
-    updated: 'Terakhir diperbarui: 8 Desember 2026',
+      'Kebijakan privasi Samatva: penggunaan informasi yang Anda bagikan saat konsultasi melalui WhatsApp, dan cara menghubungi kami terkait privasi.',
+    h1: 'Kebijakan Privasi Samatva',
+    lead: 'Kebijakan privasi Samatva ini menjelaskan bagaimana informasi yang Anda pilih untuk dibagikan saat menghubungi Samatva digunakan untuk menanggapi pertanyaan dan membahas kebutuhan konsultasi Anda.',
+    updated: 'Terakhir diperbarui: 9 Desember 2026',
     sections: [
       { title: 'Ringkasan', text: 'Situs ini dirancang untuk mengumpulkan data seminimal mungkin. Kami tidak menggunakan cookie, tidak memasang layanan analitik, dan tidak meminta Anda membuat akun. Situs ini juga tidak memiliki formulir: konsultasi dilakukan langsung lewat WhatsApp, dengan pesan yang Anda tulis dan kirim sendiri.' },
       { title: 'Cookie', text: 'Situs ini tidak memasang cookie. Pilihan tema terang atau gelap hanya disimpan di penyimpanan lokal peramban Anda dan tidak dikirimkan kepada kami.' },
-      { title: 'Menghubungi kami melalui WhatsApp', text: 'Saat Anda menekan tombol WhatsApp, Anda akan diarahkan ke WhatsApp. Pesan yang Anda kirim diproses oleh WhatsApp (Meta) sesuai kebijakan privasinya. Kami hanya menggunakan isi pesan dan nomor Anda untuk menjawab pertanyaan serta menangani perkara Anda.' },
+      { title: 'Informasi yang dibagikan', text: 'Anda dapat mengirim nama, kontak, gambaran kewajiban, dokumen pendukung, atau informasi lain yang relevan. Hindari mengirim PIN, OTP, kata sandi, dan data kartu lengkap.' },
+      { title: 'Penggunaan informasi', text: 'Informasi tersebut digunakan untuk memahami pertanyaan Anda, menanggapi konsultasi, menelaah dokumen yang relevan, dan berkomunikasi mengenai layanan kami.' },
+      { title: 'WhatsApp dan pihak ketiga', text: 'Saat Anda menekan tombol WhatsApp, Anda akan diarahkan ke WhatsApp. Percakapan melalui WhatsApp diproses oleh layanan pihak ketiga (Meta) dan tunduk pada kebijakan privasi penyedia layanan tersebut. Kami hanya menggunakan isi pesan dan nomor Anda untuk menjawab pertanyaan serta menangani perkara Anda.' },
       { title: 'Dokumen dan informasi keuangan', text: 'Dokumen dan informasi keuangan yang Anda kirim hanya digunakan untuk menelaah dan menangani perkara Anda, dan tidak dibagikan kepada pihak lain tanpa persetujuan Anda. Jangan pernah mengirim PIN, kode OTP, atau kata sandi kepada siapa pun, termasuk kepada kami.' },
-      { title: 'Pertanyaan', text: 'Jika Anda memiliki pertanyaan mengenai privasi atau kebijakan ini, silakan hubungi kami melalui WhatsApp.' },
+      { title: 'Pertanyaan privasi', text: 'Untuk pertanyaan mengenai informasi yang telah Anda kirim atau mengenai kebijakan ini, hubungi Samatva melalui WhatsApp.' },
+    ],
+    faqTitle: 'Pertanyaan umum',
+    faq: [
+      { tanya: 'Informasi apa yang perlu dikirim?', jawab: 'Hanya informasi yang relevan untuk menjelaskan pertanyaan atau kebutuhan konsultasi Anda.' },
+      { tanya: 'Perlukah mengirim PIN atau OTP?', jawab: 'Tidak. PIN, OTP, dan kata sandi tidak pernah diperlukan. Jangan membagikannya kepada siapa pun, termasuk kepada kami.' },
+      { tanya: 'Apakah situs memakai cookie atau analitik?', jawab: 'Tidak. Situs ini tidak memasang cookie dan tidak memakai layanan analitik. Satu-satunya yang disimpan adalah pilihan tema terang atau gelap, di penyimpanan lokal peramban Anda, dan tidak dikirimkan kepada kami.' },
     ],
   },
   en: {
-    title: 'Privacy Policy | Samatva',
+    title: 'Samatva Privacy Policy',
     description:
-      'Samatva website privacy policy: no cookies, no forms, no analytics, and how we handle your WhatsApp messages and documents.',
-    h1: 'Privacy Policy',
-    updated: 'Last updated: December 8, 2026',
+      'The Samatva privacy policy: how we use information you choose to share during a WhatsApp consultation, and how to contact us about privacy.',
+    h1: 'Samatva Privacy Policy',
+    lead: 'This Samatva privacy policy describes how information you choose to share when contacting Samatva is used to respond to your enquiries and discuss your consultation needs.',
+    updated: 'Last updated: December 9, 2026',
     sections: [
       { title: 'Summary', text: 'This website is designed to collect as little data as possible. We do not use cookies or analytics services, and you are never asked to create an account. There are no forms on this site either: consultations happen directly on WhatsApp, in messages you write and send yourself.' },
       { title: 'Cookies', text: 'This website does not set cookies. Your light or dark theme preference is stored only in your browser’s local storage and is never sent to us.' },
-      { title: 'Contacting us on WhatsApp', text: 'When you press a WhatsApp button, you are redirected to WhatsApp. Messages you send are processed by WhatsApp (Meta) in accordance with its privacy policy. We use your message and phone number only to answer your questions and handle your case.' },
+      { title: 'Information you share', text: 'You may provide your name, contact details, a summary of your obligations, supporting documents or other relevant information. Do not send PINs, OTP codes, passwords or full card details.' },
+      { title: 'How information is used', text: 'This information is used to understand your enquiry, respond to a consultation request, review relevant documents and communicate about our services.' },
+      { title: 'WhatsApp and third parties', text: 'When you press a WhatsApp button, you are redirected to WhatsApp. WhatsApp conversations are processed by a third-party service (Meta) and are subject to that provider’s privacy policy. We use your message and phone number only to answer your questions and handle your case.' },
       { title: 'Documents and financial information', text: 'Documents and financial information you send are used only to review and handle your case, and are not shared with others without your consent. Never send a PIN, OTP code or password to anyone, including us.' },
-      { title: 'Questions', text: 'If you have any questions about privacy or this policy, please contact us on WhatsApp.' },
+      { title: 'Privacy questions', text: 'For questions about information you have shared or about this policy, contact Samatva on WhatsApp.' },
+    ],
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { tanya: 'What information should I send?', jawab: 'Only information relevant to your enquiry or consultation.' },
+      { tanya: 'Do I need to send a PIN or OTP?', jawab: 'No. PINs, OTP codes and passwords are never needed. Do not share them with anyone, including us.' },
+      { tanya: 'Does the website use cookies or analytics?', jawab: 'No. This website does not set cookies or use analytics services. The only thing stored is your light or dark theme preference, in your browser’s local storage, and it is never sent to us.' },
     ],
   },
 }[locale];
@@ -54,9 +73,9 @@ const crumbs = [
   locale={locale}
   path={path}
   alternates={{ id: pagePath('privacy', 'id'), en: pagePath('privacy', 'en') }}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs), faqJsonLd(copy.faq)]}
 >
-  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1}>
+  <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead}>
     <p class="mt-4 text-sm text-muted">{copy.updated}</p>
   </PageHeader>
 
@@ -71,4 +90,6 @@ const crumbs = [
     </div>
     <WaButton locale={locale} class="mt-8" />
   </div>
+
+  <FaqSection title={copy.faqTitle} items={copy.faq} class="mb-8" />
 </BaseLayout>

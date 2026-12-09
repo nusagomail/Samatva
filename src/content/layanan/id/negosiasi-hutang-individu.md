@@ -4,14 +4,15 @@ kunci: personal-debt-negotiation
 slug: negosiasi-hutang-individu
 nama: Negosiasi Hutang Individu
 klien: individu
-judul: "Jasa Negosiasi Hutang Individu: Cicilan yang Kembali Masuk Akal"
+judul: "Jasa Negosiasi Hutang Individu: Cicilan Kembali Masuk Akal"
+judulSeo: Jasa Negosiasi Hutang Individu
 kicker: Untuk karyawan, profesional, dan pemilik usaha perorangan
 pembuka:
-  - "Layanan negosiasi hutang individu dari Samatva membantu Anda yang cicilannya sudah terlalu berat. Kami menelaah seluruh kewajiban Anda, menyusun proposal yang sanggup Anda jalankan, lalu mendampingi Anda berunding dengan bank, multifinance, atau kreditur lain."
-  - "Tujuannya bukan menghindari kewajiban, melainkan kesepakatan yang setara: kreditur tetap menerima pembayaran, dan Anda kembali punya ruang untuk menata keuangan keluarga."
+  - "Layanan negosiasi hutang individu Samatva membantu ketika cicilan terasa terlalu berat. Kami menelaah kewajiban, menyusun proposal yang realistis, dan mendampingi Anda berunding dengan bank, multifinance, atau kreditur lain."
+  - "Tujuannya bukan menghindari kewajiban, melainkan mencari kesepakatan yang dapat dijalankan: kreditur tetap menerima pembayaran, dan Anda kembali punya ruang untuk menata keuangan keluarga."
 urutan: 1
 ringkasan: "Pendampingan negosiasi untuk kartu kredit, KTA, KPR, kredit kendaraan, dan pinjol: pemetaan kewajiban, analisis kemampuan bayar, proposal ke kreditur, dan pendampingan sampai ada kesepakatan tertulis."
-deskripsiMeta: "Jasa negosiasi hutang individu untuk kartu kredit, KTA, KPR, kredit kendaraan, dan pinjol. Kami susun proposal dan dampingi perundingan dengan kreditur."
+deskripsiMeta: "Sulit membayar kartu kredit, KTA, KPR, kredit kendaraan, atau pinjol? Negosiasi hutang individu Samatva memetakan kewajiban dan mendampingi perundingan."
 situasi:
   - Cicilannya sudah memakan sebagian besar penghasilan bulanan
   - Mulai menunggak, atau khawatir akan menunggak dalam waktu dekat
@@ -62,9 +63,9 @@ faq:
   - tanya: Berapa biaya konsultasinya?
     jawab: Konsultasi awal lewat WhatsApp tidak dikenakan biaya. Biaya pendampingan kami sampaikan setelah kami memahami kondisi Anda, sebelum pekerjaan dimulai.
   - tanya: Apakah saya sebaiknya berhenti membayar cicilan selama negosiasi?
-    jawab: Kami tidak menyarankan menghentikan pembayaran tanpa rencana. Setiap langkah dibahas bersama Anda, termasuk konsekuensinya, sebelum Anda memutuskan.
+    jawab: Jangan menghentikan pembayaran berdasarkan asumsi. Setiap langkah dan konsekuensinya kami bahas bersama Anda sebelum Anda memutuskan.
   - tanya: Bagaimana pengaruhnya terhadap riwayat kredit saya di SLIK OJK?
-    jawab: Tunggakan maupun restrukturisasi dilaporkan oleh kreditur ke SLIK OJK. Kami menjelaskan dampak setiap pilihan terhadap riwayat kredit Anda sebelum Anda memutuskan.
+    jawab: Dampaknya bergantung pada status fasilitas dan cara kreditur melaporkannya ke SLIK OJK. Mintalah penjelasan kepada kreditur sebelum menyetujui perubahan; kami membantu Anda menyiapkan pertanyaannya.
   - tanya: Apakah data saya aman?
     jawab: Data Anda hanya kami gunakan untuk menangani perkara Anda. Jangan pernah mengirim PIN, kode OTP, atau kata sandi kepada siapa pun, termasuk kepada kami.
   - tanya: Apakah konsultasi bisa dilakukan jarak jauh?

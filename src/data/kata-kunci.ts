@@ -16,26 +16,30 @@ export interface KataKunci {
 
 type PerBahasa = Record<Locale, KataKunci>;
 
-export const kataKunciHalaman: Record<'home' | 'services' | 'about' | 'contact' | 'blog', PerBahasa> = {
+export const kataKunciHalaman: Record<'home' | 'services' | 'about' | 'contact' | 'blog' | 'privacy', PerBahasa> = {
   home: {
     id: { utama: 'jasa negosiasi hutang', pendukung: ['konsultan hutang', 'restrukturisasi kredit', 'keringanan cicilan'] },
-    en: { utama: 'debt negotiation services', pendukung: ['debt consultant', 'loan restructuring', 'lower repayments'] },
+    en: { utama: 'debt negotiation service', pendukung: ['debt consultant', 'loan restructuring', 'lower repayments'] },
   },
   services: {
     id: { utama: 'layanan negosiasi hutang', pendukung: ['negosiasi hutang individu', 'negosiasi hutang korporasi'] },
-    en: { utama: 'debt negotiation support', pendukung: ['personal debt negotiation', 'corporate debt negotiation'] },
+    en: { utama: 'debt negotiation services', pendukung: ['personal debt negotiation', 'corporate debt negotiation'] },
   },
   about: {
     id: { utama: 'konsultan negosiasi hutang', pendukung: ['Samatva', 'kesepakatan yang setara'] },
     en: { utama: 'debt negotiation consultancy', pendukung: ['Samatva', 'fair agreements'] },
   },
   contact: {
-    id: { utama: 'konsultasi hutang via WhatsApp', pendukung: ['kontak Samatva', 'konsultasi awal'] },
-    en: { utama: 'debt consultation on WhatsApp', pendukung: ['contact Samatva', 'first consultation'] },
+    id: { utama: 'kontak Samatva', pendukung: ['konsultasi hutang via WhatsApp', 'konsultasi awal'] },
+    en: { utama: 'contact Samatva', pendukung: ['debt consultation on WhatsApp', 'first consultation'] },
   },
   blog: {
-    id: { utama: 'panduan mengelola hutang', pendukung: ['negosiasi dengan kreditur', 'restrukturisasi kredit'] },
-    en: { utama: 'debt management guides', pendukung: ['negotiating with creditors', 'loan restructuring'] },
+    id: { utama: 'artikel negosiasi hutang', pendukung: ['panduan mengelola hutang', 'negosiasi dengan kreditur', 'restrukturisasi kredit'] },
+    en: { utama: 'debt negotiation articles', pendukung: ['debt management guides', 'negotiating with creditors', 'loan restructuring'] },
+  },
+  privacy: {
+    id: { utama: 'kebijakan privasi Samatva', pendukung: ['WhatsApp', 'cookie'] },
+    en: { utama: 'Samatva privacy policy', pendukung: ['WhatsApp', 'cookies'] },
   },
 };
 
@@ -45,7 +49,7 @@ export const kataKunciLayanan: Record<LayananKey, PerBahasa> = {
     en: { utama: 'personal debt negotiation', pendukung: ['credit card debt negotiation', 'personal loan relief'] },
   },
   'corporate-debt-negotiation': {
-    id: { utama: 'negosiasi hutang korporasi', pendukung: ['restrukturisasi kredit perusahaan', 'negosiasi hutang usaha'] },
+    id: { utama: 'negosiasi hutang korporasi', pendukung: ['negosiasi hutang perusahaan', 'restrukturisasi kredit perusahaan', 'negosiasi hutang usaha'] },
     en: { utama: 'corporate debt negotiation', pendukung: ['business loan restructuring', 'company debt negotiation'] },
   },
 };
@@ -53,8 +57,8 @@ export const kataKunciLayanan: Record<LayananKey, PerBahasa> = {
 /** Kunci terjemahan artikel → kata kunci. */
 export const kataKunciArtikel: Record<string, PerBahasa> = {
   'apa-itu-negosiasi-hutang': {
-    id: { utama: 'negosiasi hutang', pendukung: ['cara negosiasi hutang', 'negosiasi dengan kreditur'] },
-    en: { utama: 'debt negotiation', pendukung: ['how to negotiate debt', 'negotiating with creditors'] },
+    id: { utama: 'apa itu negosiasi hutang', pendukung: ['negosiasi hutang', 'cara negosiasi hutang', 'negosiasi dengan kreditur'] },
+    en: { utama: 'what is debt negotiation', pendukung: ['debt negotiation', 'how to negotiate debt', 'negotiating with creditors'] },
   },
   'restrukturisasi-kredit': {
     id: { utama: 'restrukturisasi kredit', pendukung: ['perpanjangan tenor', 'keringanan bunga'] },

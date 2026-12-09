@@ -4,10 +4,11 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import PostCard from '../components/PostCard.astro';
 import Pagination from '../components/Pagination.astro';
 import Cta from '../components/Cta.astro';
+import FaqSection from '../components/FaqSection.astro';
 import { t, locales, type Locale } from '../i18n/ui';
 import { blogIndexPath, pagePath, type Alternates } from '../i18n/routes';
 import { getPosts, POSTS_PER_PAGE } from '../lib/content';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
 interface Props { locale: Locale; page?: number }
@@ -16,24 +17,36 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Blog: Panduan Mengelola Hutang | Samatva',
+    title: 'Artikel Negosiasi Hutang dan Panduan Mengelola Hutang | Samatva',
     description:
-      'Panduan mengelola hutang dari Samatva: memahami negosiasi hutang, restrukturisasi kredit, dan menyiapkan dokumen sebelum konsultasi.',
-    h1: 'Panduan mengelola hutang',
-    lead: 'Panduan mengelola hutang dari tim Samatva, mulai dari memahami cara kerja negosiasi dengan kreditur hingga pilihan restrukturisasi kredit dan dokumen yang perlu disiapkan.',
+      'Baca artikel negosiasi hutang dari Samatva: panduan restrukturisasi kredit dan dokumen konsultasi untuk individu maupun perusahaan.',
+    h1: 'Artikel Negosiasi Hutang dan Panduan Mengelola Hutang',
+    lead: 'Temukan artikel negosiasi hutang untuk memahami perundingan dengan kreditur, pilihan restrukturisasi kredit, dan dokumen yang dapat membantu Anda mempersiapkan konsultasi.',
     empty: 'Belum ada artikel. Silakan kunjungi kembali nanti.',
-    pageTitle: (n: number) => `Blog: Panduan Mengelola Hutang, Halaman ${n} | Samatva`,
-    pageDescription: (n: number) => `Panduan mengelola hutang dari Samatva, halaman ${n}: negosiasi, restrukturisasi kredit, dan persiapan konsultasi.`,
+    pageTitle: (n: number) => `Artikel Negosiasi Hutang, Halaman ${n} | Samatva`,
+    pageDescription: (n: number) => `Artikel negosiasi hutang dari Samatva, halaman ${n}: negosiasi, restrukturisasi kredit, dan persiapan konsultasi.`,
+    faqTitle: 'Pertanyaan umum',
+    faq: [
+      { tanya: 'Topik apa saja yang tersedia?', jawab: 'Artikel kami membahas negosiasi hutang, restrukturisasi kredit, dan persiapan dokumen untuk konsultasi.' },
+      { tanya: 'Apakah artikel menggantikan nasihat hukum atau keuangan?', jawab: 'Tidak. Artikel bersifat informasi umum. Untuk membahas kondisi spesifik Anda, hubungi Samatva melalui WhatsApp.' },
+    ],
+    ctaText: 'Pilih artikel yang sesuai dengan situasi Anda. Untuk membahas kondisi spesifik, hubungi Samatva melalui WhatsApp.',
   },
   en: {
-    title: 'Blog: Debt Management Guides | Samatva',
+    title: 'Debt Negotiation Articles and Guides | Samatva',
     description:
-      'Debt management guides from Samatva: how debt negotiation works, loan restructuring, and what to prepare before a consultation.',
-    h1: 'Debt management guides',
-    lead: 'Debt management guides from the Samatva team, from how negotiation with creditors works to loan restructuring options and the documents to prepare.',
+      'Read debt negotiation articles from Samatva: guides on loan restructuring and documents for personal or corporate consultations.',
+    h1: 'Debt Negotiation Articles and Debt Management Guides',
+    lead: 'Explore debt negotiation articles on working with creditors, loan restructuring options and the documents that can help you prepare for a consultation.',
     empty: 'No articles yet. Please check back soon.',
-    pageTitle: (n: number) => `Blog: Debt Management Guides, Page ${n} | Samatva`,
-    pageDescription: (n: number) => `Debt management guides from Samatva, page ${n}: negotiation, loan restructuring and preparing for a consultation.`,
+    pageTitle: (n: number) => `Debt Negotiation Articles and Guides, Page ${n} | Samatva`,
+    pageDescription: (n: number) => `Debt negotiation articles from Samatva, page ${n}: negotiation, loan restructuring and preparing for a consultation.`,
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { tanya: 'What topics are covered?', jawab: 'Our articles cover debt negotiation, loan restructuring and preparing documents for a consultation.' },
+      { tanya: 'Do articles replace legal or financial advice?', jawab: 'No. They provide general information only. To discuss your own circumstances, contact Samatva on WhatsApp.' },
+    ],
+    ctaText: 'Choose a guide that matches your situation. For a discussion about your circumstances, contact Samatva on WhatsApp.',
   },
 }[locale];
 
@@ -64,7 +77,7 @@ const crumbs = [
   path={path}
   alternates={alternates}
   langFallback={pagePath('blog', locale === 'id' ? 'en' : 'id')}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs), ...(page === 1 ? [faqJsonLd(copy.faq)] : [])]}
 >
   <section>
     <div class="container-site pt-8 pb-12 sm:pt-12 sm:pb-16">
@@ -86,7 +99,9 @@ const crumbs = [
     <div class="mt-10"><Pagination current={page} last={last} locale={locale} /></div>
   </div>
 
+  {page === 1 && <FaqSection title={copy.faqTitle} items={copy.faq} />}
+
   <div class="container-site pb-16 sm:pb-20">
-    <Cta locale={locale} />
+    <Cta locale={locale} text={copy.ctaText} />
   </div>
 </BaseLayout>

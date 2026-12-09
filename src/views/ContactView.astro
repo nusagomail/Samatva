@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import KonsultasiWa from '../components/KonsultasiWa.astro';
+import FaqSection from '../components/FaqSection.astro';
 import { t, type Locale } from '../i18n/ui';
 import { pagePath } from '../i18n/routes';
 import { bisnis } from '../data/bisnis';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
 import { getSiteUrl } from '../lib/site';
 
 interface Props { locale: Locale }
@@ -14,28 +15,40 @@ const d = t(locale);
 
 const copy = {
   id: {
-    title: 'Kontak: Konsultasi Hutang via WhatsApp | Samatva',
-    description: `Konsultasi hutang via WhatsApp atau telepon ${bisnis.teleponTampil}. Buka ${bisnis.jam.id}, melayani individu dan korporasi di seluruh Indonesia.`,
-    h1: 'Kontak dan konsultasi hutang via WhatsApp',
-    lead: 'Cara tercepat memulai adalah konsultasi hutang via WhatsApp: ceritakan kondisi Anda secara garis besar, lalu tim kami membalas pada jam operasional.',
-    phoneTitle: 'Telepon',
+    title: 'Kontak Samatva | Konsultasi Negosiasi Hutang via WhatsApp',
+    description: 'Kontak Samatva untuk konsultasi awal negosiasi hutang individu atau korporasi melalui WhatsApp. Area layanan seluruh Indonesia.',
+    h1: 'Kontak Samatva: Konsultasi Hutang via WhatsApp',
+    lead: 'Cara tercepat menghubungi kontak Samatva adalah WhatsApp. Ceritakan kondisi Anda secara garis besar, lalu tim Samatva merespons pada jam operasional.',
+    phoneTitle: 'Telepon dan WhatsApp',
     phoneText: 'Hubungi kami langsung pada jam operasional.',
     addressTitle: 'Alamat',
     hoursTitle: 'Jam operasional',
     areaTitle: 'Area layanan',
     areaText: 'Konsultasi dan pengiriman dokumen bisa dilakukan jarak jauh. Pertemuan tatap muka diatur sesuai kesepakatan.',
+    faqTitle: 'Pertanyaan umum',
+    faq: [
+      { tanya: 'Bisa konsultasi dari luar Bogor?', jawab: 'Ya. Area layanan kami seluruh Indonesia. Konsultasi dan pengiriman dokumen dapat dilakukan jarak jauh.' },
+      { tanya: 'Kapan tim membalas?', jawab: `Pada jam operasional: ${bisnis.jam.id}.` },
+      { tanya: 'Apa yang perlu disiapkan?', jawab: 'Gambaran jenis hutang, perkiraan kewajiban, jumlah kreditur, dan status pembayaran. Jangan kirim nomor rekening, nomor kartu, PIN, atau OTP.' },
+    ],
   },
   en: {
-    title: 'Contact: Debt Consultation on WhatsApp | Samatva',
-    description: `Debt consultation on WhatsApp or by phone at ${bisnis.teleponTampil}. Open ${bisnis.jam.en}, for individuals and companies across Indonesia.`,
-    h1: 'Contact us for a debt consultation on WhatsApp',
-    lead: 'The fastest way to start is a debt consultation on WhatsApp: give us the broad picture of your situation and our team replies during business hours.',
-    phoneTitle: 'Phone',
+    title: 'Contact Samatva | Debt Negotiation Consultation on WhatsApp',
+    description: 'Contact Samatva for an initial personal or corporate debt negotiation consultation on WhatsApp. Our service area covers all of Indonesia.',
+    h1: 'Contact Samatva for a Debt Consultation',
+    lead: 'The quickest way to contact Samatva is WhatsApp. Share a broad outline of your situation and the team will respond during business hours.',
+    phoneTitle: 'Phone and WhatsApp',
     phoneText: 'Call us directly during business hours.',
     addressTitle: 'Address',
     hoursTitle: 'Business hours',
     areaTitle: 'Service area',
     areaText: 'Consultations and documents can be handled remotely. Face-to-face meetings are arranged by agreement.',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { tanya: 'Can I consult from outside Bogor?', jawab: 'Yes. Our service area is all of Indonesia. Consultations and documents can be handled remotely.' },
+      { tanya: 'When does the team respond?', jawab: `During business hours: ${bisnis.jam.en}.` },
+      { tanya: 'What should I prepare?', jawab: 'A broad outline of debt types, estimated obligations, number of creditors and payment status. Do not send account numbers, card numbers, PINs or OTP codes.' },
+    ],
   },
 }[locale];
 
@@ -52,7 +65,7 @@ const label = 'text-sm font-medium text-muted';
   locale={locale}
   path={path}
   alternates={{ id: pagePath('contact', 'id'), en: pagePath('contact', 'en') }}
-  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs)]}
+  jsonld={[breadcrumbJsonLd(getSiteUrl(), crumbs), faqJsonLd(copy.faq)]}
 >
   <PageHeader crumbs={crumbs} locale={locale} title={copy.h1} lead={copy.lead} />
 
@@ -84,4 +97,6 @@ const label = 'text-sm font-medium text-muted';
 
     <KonsultasiWa locale={locale} />
   </div>
+
+  <FaqSection title={copy.faqTitle} items={copy.faq} class="mb-8" />
 </BaseLayout>

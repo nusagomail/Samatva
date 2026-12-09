@@ -1,0 +1,14 @@
+---
+/** FAQ section with a heading on the left and the questions on the right. Pair it with faqJsonLd(items). */
+import SectionHeading from './SectionHeading.astro';
+import Faq from './Faq.astro';
+
+interface Props { title: string; items: { tanya: string; jawab: string }[]; id?: string; class?: string }
+const { title, items, id = 'faq-title', class: className = '' } = Astro.props;
+---
+<section aria-labelledby={id} class:list={['border-t border-border', className]}>
+  <div class="container-site grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
+    <SectionHeading id={id} title={title} />
+    <Faq items={items} />
+  </div>
+</section>

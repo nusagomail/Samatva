@@ -5,13 +5,14 @@ slug: personal-debt-negotiation
 nama: Personal Debt Negotiation
 klien: individu
 judul: "Personal Debt Negotiation: Repayments That Make Sense Again"
+judulSeo: Personal Debt Negotiation Support
 kicker: For employees, professionals and sole proprietors
 pembuka:
-  - "Samatva's personal debt negotiation service helps you when your repayments have become too heavy. We review all your obligations, prepare a proposal you can actually keep to, then support you as you negotiate with banks, multifinance companies or other creditors."
-  - "The goal is not to avoid what you owe but to reach a fair agreement: your creditors keep getting paid, and you get room to put your household finances back in order."
+  - "Samatva's personal debt negotiation service supports you when repayments become difficult to manage. We review your obligations, prepare a realistic proposal and support discussions with banks, multifinance companies and other creditors."
+  - "The aim is not to avoid what you owe, but to seek an agreement you can keep: your creditors keep getting paid, and you get room to put your household finances back in order."
 urutan: 1
 ringkasan: "Negotiation support for credit cards, personal loans, mortgages, vehicle loans and online loans: mapping what you owe, assessing what you can pay, a proposal to each creditor, and support until there is a written agreement."
-deskripsiMeta: "Personal debt negotiation for credit cards, personal loans, mortgages, vehicle and online loans. We prepare your proposal and support you with creditors."
+deskripsiMeta: "Struggling with credit card, personal loan, mortgage or vehicle repayments? Samatva's personal debt negotiation maps obligations and supports creditor talks."
 situasi:
   - Spend most of your monthly income on repayments
   - Have started to fall behind, or expect to soon
@@ -62,9 +63,9 @@ faq:
   - tanya: How much does a consultation cost?
     jawab: The first consultation on WhatsApp is free of charge. We tell you our fee for ongoing support once we understand your situation, before any work starts.
   - tanya: Should I stop paying while the negotiation is going on?
-    jawab: We do not recommend stopping payments without a plan. Every step is discussed with you, including its consequences, before you decide.
+    jawab: Do not stop payments based on assumptions. We discuss every step and its consequences with you before you decide.
   - tanya: How does this affect my credit history in SLIK OJK?
-    jawab: Both arrears and restructuring are reported by creditors to SLIK OJK. We explain how each option affects your credit history before you decide.
+    jawab: The effect depends on the facility status and how the creditor reports it to SLIK OJK. Ask the creditor before agreeing to changes; we help you prepare the questions.
   - tanya: Is my data safe?
     jawab: We use your data only to handle your case. Never send a PIN, OTP code or password to anyone, including us.
   - tanya: Can the consultation happen remotely?

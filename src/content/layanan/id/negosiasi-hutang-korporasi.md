@@ -4,14 +4,15 @@ kunci: corporate-debt-negotiation
 slug: negosiasi-hutang-korporasi
 nama: Negosiasi Hutang Korporasi
 klien: korporasi
-judul: "Jasa Negosiasi Hutang Korporasi untuk Arus Kas yang Kembali Sehat"
+judul: "Negosiasi Hutang Korporasi untuk Memulihkan Arus Kas"
+judulSeo: Jasa Negosiasi Hutang Korporasi
 kicker: Untuk perusahaan, UMKM, dan badan usaha
 pembuka:
-  - "Layanan negosiasi hutang korporasi dari Samatva membantu perusahaan yang kewajibannya tidak lagi sejalan dengan arus kas. Kami menelaah kondisi keuangan usaha, menyusun proposal restrukturisasi yang didukung data, lalu mendampingi manajemen berunding dengan bank, perusahaan leasing, dan kreditur lain."
+  - "Layanan negosiasi hutang korporasi Samatva membantu perusahaan yang kewajibannya tidak lagi sejalan dengan arus kas. Kami menelaah kondisi keuangan, menyiapkan proposal berbasis data, dan mendampingi manajemen berunding dengan bank, perusahaan leasing, dan kreditur lain."
   - "Dengan kesepakatan yang setara, usaha tetap berjalan, karyawan tetap bekerja, dan kreditur mendapat kepastian pembayaran."
 urutan: 2
 ringkasan: "Pendampingan restrukturisasi untuk kredit modal kerja, kredit investasi, leasing, dan hutang dagang: diagnosis keuangan, proyeksi arus kas, proposal ke setiap kreditur, dan pendampingan perundingan."
-deskripsiMeta: "Jasa negosiasi hutang korporasi: diagnosis keuangan, proposal restrukturisasi, dan pendampingan perundingan dengan bank, leasing, serta supplier."
+deskripsiMeta: "Negosiasi hutang korporasi bersama Samatva: proposal restrukturisasi berbasis data keuangan dan proyeksi arus kas, serta pendampingan perundingan."
 situasi:
   - Arus kas tertekan sehingga jadwal angsuran tidak lagi sesuai
   - Syarat dalam perjanjian kredit mulai sulit dipenuhi
@@ -56,7 +57,7 @@ dokumen:
   - Korespondensi dengan kreditur, bila ada
 faq:
   - tanya: Apakah perusahaan harus sudah menunggak untuk menggunakan layanan ini?
-    jawab: Tidak. Restrukturisasi justru lebih baik diajukan sebelum tunggakan membesar, saat pilihan yang tersedia masih lebih banyak.
+    jawab: Tidak selalu. Komunikasi dengan kreditur sebaiknya dimulai lebih awal, sebelum tunggakan membesar, saat pilihan yang tersedia masih lebih banyak.
   - tanya: Apakah Samatva memberi pendanaan atau mengambil alih hutang perusahaan?
     jawab: Tidak. Samatva adalah konsultan negosiasi, bukan lembaga pembiayaan. Kesepakatan dibuat antara perusahaan dan kreditur, dan pembayaran dilakukan langsung kepada kreditur.
   - tanya: Apakah hasil restrukturisasi dijamin?
@@ -64,7 +65,7 @@ faq:
   - tanya: Bagaimana jika perkara sudah masuk ke pengadilan, misalnya PKPU atau kepailitan?
     jawab: Samatva berfokus pada negosiasi di luar pengadilan. Bila perkara sudah masuk ke ranah hukum, perusahaan memerlukan advokat untuk proses di pengadilan.
   - tanya: Berapa lama prosesnya?
-    jawab: Bergantung pada jumlah kreditur, kelengkapan data, dan kebijakan setiap kreditur. Kami menyampaikan perkiraan waktu setelah diagnosis awal.
+    jawab: Bergantung pada kelengkapan data, jumlah kreditur, kompleksitas perkara, dan respons setiap kreditur. Kami menyampaikan perkiraan waktu setelah diagnosis awal.
   - tanya: Berapa biaya layanannya?
     jawab: Konsultasi awal tidak dikenakan biaya. Biaya pendampingan kami sampaikan setelah memahami skala dan kondisi usaha, sebelum pekerjaan dimulai.
   - tanya: Apakah informasi perusahaan dijaga kerahasiaannya?

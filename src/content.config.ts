@@ -19,6 +19,8 @@ const layanan = defineCollection({
     klien: z.enum(jenisKlienList),
     /** Page heading (h1). */
     judul: z.string(),
+    /** Optional <title> text without “ | Samatva”; falls back to a title built from nama. */
+    judulSeo: z.string().max(70).optional(),
     /** Small line above the h1. */
     kicker: z.string(),
     /** Opening paragraphs under the h1. */
@@ -56,6 +58,10 @@ const blog = defineCollection({
     z.object({
       kunci: z.string().optional(),
       judul: z.string(),
+      /** Optional <title> text without “ | Samatva”; falls back to judul. */
+      judulSeo: z.string().max(70).optional(),
+      /** Optional FAQ shown under the article, with FAQPage JSON-LD. */
+      faq: z.array(z.object({ tanya: z.string(), jawab: z.string() })).max(12).optional(),
       deskripsi: z.string().min(50).max(160),
       terbit: z.coerce.date(),
       diperbarui: z.coerce.date().optional(),
