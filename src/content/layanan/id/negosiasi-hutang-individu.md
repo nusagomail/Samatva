@@ -30,7 +30,7 @@ cakupan:
   - judul: Pemetaan kewajiban
     teks: Kami merangkum seluruh hutang Anda, mulai dari sisa pokok, bunga, denda, tunggakan, hingga jadwal cicilan, dalam satu gambaran yang mudah dibaca.
   - judul: Analisis kemampuan bayar
-    teks: Kami menghitung berapa yang realistis Anda bayar setiap bulan tanpa mengorbankan kebutuhan pokok keluarga.
+    teks: Kami menghitung jumlah yang realistis untuk Anda bayar setiap bulan tanpa mengorbankan kebutuhan pokok keluarga.
   - judul: Penyusunan proposal
     teks: Proposal disesuaikan dengan kondisi Anda dan kebijakan tiap kreditur, misalnya perpanjangan tenor, keringanan bunga atau denda, penjadwalan ulang, atau pelunasan dengan diskon.
   - judul: Pendampingan perundingan
@@ -39,7 +39,7 @@ cakupan:
     teks: Sebelum Anda menandatangani, kami membantu membaca isi kesepakatan agar angka, jadwal, dan kewajibannya jelas.
 proses:
   - judul: Konsultasi awal
-    teks: Ceritakan kondisi Anda secara garis besar lewat WhatsApp. Kami jelaskan apakah dan bagaimana kami dapat membantu.
+    teks: Ceritakan kondisi Anda secara garis besar lewat WhatsApp. Kami akan menjelaskan apakah kami dapat membantu dan bagaimana caranya.
   - judul: Telaah dokumen
     teks: Anda mengirim tagihan dan dokumen pendukung, lalu kami memetakan kewajiban dan kemampuan bayar Anda.
   - judul: Strategi dan proposal
@@ -78,7 +78,7 @@ terkait:
 
 Negosiasi paling efektif dilakukan **sebelum** tunggakan menumpuk. Begitu cicilan mulai terasa berat, misalnya
 karena penghasilan turun, ada biaya kesehatan, atau beberapa pinjaman jatuh tempo bersamaan, saat itulah waktu
-yang tepat untuk duduk bersama kreditur. Pada tahap ini pilihan yang tersedia biasanya masih lebih banyak.
+yang tepat untuk duduk bersama kreditur. Pada tahap ini, pilihan yang tersedia biasanya masih lebih banyak.
 
 Meski begitu, negosiasi tetap bisa dilakukan ketika Anda sudah menunggak. Yang penting adalah data yang rapi dan
 proposal yang benar-benar sanggup Anda jalankan, bukan sekadar janji untuk membayar.

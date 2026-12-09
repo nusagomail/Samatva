@@ -38,7 +38,7 @@ cakupan:
     teks: Kami mendampingi manajemen, atau mewakili perusahaan dengan surat kuasa, dalam pertemuan dan korespondensi dengan kreditur.
 proses:
   - judul: Konsultasi awal
-    teks: Manajemen menceritakan kondisi usaha secara garis besar. Kami jelaskan apakah dan bagaimana kami dapat membantu.
+    teks: Manajemen menceritakan kondisi usaha secara garis besar. Kami akan menjelaskan apakah kami dapat membantu dan bagaimana caranya.
   - judul: Diagnosis
     teks: Kami menelaah laporan keuangan, perjanjian kredit, dan arus kas perusahaan.
   - judul: Strategi dan proposal
@@ -92,5 +92,5 @@ Kami membantu manajemen menyiapkan jawaban atas ketiga pertanyaan itu dalam bent
 
 ## Banyak kreditur, satu strategi
 
-Usaha yang berutang ke bank, perusahaan leasing, dan supplier sekaligus perlu satu strategi yang utuh. Kesepakatan
+Usaha yang memiliki hutang ke bank, perusahaan leasing, dan supplier sekaligus perlu satu strategi yang utuh. Kesepakatan
 dengan satu kreditur tidak boleh membuat kewajiban kepada kreditur lain menjadi mustahil dipenuhi.
