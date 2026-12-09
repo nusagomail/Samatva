@@ -44,7 +44,7 @@ describe('buildLlmsFull', () => {
     expect(out).toContain('2. Proposal: Disusun.');
     expect(out).toContain('Q?');
     expect(out).toContain('Isi badan personal-debt-negotiation.');
-    expect(out).toContain('https://samatva.id/layanan/negosiasi-hutang-individu/');
+    expect(out).toContain('https://samatva.id/layanan/negosiasi-hutang-perorangan/');
     expect(out).not.toContain('Rp ');
   });
 });

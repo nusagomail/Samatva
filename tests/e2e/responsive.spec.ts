@@ -34,7 +34,7 @@ test.describe('no horizontal overflow at 360px', () => {
 });
 
 test.describe('screenshots for review', () => {
-  const pages = { home: '/', layanan: '/layanan/negosiasi-hutang-individu/', artikel: '/blog/apa-itu-negosiasi-hutang/' };
+  const pages = { home: '/', layanan: '/layanan/negosiasi-hutang-perorangan/', artikel: '/blog/apa-itu-negosiasi-hutang/' };
   for (const width of [360, 768, 1280]) {
     test.describe(`${width}px`, () => {
       test.use({ viewport: { width, height: width === 360 ? 740 : 900 }, deviceScaleFactor: 1 });

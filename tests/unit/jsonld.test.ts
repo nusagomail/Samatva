@@ -53,7 +53,7 @@ describe('jsonld', () => {
     expect(b.image).toBe('https://x.com/og-default.png');
   });
   it('org description names the service', () => {
-    expect((orgJsonLd(site, 'id') as any).description).toContain('negosiasi hutang untuk individu dan korporasi');
+    expect((orgJsonLd(site, 'id') as any).description).toContain('negosiasi hutang untuk perorangan dan perusahaan');
   });
   it('blog', () => {
     const d = new Date('2026-01-02T00:00:00Z');

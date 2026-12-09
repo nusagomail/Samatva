@@ -20,7 +20,7 @@ describe('routes', () => {
     });
   }
   it('service/blog paths', () => {
-    expect(servicePath('negosiasi-hutang-individu', 'id')).toBe('/layanan/negosiasi-hutang-individu/');
+    expect(servicePath('negosiasi-hutang-perorangan', 'id')).toBe('/layanan/negosiasi-hutang-perorangan/');
     expect(servicePath('personal-debt-negotiation', 'en')).toBe('/en/services/personal-debt-negotiation/');
     expect(blogPath('x', 'id')).toBe('/blog/x/');
     expect(blogPath('x', 'en')).toBe('/en/blog/x/');

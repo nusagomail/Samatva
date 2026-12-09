@@ -35,7 +35,7 @@ draft: false
 
 - Paragraf pertama langsung menjawab pertanyaan utama dan memuat kata kunci utama.
 - Minimal tiga subjudul `##` (daftar isi muncul otomatis).
-- Link internal memakai path lengkap dengan garis miring di akhir: `/layanan/negosiasi-hutang-individu/`,
+- Link internal memakai path lengkap dengan garis miring di akhir: `/layanan/negosiasi-hutang-perorangan/`,
   `/en/services/personal-debt-negotiation/`, `/blog/<slug>/`. Link artikel ID ke halaman ID, artikel EN ke halaman EN.
 - Video: `import YouTube from '../../../components/YouTube.astro';` lalu
   `<YouTube id="XXXXXXXXXXX" title="..." locale="id" />`.

@@ -1,6 +1,6 @@
 # samatva.id
 
-Situs Samatva, konsultan jasa negosiasi hutang untuk individu dan korporasi, dwibahasa Indonesia (`/`) dan Inggris
+Situs Samatva, konsultan jasa negosiasi hutang untuk perorangan dan perusahaan, dwibahasa Indonesia (`/`) dan Inggris
 (`/en/`). Calon klien berkonsultasi langsung lewat WhatsApp; situs tidak memakai formulir. Dibangun dengan Astro (statis) dan di-hosting di
 Cloudflare Workers, dengan kerangka yang sama seperti Coverbanserep dan Multitangki.
 

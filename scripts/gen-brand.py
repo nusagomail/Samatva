@@ -12,7 +12,7 @@ spec.loader.exec_module(wm)
 
 name, name_w = wm.outline('Samatva', 120)
 tag1, _ = wm.outline('Dari gejolak ke stabil.', 54)
-tag2, _ = wm.outline('Konsultan negosiasi hutang untuk individu dan korporasi', 30)
+tag2, _ = wm.outline('Konsultan negosiasi hutang untuk perorangan dan perusahaan', 30)
 url, _ = wm.outline('samatva.id', 28)
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">

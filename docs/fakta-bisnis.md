@@ -6,7 +6,11 @@ Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah 
 ## Sudah pasti (dari pemilik)
 
 **Usaha**
-- Merek: Samatva. Konsultan jasa negosiasi hutang untuk **individu** dan **korporasi**.
+- Merek: Samatva. Konsultan jasa negosiasi hutang untuk **perorangan** dan **perusahaan**.
+- Istilah klien (keputusan pemilik, 9 Desember 2026): versi Indonesia memakai **perorangan** dan **perusahaan**,
+  bukan "individu" dan "korporasi". Nama layanan: Negosiasi Hutang Perorangan dan Negosiasi Hutang Perusahaan.
+  URL lama `/layanan/negosiasi-hutang-individu/` dan `/layanan/negosiasi-hutang-korporasi/` dialihkan (301) lewat
+  `public/_redirects`. Versi Inggris tetap "individuals" dan "companies".
 - WhatsApp: +62 851-8680-0193. Alamat: Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat.
   Sama dengan Multitangki dan coverbanserep.id. Data ini ada di `src/data/bisnis.ts`.
 - Identitas visual mengikuti Panduan Logo Samatva: Hijau Samatva `#0F4C45`, Emas Tujuan `#B8893A`, Pasir
