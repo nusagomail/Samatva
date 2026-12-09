@@ -46,7 +46,7 @@ describe('internal links (production build)', () => {
   it('every page except 404 links to the WhatsApp number', () => {
     const missing = pages
       .filter((p) => p !== '404.html')
-      .filter((p) => !loadHtml(p, PROD).querySelector('a[href*="wa.me/6285186800193"]'));
+      .filter((p) => !loadHtml(p, PROD).querySelector('a[href*="wa.me/6285714027045"]'));
     expect(missing).toEqual([]);
   });
 });

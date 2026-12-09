@@ -11,10 +11,11 @@ describe('jsonld', () => {
     const o: any = orgJsonLd(site, 'id');
     expect(o['@type']).toEqual(['Organization', 'ProfessionalService']);
     expect(o['@id']).toBe('https://x.com/#organization');
-    expect(o.telephone).toBe('+6285186800193');
+    expect(o.telephone).toBe('+6285714027045');
     expect(o.openingHours).toBe('Mo-Sa 08:00-17:00');
     expect(o.logo).toBe('https://x.com/icon-512.png');
-    expect(o.address.addressLocality).toBe('Gunung Sindur');
+    expect(o.address.addressLocality).toBe('Depok');
+    expect(o.address.postalCode).toBe('16511');
     expect(o).not.toHaveProperty('geo');
     expect(o).not.toHaveProperty('sameAs');
     expect(rt(o)).toEqual(o);

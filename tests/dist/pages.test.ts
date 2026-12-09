@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { listHtml, loadHtml, readDist } from './helpers';
 
 const SITE = 'https://samatva.id';
-const WA = 'a[href*="wa.me/6285186800193"]';
+const WA = 'a[href*="wa.me/6285714027045"]';
 
 const slugs: Record<string, string> = {
   'personal-debt-negotiation': 'negosiasi-hutang-perorangan',
@@ -257,9 +257,9 @@ describe('pages', () => {
     for (const f of ['kontak/index.html', 'en/contact/index.html']) {
       const doc = loadHtml(f);
       const raw = readDist(f);
-      expect(doc.querySelector('main a[href="tel:+6285186800193"]'), f).toBeTruthy();
+      expect(doc.querySelector('main a[href="tel:+6285714027045"]'), f).toBeTruthy();
       expect(doc.querySelector(`main ${WA}`), f).toBeTruthy();
-      expect(doc.querySelector('main')!.text).toContain('Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat');
+      expect(doc.querySelector('main')!.text).toContain('Jl. Raya Muchtar, Sawangan Baru, Kec. Sawangan, Kota Depok, Jawa Barat 16511');
       expect(raw).not.toContain('<iframe');
     }
     expect(loadHtml('kontak/index.html').querySelector('main')!.text).toContain('Senin–Sabtu 08.00–17.00 WIB');

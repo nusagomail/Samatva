@@ -11,8 +11,9 @@ Bila pemilik menjawab pertanyaan terbuka, pindahkan jawabannya ke bagian "Sudah 
   bukan "individu" dan "korporasi". Nama layanan: Negosiasi Hutang Perorangan dan Negosiasi Hutang Perusahaan.
   URL lama `/layanan/negosiasi-hutang-individu/` dan `/layanan/negosiasi-hutang-korporasi/` dialihkan (301) lewat
   `public/_redirects`. Versi Inggris tetap "individuals" dan "companies".
-- WhatsApp: +62 851-8680-0193. Alamat: Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat.
-  Sama dengan Multitangki dan coverbanserep.id. Data ini ada di `src/data/bisnis.ts`.
+- WhatsApp (juga nomor telepon): +62 857-1402-7045. Alamat: Jl. Raya Muchtar, Sawangan Baru, Kec. Sawangan,
+  Kota Depok, Jawa Barat 16511 (pemilik, 9 Desember 2026). Berbeda dengan Multitangki dan coverbanserep.id.
+  Data ini ada di `src/data/bisnis.ts`.
 - Identitas visual mengikuti Panduan Logo Samatva: Hijau Samatva `#0F4C45`, Emas Tujuan `#B8893A`, Pasir
   `#F4F1EA`, Arang `#1C1C1A`, Emas Terang `#D9B46A` (aksen di latar gelap). Judul DM Sans SemiBold, teks isi Inter.
   Emas hanya untuk titik kecil dan penekanan, bukan warna teks panjang.

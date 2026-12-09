@@ -5,7 +5,7 @@ const text = (u: string) => new URL(u).searchParams.get('text');
 
 describe('waLink', () => {
   it('uses the business number', () => {
-    expect(waLink('id').startsWith('https://wa.me/6285186800193?text=')).toBe(true);
+    expect(waLink('id').startsWith('https://wa.me/6285714027045?text=')).toBe(true);
   });
   it('id messages', () => {
     expect(text(waLink('id'))).toBe('Halo Samatva, saya ingin konsultasi tentang hutang saya.');

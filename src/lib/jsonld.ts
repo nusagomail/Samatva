@@ -24,9 +24,10 @@ export function orgJsonLd(site: URL, locale: Locale): object {
     telephone: '+' + bisnis.waNumber,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: bisnis.alamat.jalan,
-      addressLocality: bisnis.alamat.kecamatan,
+      streetAddress: `${bisnis.alamat.jalan}, Kec. ${bisnis.alamat.kecamatan}`,
+      addressLocality: bisnis.alamat.kota,
       addressRegion: bisnis.alamat.provinsi,
+      postalCode: bisnis.alamat.kodePos,
       addressCountry: bisnis.alamat.negara,
     },
     openingHours: bisnis.jam.schema,

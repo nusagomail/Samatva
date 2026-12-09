@@ -1,21 +1,22 @@
 /**
  * Satu sumber kebenaran untuk data bisnis (NAP). Semua halaman, JSON-LD, llms.txt dan footer membaca dari sini.
- * Nomor WhatsApp dan alamat sama dengan Multitangki dan coverbanserep.id (dikonfirmasi pemilik);
+ * Nomor WhatsApp dan alamat khusus Samatva (dikonfirmasi pemilik, 9 Desember 2026);
  * jam operasional belum (lihat docs/fakta-bisnis.md).
  */
 export const bisnis = {
   nama: 'Samatva',
-  waNumber: '6285186800193',
-  teleponTampil: '+62 851-8680-0193',
-  teleponHref: 'tel:+6285186800193',
+  waNumber: '6285714027045',
+  teleponTampil: '+62 857-1402-7045',
+  teleponHref: 'tel:+6285714027045',
   alamat: {
-    jalan: 'Jl. Intan 1, Cidokom',
-    kecamatan: 'Gunung Sindur',
-    kabupaten: 'Kabupaten Bogor',
+    jalan: 'Jl. Raya Muchtar, Sawangan Baru',
+    kecamatan: 'Sawangan',
+    kota: 'Depok',
     provinsi: 'Jawa Barat',
+    kodePos: '16511',
     negara: 'ID',
   },
-  alamatSatuBaris: 'Jl. Intan 1, Cidokom, Gunung Sindur, Kabupaten Bogor, Jawa Barat',
+  alamatSatuBaris: 'Jl. Raya Muchtar, Sawangan Baru, Kec. Sawangan, Kota Depok, Jawa Barat 16511',
   jam: {
     schema: 'Mo-Sa 08:00-17:00',
     id: 'Senin–Sabtu 08.00–17.00 WIB',
