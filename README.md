@@ -45,28 +45,18 @@ npx lhci autorun                  # laporan di test-results/lhci/
 GitHub Actions (`.github/workflows/ci.yml`) menjalankan semua tes di atas pada setiap push; job Lighthouse hanya
 sebagai saran (tidak menggagalkan workflow).
 
-## SITE_URL dan indeks mesin pencari
+## Infrastruktur dan deploy
 
-`SITE_URL` dibaca saat build (default `http://localhost:4321`). Situs hanya bisa diindeks bila host-nya bukan
-`localhost`/`127.0.0.1` dan tidak berakhiran `workers.dev`; selain itu semua halaman `noindex` dan `robots.txt`
-memblokir semuanya. Bila `CI` atau `WORKERS_CI` aktif tanpa `SITE_URL`, build sengaja gagal.
+Situs berjalan di Cloudflare Workers (static assets) dengan domain `https://samatva.id`. Merge ke `main` otomatis
+di-build dan di-deploy oleh Workers Builds; branch lain mendapat URL pratinjau `*.workers.dev` yang tidak diindeks.
+Variabel build, domain dan DNS, rollback, dan pemantauan: [docs/infrastruktur.md](docs/infrastruktur.md).
 
-## Deploy ke Cloudflare (Workers Builds)
+## Dokumentasi
 
-1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Import a repository** → `nusagomail/Samatva`,
-   branch produksi `main`.
-2. Build command `npm run build`, deploy command `npx wrangler deploy`.
-3. **Build variables** (bukan variabel runtime):
-   - `SITE_URL=https://samatva.<subdomain>.workers.dev` (sementara) atau domain final.
-   - Jangan pasang `CF_ANALYTICS_TOKEN`: situs ini tidak memakai Cloudflare Web Analytics (Kebijakan Privasi
-     menyatakan tanpa analitik).
-4. Branch selain `main` otomatis mendapat preview (`"previews": {}` di `wrangler.jsonc`).
-
-## Pindah ke domain sendiri
-
-1. Ubah build variable `SITE_URL` ke domain final, misalnya `https://samatva.id`.
-2. Worker → **Settings** → **Domains & Routes** → **Add** → **Custom Domain**.
-3. Di `wrangler.jsonc` ubah `"workers_dev": true` menjadi `false` agar tidak ada konten duplikat di `workers.dev`.
-4. Redirect `www` → apex (Redirect Rule 301).
-5. Redeploy, lalu cek `https://<domain>/robots.txt` berisi `Allow: /`.
-6. Daftarkan `https://<domain>/sitemap-index.xml` di Google Search Console dan Bing Webmaster Tools.
+| Dokumen | Untuk | Isi |
+|---|---|---|
+| `README.md` | Developer | Menjalankan, menguji, struktur |
+| `docs/infrastruktur.md` | Engineer | Cloudflare, domain, variabel build, deploy, rollback, pemantauan |
+| `docs/fakta-bisnis.md` | Semua | Satu-satunya sumber fakta untuk teks situs |
+| `CLAUDE.md` | Claude Code | Aturan kerja, larangan, peta kode |
+| `.claude/skills/` | Claude Code | `ubah-konten`, `tulis-artikel`, `cek-situs` |
