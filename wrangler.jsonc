@@ -6,7 +6,12 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "workers_dev": true,
-  // Branch previews (Workers Builds runs `wrangler preview` for non-production branches).
+  // Domain produksi (Custom Domain): Cloudflare membuat DNS dan sertifikatnya saat deploy. www dialihkan ke sini
+  // lewat Redirect Rule zona. Lihat docs/infrastruktur.md.
+  "routes": [{ "pattern": "samatva.id", "custom_domain": true }],
+  // workers.dev produksi dimatikan agar tidak ada konten ganda; URL versi dan pratinjau tetap aktif (noindex otomatis).
+  "workers_dev": false,
+  "preview_urls": true,
+  // Pratinjau per branch (Workers Builds menjalankan `wrangler preview` untuk branch selain main).
   "previews": {}
 }

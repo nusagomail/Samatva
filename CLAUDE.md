@@ -78,6 +78,13 @@ Sebelum menyatakan pekerjaan selesai, jalankan skill `cek-situs`. Jangan bilang 
 - `tulis-artikel`: menulis artikel blog baru (ID dan EN).
 - `cek-situs`: verifikasi wajib sebelum commit.
 
+## Infrastruktur
+
+Cloudflare, domain, variabel build, deploy, rollback, dan pemantauan ada di `docs/infrastruktur.md` (strukturnya sama
+di semua repo situs pemilik). Domain produksi didefinisikan di `wrangler.jsonc` (`routes`, Custom Domain); jangan
+menyalakan lagi `workers_dev`. Bila domain atau Worker berubah, perbarui `wrangler.jsonc`, `SITE_URL` di
+`.github/workflows/ci.yml`, dan `docs/infrastruktur.md` bersamaan (dijaga `tests/unit/infrastruktur.test.ts`).
+
 ## Git
 
 Commit kecil dengan pesan berbahasa Indonesia yang menjelaskan perubahan untuk pemilik. `dist/` dari
