@@ -46,6 +46,8 @@ Jangan men-deploy `dist/` hasil `npx playwright test` atau `npm run test:e2e`: i
 - `"workers_dev": false`: alamat `*.workers.dev` produksi mati agar tidak ada konten ganda di mesin pencari.
 - `www.samatva.id`: record CNAME proxied ke apex ditambah Redirect Rule zona "www ke apex" (301, path dan query
   dipertahankan). Aturan ini ada di Cloudflare (Rules > Redirect Rules), bukan di repo.
+- HTTP ke HTTPS: pengaturan zona "Always Use HTTPS" aktif (SSL/TLS > Edge Certificates), jadi `http://` dialihkan
+  301 ke `https://` (diaktifkan 12 Desember 2026). Pengaturan ini ada di Cloudflare, bukan di repo.
 - Email: domain tidak dipakai untuk email (null MX, SPF `-all`, DMARC `reject`). Kontak situs lewat WhatsApp.
 - Tes `tests/unit/infrastruktur.test.ts` memeriksa bahwa `wrangler.jsonc`, `SITE_URL` di CI, dan dokumen ini menunjuk
   domain yang sama.
@@ -65,8 +67,11 @@ pratinjau terpisah). Setelah diubah, jalankan ulang build terakhir (Retry deploy
 
 - Build dan deploy: Dasbor > Workers & Pages > `samatva` > Deployments (log tiap build).
 - Tidak ada log runtime: situs statis tanpa kode Worker.
-- Mesin pencari: Google Search Console dan Bing Webmaster Tools, properti `samatva.id`, sitemap
-  `https://samatva.id/sitemap-index.xml`.
+- Mesin pencari: Google Search Console, properti `samatva.id` (terverifikasi lewat DNS Cloudflare, sitemap
+  `https://samatva.id/sitemap-index.xml` dikirim 12 Desember 2026).
+  Bing Webmaster Tools bisa mengimpor properti dari Search Console.
+- Judul halaman yang lebih dari 65 karakter tidak diberi akhiran nama situs, dan deskripsi maksimal 160 karakter, agar
+  tidak terpotong di hasil pencarian (dijaga tes hasil build).
 
 ## Khusus repo ini
 
