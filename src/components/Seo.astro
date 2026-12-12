@@ -1,4 +1,5 @@
 ---
+import { judulHalaman } from '../lib/judul';
 import { getSiteUrl, isIndexable } from '../lib/site';
 import type { Locale } from '../i18n/ui';
 import type { Alternates } from '../i18n/routes';
@@ -32,8 +33,9 @@ const ogAlt = locale === 'id' ? 'en_US' : 'id_ID';
 const hasAlt = hreflangs.some((h) => h.lang !== locale);
 const robots = !isIndexable(site) || noindex;
 const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
+const judul = judulHalaman(title);
 ---
-<title>{title}</title>
+<title>{judul}</title>
 <meta name="description" content={description} />
 {!noindex && <link rel="canonical" href={canonical} />}
 {hreflangs.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
@@ -41,14 +43,14 @@ const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 {robots && <meta name="robots" content="noindex, nofollow" />}
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Samatva" />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={judul} />
 <meta property="og:description" content={description} />
 {!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={ogImage} />
 <meta property="og:locale" content={ogLocale} />
 {hasAlt && <meta property="og:locale:alternate" content={ogAlt} />}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
+<meta name="twitter:title" content={judul} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 {ld.map((j) => <script type="application/ld+json" set:html={j} />)}
